@@ -234,6 +234,36 @@ a{color:inherit}
 .notice{position:sticky;top:8px;z-index:10;box-shadow:var(--shadow)}
 .reply-reminder{color:#67796b}
 @media(max-width:700px){.account-bar{padding:10px 12px}.account-fields{grid-template-columns:1fr}.account-actions{justify-content:flex-start}}
+
+/* V5: narrow-screen form controls and first-screen public visit totals. */
+.field,.priority-fields>*,.formgrid>*{min-width:0;max-width:100%}
+.field input:not([type=checkbox]),.field select,.field textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-inline-size:0}
+#month{height:41px;max-width:100%;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
+.day-picker{max-width:100%;min-width:0;flex-wrap:wrap}
+.day-picker label{min-width:0;max-width:100%}
+.visit-stats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;margin:-4px 0 14px;background:#f8faf8;border:1px solid #cddace;border-radius:10px;color:#47614f;font-size:12px}
+.visit-numbers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.visit-number{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.visit-number + .visit-number{border-left:1px solid #d5dfd6;padding-left:12px}
+.visit-number strong{font-size:15px;font-weight:800;color:#216345;font-variant-numeric:tabular-nums}
+.visit-caption{font-size:10px;color:#67796b}
+@media(max-width:700px){
+  .priority-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field input:not([type=checkbox]),.field select,.field textarea{font-size:16px}
+  .field input:not([type=checkbox]),.field select{min-height:44px;height:44px}
+  #month{min-height:44px;height:44px;padding-right:20px;padding-left:8px}
+  .reply input,.reply-affiliation-grid input,.contact-form input,.contact-form select{font-size:16px}
+  .visit-stats{margin:-3px 0 12px;padding:8px 10px;gap:4px}
+  .visit-numbers{gap:9px}
+  .visit-number + .visit-number{padding-left:9px}
+}
+@media(max-width:370px){
+  .formgrid{grid-template-columns:1fr}
+  .formgrid .span2,.formgrid .span4{grid-column:1/-1}
+  .day-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .day-picker span{min-width:0;padding:9px 3px}
+  .visit-caption{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -248,9 +278,16 @@ a{color:inherit}
     <div><strong id="account-status">방문자</strong><span id="account-description">로그인 없이 글과 댓글을 볼 수 있어요.</span></div>
     <button id="account-toggle" type="button" class="secondary" aria-controls="account-panel" aria-expanded="false">내 정보</button>
   </div>
+  <section class="visit-stats" aria-label="방문자 통계">
+    <div class="visit-numbers">
+      <div class="visit-number">오늘 방문자 <strong id="visit-today">—</strong>명</div>
+      <div class="visit-number">누적 방문자 <strong id="visit-total">—</strong>명</div>
+    </div>
+    <span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span>
+  </section>
   <section id="account-panel" class="panel account-panel" hidden aria-label="내 정보">
     <div class="panel-header"><h2>내 정보</h2><button id="account-close" type="button" class="text-btn">닫기 ×</button></div>
-    <p id="account-help" class="account-help">처음 활동하면 이 브라우저에 익명 이용자 권한이 생성됩니다. 브라우저 데이터를 삭제하면 권한을 잃을 수 있습니다.</p>
+    <p id="account-help" class="account-help">처음 방문하면 이 브라우저에 익명 이용자 권한이 생성됩니다. 브라우저 데이터를 삭제하면 권한을 잃을 수 있습니다.</p>
     <form id="profile-form">
       <div class="account-fields">
         <div class="field"><label for="profile-name">닉네임</label><input id="profile-name" maxlength="40" placeholder="닉네임 또는 클럽명" required></div>
@@ -279,7 +316,7 @@ a{color:inherit}
         <div class="field"><label for="author">닉네임 또는 클럽명</label><input id="author" maxlength="40" placeholder="예: 스쿼시러버" required></div>
         <div class="field"><label for="kind">목적</label><select id="kind"><option>같이 운동해요</option><option>게스트 모집</option><option>교류전</option><option>센터 초대</option></select></div>
         <div class="field"><label id="count-label" for="count">참여 인원</label><input type="number" id="count" min="1" max="999" step="1" value="1" required></div>
-        <div class="field"><label for="month">희망 월 (선택)</label><input type="month" id="month"></div>
+        <div class="field"><label for="month">희망 월 (선택)</label><select id="month"><option value="">협의</option></select></div>
         <div class="field span2"><label for="home-center">소속 센터 (선택)</label><input id="home-center" maxlength="80" placeholder="현재 운동하는 센터명 · 자유 입력"></div>
         <div class="field span2"><label for="club">소속 클럽 (선택)</label><input id="club" maxlength="80" placeholder="현재 소속된 클럽명 · 자유 입력"></div>
         <div class="field span2"><label for="center">희망 운동 센터</label><input id="center" maxlength="80" placeholder="예: 세화스쿼시 / 무관"></div>
@@ -298,7 +335,7 @@ a{color:inherit}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, GoogleAuthProvider, linkWithPopup, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5JLMO5ynwmkyEwc1EcsT8xdF9yM86cPE",
@@ -308,7 +345,7 @@ const firebaseConfig = {
   messagingSenderId: "518584285557",
   appId: "1:518584285557:web:a6f0f237b0d7f2bb08bb3c"
 };
-// Analytics is intentionally omitted in this initial version.
+// Public visit counts use Firestore only; no third-party analytics is loaded.
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const KINDS={"같이 운동해요":"together","게스트 모집":"guest","교류전":"exchange","센터 초대":"invite"};
@@ -317,6 +354,17 @@ const CONTACT_TYPES=["카카오톡 오픈채팅 링크","카카오톡 ID","전�
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nextMonth=()=>{let d=new Date();d.setMonth(d.getMonth()+1,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 const monthText=v=>{if(!/^\d{4}-\d{2}$/.test(v||""))return "협의";let [y,m]=v.split("-");return y+"년 "+Number(m)+"월"};
+function setMonthOptions(selected=""){
+  const select=$("month"),now=new Date(),options=new Set();
+  // Current month plus the following 24 months. Keep earlier saved choices when editing.
+  for(let i=0;i<=24;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    options.add(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"));
+  }
+  if(/^\d{4}-(0[1-9]|1[0-2])$/.test(selected))options.add(selected);
+  select.replaceChildren(new Option("협의",""),...[...options].sort().map(v=>new Option(monthText(v),v)));
+  select.value=options.has(selected)?selected:"";
+}
 const millis=v=>typeof v?.toMillis==="function"?v.toMillis():typeof v==="number"?v:Date.now();
 const rowsFrom=snap=>snap.docs.map(s=>({...s.data({serverTimestamps:"estimate"}),id:s.id}));
 const state={user:null,profile:null,posts:new Map(),comments:new Map(),matches:new Map(),loading:true,feedError:"",authReady:false};
@@ -395,9 +443,9 @@ function writeProfile(batch,uid,pf){batch.set(userRef(uid),{...pf,updatedAt:serv
 function renderAccount(){
  const u=state.user,pf=profile();
  $("account-status").textContent=u?(pf.name||"내 이용자")+(u.isAnonymous?" · 익명":" · 계정 연결됨"):"방문자";
- $("account-description").textContent=u?(u.isAnonymous?"이 브라우저에서 작성 권한을 유지합니다.":"연결한 Google 계정으로 다른 기기에서도 이용할 수 있어요."):"로그인 없이 글·댓글을 볼 수 있어요.";
+ $("account-description").textContent=u?(u.isAnonymous?"이 브라우저에서 작성 권한을 유지합니다.":"연결한 Google 계정으로 다른 기기에서도 이용할 수 있어요."):"로그인 화면 없이 글·댓글을 볼 수 있어요.";
  $("google-link").hidden=!u?.isAnonymous;
- $("google-restore").hidden=!!u;
+ $("google-restore").hidden=!!u&&!u.isAnonymous;
  $("disconnect").hidden=!u;
 }
 function showAccount(){const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
@@ -406,7 +454,7 @@ $("account-toggle").addEventListener("click",()=>$("account-panel").hidden?showA
 $("account-close").addEventListener("click",hideAccount);
 $("profile-form").addEventListener("submit",ev=>{ev.preventDefault();const button=ev.target.querySelector("button[type=submit]");action(button,async()=>{const pf=pfData($("profile-name").value,$("profile-center").value,$("profile-club").value);const uid=await ensureAuth();assertUser(uid);await setDoc(userRef(uid),{...pf,updatedAt:serverTimestamp()});flash("내 정보를 저장했습니다.");hideAccount()})});
 $("google-link").addEventListener("click",()=>action($("google-link"),async()=>{if(!auth.currentUser?.isAnonymous)return;const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await linkWithPopup(auth.currentUser,provider);state.user=result.user;renderAccount();flash("Google 계정을 연결했습니다. 기존 작성자 권한은 유지됩니다.")}));
-$("google-restore").addEventListener("click",()=>action($("google-restore"),async()=>{if(auth.currentUser)return;await setPersistence(auth,browserLocalPersistence);const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider);hideAccount();flash("Google 계정으로 접속했습니다.")}));
+$("google-restore").addEventListener("click",()=>action($("google-restore"),async()=>{if(auth.currentUser&&!auth.currentUser.isAnonymous)return;if(auth.currentUser?.isAnonymous&&!confirm("현재 익명 권한을 기존 Google 계정으로 바꿉니다. 이 브라우저에서 작성한 익명 글의 관리 권한을 잃을 수 있습니다. 기존 계정으로 접속할까요?"))return;await setPersistence(auth,browserLocalPersistence);const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider);hideAccount();flash("Google 계정으로 접속했습니다.")}));
 $("disconnect").addEventListener("click",()=>action($("disconnect"),async()=>{const message=auth.currentUser?.isAnonymous?"익명 이용자의 연결을 해제하면 작성글과 매칭 권한을 다시 찾지 못할 수 있습니다. 이 기기 연결을 해제할까요?":"이 기기에서 연결을 해제할까요?";if(!confirm(message))return;await signOut(auth);hideAccount();flash("이 기기의 이용자 연결을 해제했습니다.")}));
 function field(label,value,important=false){return '<div class="detail"><div class="detail-label">'+esc(label)+'</div><div class="detail-value'+(important?' important':'')+'">'+esc(value)+'</div></div>'}
 function affiliationMarkup(center,club,cls="affiliation"){let a=[];if(center)a.push("소속 센터: "+center);if(club)a.push("소속 클럽: "+club);return a.length?'<div class="'+cls+'">'+esc(a.join(" · "))+'</div>':''}
@@ -472,7 +520,7 @@ function openComposer(post=null){
  if(post&&!owns(post))return;
  editingId=post?.id||null;$("form-title").textContent=post?"모집글 수정":"모집글 등록";$("submit-post").textContent=post?"수정하기":"등록하기";
  const pf=profile();$("author").value=post?.author||pf.name||"";$("home-center").value=post?post.homeCenter||"":pf.homeCenter||"";$("club").value=post?post.club||"":pf.club||"";
- $("kind").value=post?.kind||"같이 운동해요";$("count").value=post?.count||1;$("month").value=post?post.month||"":nextMonth();
+ $("kind").value=post?.kind||"같이 운동해요";$("count").value=post?.count||1;setMonthOptions(post?post.month||"":nextMonth());
  setDays(post?.days||["무관"]);$("time").value=post?.time||"무관";$("area").value=post?.area||"무관";$("center").value=post?.center||"무관";$("note").value=post?.note||"";
  adjustCountLabel();$("composer").hidden=false;$("new-post").setAttribute("aria-expanded","true");$("composer").scrollIntoView({behavior:"smooth",block:"start"});$("area").focus({preventScroll:true});
 }
@@ -555,6 +603,77 @@ $("feed").addEventListener("click",ev=>{
  });
 });
 renderAccount();render(false);
+
+// Public visit totals; identity markers are private, the count documents contain no UID.
+function koreaDayKey(date=new Date()){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+  const value=type=>parts.find(p=>p.type===type)?.value;
+  return value("year")+value("month")+value("day");
+}
+const statRef=key=>doc(db,"visitStats",key);
+const visitMarkerRef=(uid,key)=>doc(db,"visitMarkers",uid,"visits",key);
+let statsDay="",stopDaily=null,visitAttemptedDay="",visitInFlight=false,visitStatsReadError=false,visitStatsWriteError=false;
+function statsStatus(){
+  $("visit-status").textContent=visitStatsReadError||visitStatsWriteError?"집계 연결 확인 중 · 한국 시간":"한국 시간 · 익명 ID 기준";
+}
+function showVisitStat(id,snapshot){
+  const count=snapshot.exists()?snapshot.data().count:0;
+  $(id).textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString("ko-KR"):"—";
+}
+onSnapshot(statRef("total"),s=>{showVisitStat("visit-total",s)},e=>{
+  visitStatsReadError=true;statsStatus();$("visit-total").textContent="—";
+});
+function attachDailyStats(){
+  const day=koreaDayKey();
+  if(statsDay===day)return false;
+  if(stopDaily)stopDaily();
+  statsDay=day;$("visit-today").textContent="—";
+  stopDaily=onSnapshot(statRef(day),s=>{if(statsDay===day)showVisitStat("visit-today",s)},e=>{
+    if(statsDay===day){visitStatsReadError=true;statsStatus();$("visit-today").textContent="—"}
+  });
+  return true;
+}
+async function registerVisit(uid,day){
+  const keys=["total",day],markerRefs=keys.map(k=>visitMarkerRef(uid,k));
+  await runTransaction(db,async tx=>{
+    const marks=await Promise.all(markerRefs.map(ref=>tx.get(ref)));
+    const missing=keys.filter((k,i)=>!marks[i].exists());
+    if(!missing.length)return;
+    const refs=missing.map(statRef);
+    const snapshots=await Promise.all(refs.map(ref=>tx.get(ref)));
+    assertUser(uid);
+    for(let i=0;i<missing.length;i++){
+      const prev=snapshots[i].exists()?snapshots[i].data().count:0;
+      if(!Number.isSafeInteger(prev)||prev<0||prev>=Number.MAX_SAFE_INTEGER)throw new Error("Invalid visit counter");
+      tx.set(refs[i],{count:prev+1,updatedAt:serverTimestamp()});
+      tx.set(visitMarkerRef(uid,missing[i]),{createdAt:serverTimestamp()});
+    }
+  });
+}
+async function collectVisit(allowAutoAuth=false){
+  if(visitInFlight)return;
+  const day=koreaDayKey();
+  if(visitAttemptedDay===day)return;
+  visitInFlight=true;
+  try{
+    await authReady;
+    // Only the first page load may create an anonymous session. Never undo an explicit sign-out.
+    const uid=auth.currentUser?.uid||(allowAutoAuth?await ensureAuth():null);
+    if(!uid)return;
+    if(koreaDayKey()!==day)return; // Midnight changed while authentication was starting.
+    await registerVisit(uid,day);
+    visitAttemptedDay=day;visitStatsWriteError=false;statsStatus();
+  }catch(e){
+    visitStatsWriteError=true;statsStatus();
+    console.warn("Visit count temporarily unavailable",e?.code||e?.name);
+  }finally{visitInFlight=false}
+}
+attachDailyStats();
+void collectVisit(true);
+// While the page stays open, switch the public day counter and register a visit once a new KST day begins.
+setInterval(()=>{const changed=attachDailyStats();if(changed||visitAttemptedDay!==koreaDayKey())void collectVisit(false)},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){attachDailyStats();void collectVisit(false)}});
+
 
 </script>
 </body>
