@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f2">
 <title>같이 스쿼시 · 교류 매칭</title>
+<meta name="app-version" content="7.0">
 <style>
 :root{color-scheme:light;--bg:#f5f6f2;--surface:#fff;--ink:#18251f;--muted:#617067;--line:#e3e7e0;--green:#216345;--green-dark:#174d35;--green-tint:#e9f2ec;--radius:15px;--shadow:0 2px 8px #172b1d06;font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
@@ -264,6 +265,48 @@ a{color:inherit}
   .day-picker span{min-width:0;padding:9px 3px}
   .visit-caption{flex-basis:100%}
 }
+
+/* V6–V7: activity navigation, private inbox and post lifecycle. */
+.board-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.board-tabs{min-width:0;flex:1;display:flex;gap:4px;border:1px solid #c5d6ca;padding:4px;border-radius:10px;background:#f8faf8}
+.board-tab{flex:1;min-width:0;color:#50675a;padding:9px 8px;font-size:13px}
+.board-tab[aria-selected=true]{background:#216345;color:white}
+.alert-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;flex:none}
+.alert-icon{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;flex:none}
+.alert-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;background:#a83c35;color:white;font-size:11px;border-radius:20px;font-weight:800}
+.alert-panel .panel-header{margin-bottom:10px}
+.alert-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.alert-tools button{font-size:12px}
+.alert-tools [aria-pressed=true]{border-color:#93b6a0;background:#edf5ef;color:#216345}
+.alert-note,.alert-empty{font-size:12px;color:#66766b;line-height:1.55}
+.alert-empty{text-align:center;padding:17px 5px;background:#f7f9f7;border-radius:8px}
+.alert-list{display:flex;flex-direction:column;gap:5px;max-height:420px;overflow:auto;padding:2px}
+.alert-row{display:flex;align-items:flex-start;gap:8px;width:100%;white-space:normal;text-align:left;border:1px solid #dfe6df;background:#fff;padding:10px;border-radius:8px;color:#26372d}
+.alert-row.unread{background:#edf5ef;border-color:#b1cfb8}
+.alert-marker{width:8px;height:8px;border-radius:50%;background:#b8c2b8;flex:none;margin-top:6px}
+.alert-row.unread .alert-marker{background:#216345}
+.alert-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.alert-content strong{font-size:13px}.alert-content span{font-size:12px;font-weight:400}
+.alert-content .alert-post{color:#67776b;font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.alert-row small{font-size:10px;font-weight:400;color:#687b6e;flex:none;white-space:nowrap}
+.activity-summary{background:#f6faf7;border:1px solid #cbdcd0;border-radius:10px;padding:10px 12px;margin-bottom:13px}
+.activity-filters{display:flex;flex-wrap:wrap;gap:6px}
+.activity-filter{background:white;border:1px solid #d3e0d6;color:#4a6654;font-size:12px;padding:7px 9px;white-space:nowrap}
+.activity-filter.active{background:#216345;border-color:#216345;color:#fff}
+.activity-hint{font-size:11px;color:#6a7b6e;margin:7px 0 0}
+.activity-tag{font-size:12px;font-weight:700;color:#216345;background:#edf5ef;border-radius:5px;padding:5px 8px;margin:0 0 9px;overflow-wrap:anywhere}
+.post-utility{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin:2px 0 10px}
+.post-utility .text-btn{border:1px solid #d6e2d8;background:#f8fbf8;padding:6px 9px;color:#35654a}
+.deadline-label{font-size:12px;color:#607566;font-weight:650;overflow-wrap:anywhere}
+.deadline-label.expired{color:#8a6351}
+.own-actions{flex-wrap:wrap}
+.own-actions .text-btn:disabled{opacity:.55}
+.deadline-field{grid-column:1/-1}
+.deadline-field .field-note{display:block;font-size:11px;color:#67796c;margin-top:4px}
+#deadline{display:block;max-width:100%;width:100%;min-width:0;min-inline-size:0;appearance:none;-webkit-appearance:none;text-align:left;box-sizing:border-box}
+#deadline::-webkit-date-and-time-value{text-align:left;min-width:0}
+.post-highlight{outline:3px solid #62aa7c;outline-offset:3px;scroll-margin-top:14px}
+@media(max-width:700px){.board-nav{gap:6px}.board-tab{padding:9px 5px;font-size:13px}.alert-trigger{padding:8px 10px;font-size:12px}.alert-tools{gap:5px}.alert-tools .secondary{padding:7px 9px}.activity-summary{padding:9px}.activity-filter{font-size:11px;padding:7px 8px}.alert-list{max-height:48vh}.post-utility{gap:5px}.post-utility .text-btn{font-size:12px}.deadline-field{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -285,6 +328,20 @@ a{color:inherit}
     </div>
     <span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span>
   </section>
+  <nav class="board-nav" aria-label="게시판 메뉴">
+    <div role="tablist" class="board-tabs" aria-label="모집글 보기">
+      <button type="button" id="tab-all" role="tab" aria-selected="true" class="board-tab" aria-controls="feed">전체 모집글</button>
+      <button type="button" id="tab-mine" role="tab" aria-selected="false" class="board-tab" aria-controls="feed">내 활동</button>
+    </div>
+    <button type="button" class="secondary alert-trigger" id="alerts-toggle" aria-expanded="false" aria-controls="alerts-panel"><svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>알림 <span class="alert-count" id="alert-count" hidden>0</span></button>
+  </nav>
+  <section id="alerts-panel" class="panel alert-panel" aria-label="내 알림" hidden>
+    <div class="panel-header"><h2>내 알림</h2><button type="button" id="alerts-close" class="text-btn">닫기 ×</button></div>
+    <div class="alert-tools"><button type="button" class="secondary" id="alerts-read-all">모두 읽음</button><button type="button" class="secondary" id="sound-toggle" aria-pressed="false">알림음 꺼짐</button><button type="button" class="text-btn" id="sound-test">알림음 테스트</button></div>
+    <p class="alert-note" id="sound-hint"></p><p class="alert-note">웹사이트 내 알림 · 최근 60개 · V7부터 기록</p>
+    <div class="alert-list" id="alert-list" aria-live="polite"></div>
+  </section>
+  <audio id="notification-audio" preload="none" src="data:audio/mpeg;base64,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"></audio>
   <section id="account-panel" class="panel account-panel" hidden aria-label="내 정보">
     <div class="panel-header"><h2>내 정보</h2><button id="account-close" type="button" class="text-btn">닫기 ×</button></div>
     <p id="account-help" class="account-help">처음 방문하면 이 브라우저에 익명 이용자 권한이 생성됩니다. 브라우저 데이터를 삭제하면 권한을 잃을 수 있습니다.</p>
@@ -317,6 +374,7 @@ a{color:inherit}
         <div class="field"><label for="kind">목적</label><select id="kind"><option>같이 운동해요</option><option>게스트 모집</option><option>교류전</option><option>센터 초대</option></select></div>
         <div class="field"><label id="count-label" for="count">참여 인원</label><input type="number" id="count" min="1" max="999" step="1" value="1" required></div>
         <div class="field"><label for="month">희망 월 (선택)</label><select id="month"><option value="">협의</option></select></div>
+        <div class="field deadline-field"><label for="deadline">모집 마감일 (선택)</label><input type="date" id="deadline" aria-describedby="deadline-help"><small id="deadline-help" class="field-note">선택한 날의 밤 12시(한국 시간)까지 신청 가능 · 미입력 시 수동 마감</small></div>
         <div class="field span2"><label for="home-center">소속 센터 (선택)</label><input id="home-center" maxlength="80" placeholder="현재 운동하는 센터명 · 자유 입력"></div>
         <div class="field span2"><label for="club">소속 클럽 (선택)</label><input id="club" maxlength="80" placeholder="현재 소속된 클럽명 · 자유 입력"></div>
         <div class="field span2"><label for="center">희망 운동 센터</label><input id="center" maxlength="80" placeholder="예: 세화스쿼시 / 무관"></div>
@@ -325,17 +383,18 @@ a{color:inherit}
       <div class="form-actions"><span class="form-hint">미입력 조건은 무관 또는 협의로 표시 · 연락처는 공개글에 쓰지 마세요</span><button type="button" class="secondary" id="cancel-form">취소</button><button class="primary" type="submit" id="submit-post">등록하기</button></div>
     </form>
   </section>
-  <div class="feed-heading"><h1>전체 모집글</h1><span class="feed-count" id="feed-count"></span></div>
+  <section id="activity-summary" class="activity-summary" aria-label="내 활동 필터" hidden><div id="activity-filters" class="activity-filters"></div><p id="activity-hint" class="activity-hint"></p></section>
+  <div class="feed-heading"><h1 id="feed-title">전체 모집글</h1><span class="feed-count" id="feed-count"></span></div>
   <p class="local-note" id="storage-note">서비스에 연결 중입니다.</p>
   <div id="notice" class="notice" role="status" hidden></div>
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭</footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V7</footer>
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, GoogleAuthProvider, linkWithPopup, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction, orderBy, limit, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5JLMO5ynwmkyEwc1EcsT8xdF9yM86cPE",
@@ -366,6 +425,19 @@ function setMonthOptions(selected=""){
   select.value=options.has(selected)?selected:"";
 }
 const millis=v=>typeof v?.toMillis==="function"?v.toMillis():typeof v==="number"?v:Date.now();
+const DAY_MS=86400000;
+const stampKey=v=>typeof v?.seconds==="number"?v.seconds+":"+v.nanoseconds:String(millis(v));
+const finiteMillis=v=>typeof v?.toMillis==="function"?v.toMillis():typeof v==="number"?v:NaN;
+const deadlineMillis=p=>finiteMillis(p?.deadlineAt);
+const deadlineExpired=(p,now=Date.now())=>Number.isFinite(deadlineMillis(p))&&now>=deadlineMillis(p);
+const closed=(p,now=Date.now())=>!!p.done||deadlineExpired(p,now);
+const bumpAnchor=p=>Number.isFinite(finiteMillis(p.bumpedAt))?finiteMillis(p.bumpedAt):finiteMillis(p.createdAt);
+const canBump=(p,now=Date.now())=>!closed(p,now)&&Number.isFinite(bumpAnchor(p))&&now>=bumpAnchor(p)+DAY_MS;
+const sortStamp=p=>Number.isFinite(bumpAnchor(p))?bumpAnchor(p):0;
+function deadlineDate(p){const at=deadlineMillis(p);if(!Number.isFinite(at))return "";return koreaDayKey(new Date(at-1)).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3")}
+function parseDeadline(value){if(!value)return null;if(!/^\d{4}-\d{2}-\d{2}$/.test(value))fail("모집 마감일을 확인해 주세요.");const start=Date.parse(value+"T00:00:00+09:00"),at=start+DAY_MS;if(!Number.isFinite(at)||deadlineDate({deadlineAt:at})!==value)fail("올바른 모집 마감일을 선택해 주세요.");return at}
+function deadlineStatus(p){return p.done?"모집 완료":deadlineExpired(p)?"기한 마감":"모집 중"}
+function deadlineMarkup(p){const day=deadlineDate(p);return day?'<span class="deadline-label'+(deadlineExpired(p)?' expired':'')+'">모집 마감 · '+esc(day.replace(/-/g,"."))+'</span>':'<span class="deadline-label">마감일 미설정</span>'}
 const rowsFrom=snap=>snap.docs.map(s=>({...s.data({serverTimestamps:"estimate"}),id:s.id}));
 const state={user:null,profile:null,posts:new Map(),comments:new Map(),matches:new Map(),loading:true,feedError:"",authReady:false};
 const commentSubs=new Map(),matchSubs=new Map();
@@ -386,16 +458,16 @@ function errorText(e){const c=e?.code||"";if(c.includes("permission-denied"))ret
 function fail(message){const e=new Error(message);e.userMessage=message;throw e}
 function ago(v){const stamp=millis(v);let diff=Math.max(0,Math.floor((Date.now()-stamp)/60000));if(diff<1)return "방금";if(diff<60)return diff+"분 전";if(diff<1440)return Math.floor(diff/60)+"시간 전";let d=new Date(stamp);return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
 function scheduleRender(reset=false){dropDrafts=dropDrafts||reset;if(renderQueued)return;renderQueued=true;queueMicrotask(()=>{renderQueued=false;const resetNow=dropDrafts;dropDrafts=false;render(!resetNow)})}
-function stopPrivate(){for(const stop of matchSubs.values())stop();matchSubs.clear();state.matches.clear();if(profileUnsub)profileUnsub();profileUnsub=null;state.profile=null}
+function stopPrivate(){clearInbox();for(const stop of matchSubs.values())stop();matchSubs.clear();state.matches.clear();if(profileUnsub)profileUnsub();profileUnsub=null;state.profile=null}
 function syncSubs(){
  for(const [id,stop] of commentSubs){if(!state.posts.has(id)){stop();commentSubs.delete(id);state.comments.delete(id)}}
  for(const [id,stop] of matchSubs){if(!state.posts.has(id)||!viewer()){stop();matchSubs.delete(id);state.matches.delete(id)}}
  for(const [id,p] of state.posts){
    if(!commentSubs.has(id)){
-     const stop=onSnapshot(commentsRef(id),s=>{if(!state.posts.has(id))return;state.comments.set(id,rowsFrom(s).sort((a,b)=>millis(a.createdAt)-millis(b.createdAt)));scheduleRender()},e=>{state.comments.delete(id);scheduleRender();if(state.posts.has(id))flash("댓글을 불러오지 못했습니다. "+errorText(e),true)});
+     const stop=onSnapshot(commentsRef(id),s=>{if(!state.posts.has(id))return;state.comments.set(id,rowsFrom(s).sort((a,b)=>millis(a.createdAt)-millis(b.createdAt)));syncSubs();scheduleRender()},e=>{state.comments.delete(id);scheduleRender();if(state.posts.has(id))flash("댓글을 불러오지 못했습니다. "+errorText(e),true)});
      commentSubs.set(id,stop);
    }
-   if(viewer()&&!matchSubs.has(id)){
+   if(viewer()&&!matchSubs.has(id)&&(p.authorId===viewer()||(state.comments.get(id)||[]).some(c=>c.userId===viewer()))){
      const epoch=authEpoch,uid=viewer(),isOwner=p.authorId===uid;
      const target=isOwner?matchesRef(id):matchRef(id,uid);
      const stop=onSnapshot(target,s=>{
@@ -407,10 +479,155 @@ function syncSubs(){
    }
  }
 }
+// V6: Private inbox. No Cloud Functions, notification service, or paid APIs.
+const ALERT_LIMIT=60;
+const ALERT_LABELS={comment:"새 댓글",match:"매칭 확정",contact:"연락 수단 공유",cancel:"매칭 취소"};
+const ALERT_MESSAGES={comment:"내 모집글에 새로운 댓글이 등록되었습니다.",match:"내 교류 신청이 수락되었습니다.",contact:"매칭 상대가 연락 수단을 공유했습니다.",cancel:"매칭이 취소되었습니다."};
+const alertRef=(uid,id)=>doc(db,"users",uid,"alerts",id);
+const alertId=(type,pid,subject)=>type+"_"+pid+"_"+subject;
+function queueAlert(batch,recipient,type,pid,subject,actor){
+  if(!recipient||(!["cancel"].includes(type)&&recipient===actor))return;
+  batch.set(alertRef(recipient,alertId(type,pid,subject)),{
+    type,postId:pid,subjectId:subject,actorId:actor,
+    createdAt:serverTimestamp(),readAt:recipient===actor?serverTimestamp():null
+  });
+}
+let inboxUnsub=null,alerts=[],alertsLoading=false,alertsError="",inboxBaseline=null;
+let mode="all",activityFilter="all",openAlertPanel=false;
+let soundEnabled=false,soundReady=false;
+const soundStorageKey="squash-v7-sound";
+try{soundEnabled=localStorage.getItem(soundStorageKey)==="on"}catch(_){}
+const bell=$("notification-audio");
+function updateSoundButton(){
+  $("sound-toggle").textContent=soundEnabled?"알림음 켜짐":"알림음 꺼짐";
+  $("sound-toggle").setAttribute("aria-pressed",String(soundEnabled));
+}
+function playBell(){if(!soundEnabled||document.hidden||!bell||!bell.getAttribute("src"))return;try{bell.currentTime=0;const result=bell.play();if(result?.catch)result.catch(()=>{soundReady=false;updateSoundHint()});soundReady=true;updateSoundHint()}catch(_){soundReady=false;updateSoundHint()}}
+function updateSoundHint(){
+  $("sound-hint").textContent=!bell.getAttribute("src")?"이 버전에는 알림음 파일이 없습니다. 화면 알림만 이용할 수 있습니다.":soundEnabled?(soundReady?"접속 중 새 알림이 오면 소리가 납니다.":"브라우저의 소리 허용을 위해 알림음 테스트를 눌러 주세요."):"알림음은 선택 사항이며 사이트를 닫으면 울리지 않습니다.";
+}
+function soundPreference(value){
+  soundEnabled=!!value;try{localStorage.setItem(soundStorageKey,soundEnabled?"on":"off")}catch(_){}
+  updateSoundButton();if(soundEnabled)playBell();else{soundReady=false;try{bell.pause()}catch(_){}updateSoundHint()}
+}
+$("sound-toggle").addEventListener("click",()=>soundPreference(!soundEnabled));
+$("sound-test").addEventListener("click",()=>{soundPreference(true)});
+updateSoundButton();updateSoundHint();
+function clearInbox(){
+  if(inboxUnsub)inboxUnsub();inboxUnsub=null;alerts=[];alertsLoading=false;alertsError="";inboxBaseline=null;openAlertPanel=false;$("alerts-panel").hidden=true;$("alerts-toggle").setAttribute("aria-expanded","false");renderAlerts();
+}
+function startInbox(uid,epoch){
+  if(inboxUnsub)return;
+  alertsLoading=true;alertsError="";renderAlerts();
+  inboxUnsub=onSnapshot(query(collection(db,"users",uid,"alerts"),orderBy("createdAt","desc"),limit(ALERT_LIMIT)),{includeMetadataChanges:true},s=>{
+    if(epoch!==authEpoch||viewer()!==uid)return;
+    // Wait for server confirmation. Read-receipt changes do not trigger sound.
+    const next=rowsFrom(s).filter(a=>ALERT_LABELS[a.type]);
+    alerts=next;alertsLoading=false;alertsError="";
+    if(!s.metadata?.fromCache&&!s.metadata?.hasPendingWrites){
+      const fresh=new Map(next.map(a=>[a.id,stampKey(a.createdAt)]));
+      if(inboxBaseline&&next.some(a=>!a.readAt&&a.actorId!==uid&&inboxBaseline.get(a.id)!==fresh.get(a.id))){
+        playBell();
+      }
+      inboxBaseline=fresh;
+    }
+    renderAlerts();scheduleRender();
+  },e=>{if(epoch!==authEpoch)return;alertsLoading=false;alertsError="알림을 불러오지 못했습니다. 새 규칙 게시 후 새로고침해 주세요.";renderAlerts();console.warn("Inbox unavailable",e?.code)});
+}
+function renderAlerts(){
+  const unread=alerts.filter(a=>!a.readAt).length;
+  $("alert-count").hidden=!unread;$("alert-count").textContent=String(unread);
+  $("alerts-toggle").setAttribute("aria-label",unread?"알림 "+unread+"개 미확인":"알림");
+  $("alerts-read-all").disabled=!unread||alertsLoading||!!alertsError;
+  let html="";
+  if(!viewer())html='<div class="alert-empty">작성 권한이 생성되면 내 알림을 확인할 수 있어요.</div>';
+  else if(alertsLoading)html='<div class="alert-empty">알림을 불러오는 중입니다.</div>';
+  else if(alertsError)html='<div class="alert-empty">'+esc(alertsError)+'</div>';
+  else if(!alerts.length)html='<div class="alert-empty">새로운 알림이 없습니다.</div>';
+  else html=alerts.map(a=>{
+    const p=state.posts.get(a.postId),label=ALERT_LABELS[a.type],message=a.type==="cancel"&&a.actorId===viewer()?"내가 매칭을 취소했습니다.":ALERT_MESSAGES[a.type];
+    return '<button type="button" class="alert-row'+(a.readAt?'':' unread')+'" data-alert="'+esc(a.id)+'"><span class="alert-marker" aria-hidden="true"></span><span class="alert-content"><strong>'+esc(label)+'</strong><span>'+esc(message)+'</span>'+(p?'<span class="alert-post">'+esc(p.note||p.kind)+'</span>':'<span class="alert-post">모집글 확인</span>')+'</span><small>'+esc(ago(a.createdAt))+'</small></button>';
+  }).join("");
+  $("alert-list").innerHTML=html;
+}
+function setAlertsOpen(value){
+  openAlertPanel=value;$("alerts-panel").hidden=!value;$("alerts-toggle").setAttribute("aria-expanded",String(value));
+  if(value){hideAccount();renderAlerts();$("alerts-panel").scrollIntoView({behavior:"smooth",block:"nearest"})}
+}
+$("alerts-toggle").addEventListener("click",()=>setAlertsOpen(!openAlertPanel));
+$("alerts-close").addEventListener("click",()=>setAlertsOpen(false));
+async function readAlerts(items){
+  const uid=requireUid(),unread=items.filter(a=>!a.readAt);
+  if(!unread.length)return;
+  // A transaction prevents a late read receipt from marking a newer replacement event as read.
+  await runTransaction(db,async tx=>{
+    const snapshots=await Promise.all(unread.map(a=>tx.get(alertRef(uid,a.id))));
+    assertUser(uid);
+    snapshots.forEach((s,i)=>{
+      if(s.exists()&&!s.data().readAt&&stampKey(s.data().createdAt)===stampKey(unread[i].createdAt)){
+        tx.update(alertRef(uid,unread[i].id),{readAt:serverTimestamp()});
+      }
+    });
+  });
+}
+$("alerts-read-all").addEventListener("click",()=>action($("alerts-read-all"),async()=>{await readAlerts(alerts);flash("알림을 읽음 처리했습니다.")}));
+$("alert-list").addEventListener("click",ev=>{
+ const button=ev.target.closest("button[data-alert]");if(!button)return;
+ const a=alerts.find(n=>n.id===button.dataset.alert);if(!a)return;
+ setAlertsOpen(false);showPost(a.postId);
+ if(!a.readAt)action(null,()=>readAlerts([a]));
+});
+function cancellationInfo(p){
+  return alerts.filter(a=>a.type==="cancel"&&a.postId===p.id&&!p.matches.some(m=>m.guestId===a.subjectId));
+}
+function activityInfo(p){
+  const my=owns(p),applied=!my&&!!viewer()&&p.comments.some(c=>c.userId===viewer());
+  const matched=p.matches.length>0,canceled=cancellationInfo(p).length>0;
+  const pending=!my&&applied&&!matched&&!canceled&&!closed(p);
+  return {my,applied,matched,canceled,pending,related:my||applied||matched||canceled};
+}
+function activityLabel(p){
+ const a=activityInfo(p);
+ if(a.my)return "내 모집글"+(a.matched?" · 매칭 "+p.matches.length+"건 확정":"")+(a.canceled?" · 취소 이력":"");
+ if(a.matched)return "내 매칭 확정";
+ if(a.canceled)return "매칭 취소";
+ if(a.applied)return closed(p)?"모집 종료 · 미확정":"신청 · 매칭 대기";
+ return "";
+}
+function setMode(value,filter="all"){
+ mode=value;activityFilter=filter;$("activity-summary").hidden=mode!=="mine";
+ $("tab-all").setAttribute("aria-selected",String(mode==="all"));$("tab-mine").setAttribute("aria-selected",String(mode==="mine"));
+ $("feed-title").textContent=mode==="mine"?"내 활동":"전체 모집글";
+ scheduleRender();
+}
+$("tab-all").addEventListener("click",()=>setMode("all"));
+$("tab-mine").addEventListener("click",()=>setMode("mine"));
+$("activity-filters").addEventListener("click",ev=>{const btn=ev.target.closest("[data-filter]");if(btn)setMode("mine",btn.dataset.filter)});
+function renderActivity(all){
+  const counts={all:0,my:0,applied:0,pending:0,matched:0,canceled:0};
+  for(const p of all){const a=activityInfo(p);for(const k of ["my","applied","pending","matched","canceled"])if(a[k])counts[k]++;if(a.related)counts.all++;}
+  if(mode!=="mine")return all;
+  $("activity-filters").innerHTML=[["all","전체 활동"],["my","내 모집글"],["applied","내 신청"],["pending","매칭 대기"],["matched","확정"],["canceled","취소"]].map(([key,name])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(activityFilter===key)+'" class="activity-filter'+(activityFilter===key?' active':'')+'">'+name+' <strong>'+counts[key]+'</strong></button>').join("");
+  $("activity-hint").textContent=!viewer()?"현재 이용자 권한을 연결하면 내 활동을 확인할 수 있어요.":"현재 게시판의 활동 · 취소 이력은 V7 이후 최근 알림 기준";
+  return all.filter(p=>{const a=activityInfo(p);return activityFilter==="all"?a.related:a[activityFilter]});
+}
+let pendingPostTarget=null;
+function initialSharedTarget(){try{const h=new URL(location.href).hash;return /^#post-([A-Za-z0-9]{20})$/.exec(h)?.[1]||null}catch(_){return null}}
+pendingPostTarget=initialSharedTarget();
+function showPost(id){if(!state.posts.has(id)&&!state.loading){flash("모집글이 삭제되었거나 현재 확인할 수 없습니다.",true);return}pendingPostTarget=id;setMode("all")}
+function finishJump(){
+ if(!pendingPostTarget||state.loading||state.feedError)return;
+ const id=pendingPostTarget,el=document.getElementById("post-"+id);
+ if(el){pendingPostTarget=null;requestAnimationFrame(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("post-highlight");setTimeout(()=>el.classList.remove("post-highlight"),2500)})}
+ else if(!state.posts.has(id)){pendingPostTarget=null;flash("공유된 모집글이 삭제되었거나 현재 확인할 수 없습니다.",true)}
+}
+window.addEventListener("hashchange",()=>{const id=initialSharedTarget();if(id)showPost(id)});
+renderAlerts();
+
 onAuthStateChanged(auth,user=>{
  const previous=state.user?.uid||null,next=user?.uid||null;
  const changed=previous!==next;
- if(changed){authEpoch++;stopPrivate();if(previous)closeComposer();}
+ if(changed){authEpoch++;stopPrivate();if(previous){closeComposer();hideAccount();setMode("all");}}
  state.user=user||null;state.authReady=true;
  if(user&&(changed||!profileUnsub)){
    const epoch=authEpoch,uid=user.uid;
@@ -419,6 +636,7 @@ onAuthStateChanged(auth,user=>{
      state.profile=s.exists()?s.data():null;renderAccount();scheduleRender();
    },e=>{if(epoch===authEpoch)flash("내 정보를 불러오지 못했습니다. "+errorText(e),true)});
  }
+ if(user)startInbox(user.uid,authEpoch);
  readyResolve();
  syncSubs();renderAccount();scheduleRender(changed&&!!previous);
 },e=>{state.authReady=true;readyResolve();flash("인증 초기화 실패: "+errorText(e),true);renderAccount()});
@@ -448,7 +666,7 @@ function renderAccount(){
  $("google-restore").hidden=!!u&&!u.isAnonymous;
  $("disconnect").hidden=!u;
 }
-function showAccount(){const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
+function showAccount(){setAlertsOpen(false);const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
 function hideAccount(){$("account-panel").hidden=true;$("account-toggle").setAttribute("aria-expanded","false")}
 $("account-toggle").addEventListener("click",()=>$("account-panel").hidden?showAccount():hideAccount());
 $("account-close").addEventListener("click",hideAccount);
@@ -471,13 +689,13 @@ function commentMarkup(p,c){
  const id=esc(p.id),cid=esc(c.id);
  const match=p.matches.find(m=>m.guestId===c.userId);
  const isSelected=match?.commentId===c.id;
- const canConfirm=owns(p)&&!p.done&&c.userId!==p.authorId&&!match;
+ const canConfirm=owns(p)&&!closed(p)&&c.userId!==p.authorId&&!match;
  const canDelete=!!viewer()&&c.userId===viewer()&&!isSelected;
  const mark=isSelected?'<span class="match-mark">매칭 확정</span>':match?'<span class="match-mark">매칭됨</span>':canConfirm?'<button type="button" class="match-btn" data-action="confirm-match" data-id="'+id+'" data-comment="'+cid+'">매칭 확정</button>':'';
  return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'</div><div class="comment-side"><span>'+esc(ago(c.createdAt))+'</span>'+mark+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
 }
 function replyMarkup(p){
- if(p.done)return "";
+ if(closed(p))return '<div class="reply-reminder">모집이 종료되었습니다. 기존 확정 매칭은 계속 관리할 수 있어요.</div>';
  const id=esc(p.id),pf=profile();
  return '<form class="reply-wrap" data-id="'+id+'" aria-label="'+esc(p.author)+' 게시글 댓글 작성"><div class="reply"><input aria-label="댓글 닉네임" name="commentAuthor" maxlength="40" placeholder="닉네임" value="'+esc(pf.name||"")+'" required><input aria-label="댓글 내용" name="commentText" maxlength="400" placeholder="초대 제안이나 댓글을 남겨주세요." required><button type="submit">등록</button></div><details class="reply-affiliation"><summary>소속 센터·클럽 입력 (선택)</summary><div class="reply-affiliation-grid"><input name="commentCenter" aria-label="댓글 작성자 소속 센터" maxlength="80" placeholder="소속 센터" value="'+esc(pf.homeCenter||"")+'"><input name="commentClub" aria-label="댓글 작성자 소속 클럽" maxlength="80" placeholder="소속 클럽" value="'+esc(pf.club||"")+'"></div></details><div class="reply-reminder">연락 수단은 공개 댓글 대신 매칭 확정 후 교환하세요.</div></form>';
 }
@@ -494,20 +712,22 @@ function captureDrafts(){
 function restoreDrafts(drafts){for(const f of $("feed").querySelectorAll("form")){const d=drafts.get(formKey(f));if(!d)continue;for(const [name,value] of Object.entries(d.values)){const el=f.elements.namedItem(name);if(el){el.value=value;el.dataset.dirty="1"}}const detail=f.querySelector("details");if(detail)detail.open=d.open;if(d.focused){const el=f.elements.namedItem(d.focused);if(el){el.focus({preventScroll:true});if(d.range&&typeof el.setSelectionRange==="function")try{el.setSelectionRange(...d.range)}catch(_){}}}}}
 function render(keep=true){
  const feed=$("feed"),drafts=keep?captureDrafts():new Map();
- const posts=[...state.posts.values()].map(p=>currentPost(p.id)).sort((a,b)=>millis(b.createdAt)-millis(a.createdAt));
- $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":"모집 중 "+posts.filter(p=>!p.done).length+" · 전체 "+posts.length+"건";
- if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":"아직 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';return}
+ const all=[...state.posts.values()].map(p=>currentPost(p.id)).sort((a,b)=>Number(closed(a))-Number(closed(b))||sortStamp(b)-sortStamp(a));
+ const posts=renderActivity(all);
+ $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":mode==="mine"?"내 활동 "+posts.length+"건":"모집 중 "+all.filter(p=>!closed(p)).length+" · 전체 "+all.length+"건";
+ if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":mode==="mine"?"해당 활동이 아직 없습니다.":"아직 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';finishJump();renderAlerts();return}
  feed.innerHTML=posts.map(p=>{
    const id=esc(p.id),kind=esc(p.kind),author=esc(p.author),kindClass=KINDS[p.kind]||"together";
    const isRecruit=p.kind==="게스트 모집"||p.kind==="센터 초대";
    const comments=p.comments||[],dayText=!p.days?.length||p.days.includes("무관")?"요일 무관":p.days.join("·")+(p.days.length===1?"요일":"");
    const rows=comments.map(c=>commentMarkup(p,c)).join("");
    const remaining=p.matches.filter(m=>!comments.some(c=>c.id===m.commentId)).map(m=>privateMatchMarkup(p,m)).join("");
-   const actions=owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(p.done?'모집 재개':'모집 완료')+'</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'">삭제</button></div>':'';
+   const isClosed=closed(p),expired=deadlineExpired(p),bumpOK=canBump(p);
+   const actions=owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(isClosed?(expired?'마감일 변경':'모집 재개'):'모집 완료')+'</button><button type="button" class="text-btn" data-action="bump" data-id="'+id+'" '+(bumpOK?'':'disabled title="등록 또는 마지막 끌어올리기 후 24시간부터 가능"')+'>끌어올리기</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'">삭제</button></div>':'';
    const count=p.matches.length;
-   return '<article class="post post-'+kindClass+(p.done?' complete':'')+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'">'+kind+'</span><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span><span class="date">'+esc(ago(p.createdAt))+'</span></div><span class="status'+(p.done?' done':'')+'">'+(p.done?'모집 완료':'모집 중')+'</span></header><div class="post-content">'+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(p.note||p.kind)+'</h2><div class="focus-band"><div class="focus-item"><div class="focus-label">희망 지역</div><div class="focus-value">'+esc(p.area==="무관"||!p.area?"지역 무관":p.area)+'</div></div><div class="focus-item"><div class="focus-label">희망 시간대</div><div class="focus-value">'+esc(p.time==="무관"||!p.time?"시간 무관":p.time)+'</div><div class="focus-day">'+esc(dayText)+'</div></div></div><div class="details">'+field(isRecruit?"모집 인원":"참여 인원",p.count+"명",true)+field("희망 월",monthText(p.month))+field("희망 운동 센터",p.center||"무관")+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+comments.length+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+replyMarkup(p)+'</section></article>';
+   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'">'+kind+'</span><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span><span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content">'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(p.note||p.kind)+'</h2><div class="focus-band"><div class="focus-item"><div class="focus-label">희망 지역</div><div class="focus-value">'+esc(p.area==="무관"||!p.area?"지역 무관":p.area)+'</div></div><div class="focus-item"><div class="focus-label">희망 시간대</div><div class="focus-value">'+esc(p.time==="무관"||!p.time?"시간 무관":p.time)+'</div><div class="focus-day">'+esc(dayText)+'</div></div></div><div class="details">'+field(isRecruit?"모집 인원":"참여 인원",p.count+"명",true)+field("희망 월",monthText(p.month))+field("희망 운동 센터",p.center||"무관")+'</div><div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button></div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+comments.length+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+replyMarkup(p)+'</section></article>';
  }).join("");
- if(keep)restoreDrafts(drafts);
+ if(keep)restoreDrafts(drafts);finishJump();renderAlerts();
 }
 $("feed").addEventListener("input",e=>{if(e.target.matches("form input,form select"))e.target.dataset.dirty="1"});
 function setDays(days){let keys=days?.length?days:["무관"];$("day-picker").querySelectorAll("input").forEach(el=>el.checked=keys.includes(el.value))}
@@ -520,7 +740,7 @@ function openComposer(post=null){
  if(post&&!owns(post))return;
  editingId=post?.id||null;$("form-title").textContent=post?"모집글 수정":"모집글 등록";$("submit-post").textContent=post?"수정하기":"등록하기";
  const pf=profile();$("author").value=post?.author||pf.name||"";$("home-center").value=post?post.homeCenter||"":pf.homeCenter||"";$("club").value=post?post.club||"":pf.club||"";
- $("kind").value=post?.kind||"같이 운동해요";$("count").value=post?.count||1;setMonthOptions(post?post.month||"":nextMonth());
+ $("kind").value=post?.kind||"같이 운동해요";$("count").value=post?.count||1;setMonthOptions(post?post.month||"":nextMonth());$("deadline").value=post?deadlineDate(post):"";
  setDays(post?.days||["무관"]);$("time").value=post?.time||"무관";$("area").value=post?.area||"무관";$("center").value=post?.center||"무관";$("note").value=post?.note||"";
  adjustCountLabel();$("composer").hidden=false;$("new-post").setAttribute("aria-expanded","true");$("composer").scrollIntoView({behavior:"smooth",block:"start"});$("area").focus({preventScroll:true});
 }
@@ -531,14 +751,16 @@ $("post-form").addEventListener("submit",ev=>{
  ev.preventDefault();action($("submit-post"),async()=>{
    const editId=editingId,count=Number($("count").value),pf=pfData($("author").value,$("home-center").value,$("club").value);
    if(!Number.isInteger(count)||count<1||count>999)fail("인원은 1~999명으로 입력해 주세요.");
-   const kind=$("kind").value,month=$("month").value;
+   const kind=$("kind").value,month=$("month").value,deadline=parseDeadline($("deadline").value);
+   const previousDeadline=editId?deadlineMillis(currentPost(editId)):NaN;
+   if(deadline!==null&&deadline<=Date.now()&&deadline!==previousDeadline)fail("오늘 또는 이후의 모집 마감일을 선택해 주세요.");
    if(!Object.hasOwn(KINDS,kind)||month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))fail("모집 목적 또는 희망 월을 확인해 주세요.");
-   const data={author:pf.name,homeCenter:pf.homeCenter,club:pf.club,kind,count,month,days:currentDays(),time:clean($("time").value,40)||"무관",area:clean($("area").value,60)||"무관",center:clean($("center").value,80)||"무관",note:clean($("note").value,240)};
+   const data={deadlineAt:deadline===null?null:Timestamp.fromMillis(deadline),author:pf.name,homeCenter:pf.homeCenter,club:pf.club,kind,count,month,days:currentDays(),time:clean($("time").value,40)||"무관",area:clean($("area").value,60)||"무관",center:clean($("center").value,80)||"무관",note:clean($("note").value,240)};
    checkPublic(data.time,data.area,data.center,data.note);
    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);
    if(editId){const p=currentPost(editId);if(!p||p.authorId!==uid)fail("본인이 작성한 글만 수정할 수 있습니다.");batch.update(postRef(editId),{...data,updatedAt:serverTimestamp()})}
-   else {batch.set(doc(collection(db,"posts")),{...data,authorId:uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),done:false,deleted:false})}
-   writeProfile(batch,uid,pf);await batch.commit();closeComposer();flash(editId?"모집글을 수정했습니다.":"모집글이 등록되었습니다.");window.scrollTo({top:0,behavior:"smooth"});
+   else {batch.set(doc(collection(db,"posts")),{...data,bumpedAt:null,authorId:uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),done:false,deleted:false})}
+   writeProfile(batch,uid,pf);await batch.commit();closeComposer();if(!editId&&mode==="mine")setMode("mine","my");flash(editId?"모집글을 수정했습니다.":"모집글이 등록되었습니다.");window.scrollTo({top:0,behavior:"smooth"});
  });
 });
 function cleanDraft(form,name){const el=form.elements.namedItem(name);if(el){el.value="";delete el.dataset.dirty}}
@@ -547,10 +769,10 @@ $("feed").addEventListener("submit",ev=>{
  const p=currentPost(form.dataset.id);if(!p)return;
  action(form.querySelector("button[type=submit]"),async()=>{
   if(form.classList.contains("reply-wrap")){
-    if(p.done)fail("모집이 완료된 글입니다.");
+    if(closed(p))fail("모집이 종료된 글입니다.");
     const val=name=>form.elements.namedItem(name).value;
     const pf=pfData(val("commentAuthor"),val("commentCenter"),val("commentClub")),text=clean(val("commentText"),400);if(!text)fail("댓글을 입력해 주세요.");checkPublic(text);
-    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);batch.set(doc(commentsRef(p.id)),{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,text,createdAt:serverTimestamp()});writeProfile(batch,uid,pf);
+    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db),commentDoc=doc(commentsRef(p.id));batch.set(commentDoc,{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,text,createdAt:serverTimestamp()});queueAlert(batch,p.authorId,"comment",p.id,commentDoc.id,uid);writeProfile(batch,uid,pf);
     cleanDraft(form,"commentText");try{await batch.commit()}catch(e){const now=[...$("feed").querySelectorAll("form.reply-wrap")].find(f=>f.dataset.id===p.id);const el=now?.elements.namedItem("commentText");if(el){el.value=text;el.dataset.dirty="1"}throw e}
     flash("댓글을 등록했습니다.");scheduleRender();return;
   }
@@ -561,14 +783,21 @@ $("feed").addEventListener("submit",ev=>{
     if(!confirm("이 연락 수단을 매칭된 상대에게만 공유할까요?"))return;
     const ownField=m.ownerId===uid?"ownerContact":"guestContact";
     for(const el of form.querySelectorAll("input,select"))delete el.dataset.dirty;
-    await updateDoc(matchRef(p.id,m.id),{[ownField]:{method,value},updatedAt:serverTimestamp()});flash("연락 수단을 공유했습니다.");return;
+    const previous=m[ownField];if(previous?.method===method&&previous?.value===value){flash("이미 공유한 연락 수단입니다.");return}const batch=writeBatch(db);batch.update(matchRef(p.id,m.id),{[ownField]:{method,value},updatedAt:serverTimestamp()});queueAlert(batch,m.ownerId===uid?m.guestId:m.ownerId,"contact",p.id,m.guestId,uid);await batch.commit();flash("연락 수단을 공유했습니다.");return;
   }
  });
 });
-async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);flash("연락 수단을 복사했습니다.");return}}catch(_){}const input=document.createElement("textarea");input.value=value;input.style.position="fixed";input.style.left="-9999px";document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}input.remove();flash(ok?"연락 수단을 복사했습니다.":"표시된 연락 수단을 직접 복사해 주세요.",!ok)}
+function postShareUrl(pid){const url=new URL(location.href);url.search="";url.hash="post-"+pid;return url.href}
+async function sharePost(p){
+ const url=postShareUrl(p.id);
+ if(navigator.share){try{await navigator.share({title:"같이 스쿼시 · "+p.kind,text:(p.area||"지역 무관")+" · "+(p.time||"시간 무관"),url});return}catch(e){if(e?.name==="AbortError")return}}
+ if(!(await copyText(url,"모집글 링크")))window.prompt("아래 주소를 복사해 공유해 주세요.",url);
+}
+async function copyText(value,label="연락 수단"){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);flash(label+"을 복사했습니다.");return true}}catch(_){}const input=document.createElement("textarea");input.value=value;input.style.position="fixed";input.style.left="-9999px";document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}input.remove();flash(ok?label+"을 복사했습니다.":label+"을 직접 복사해 주세요.",!ok);return ok}
 $("feed").addEventListener("click",ev=>{
  const button=ev.target.closest("button[data-action]");if(!button)return;
  const p=currentPost(button.dataset.id);if(!p)return;const type=button.dataset.action;
+ if(type==="share"){void sharePost(p);return}
  if(type==="edit"){if(owns(p))openComposer(p);return}
  action(button,async()=>{
   const uid=requireUid();
@@ -579,19 +808,27 @@ $("feed").addEventListener("click",ev=>{
     await deleteDoc(doc(commentsRef(p.id),c.id));flash("댓글을 삭제했습니다.");return;
   }
   if(type==="confirm-match"){
-    if(!owns(p)||p.done)return;const c=p.comments.find(c=>c.id===button.dataset.comment);
+    if(!owns(p)||closed(p))return;const c=p.comments.find(c=>c.id===button.dataset.comment);
     if(!c||c.userId===uid||p.matches.some(m=>m.guestId===c.userId))return;
     if(!confirm(c.author+"님과 매칭을 확정할까요? 각자 원하는 연락 수단을 공유할 수 있습니다."))return;
-    await setDoc(matchRef(p.id,c.userId),{ownerId:uid,guestId:c.userId,commentId:c.id,commentAuthor:c.author,ownerContact:null,guestContact:null,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});flash(c.author+"님과 매칭이 확정되었습니다.");return;
+    const batch=writeBatch(db);batch.set(matchRef(p.id,c.userId),{ownerId:uid,guestId:c.userId,commentId:c.id,commentAuthor:c.author,ownerContact:null,guestContact:null,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});queueAlert(batch,c.userId,"match",p.id,c.userId,uid);await batch.commit();flash(c.author+"님과 매칭이 확정되었습니다.");return;
   }
   if(["cancel-match","withdraw-contact","copy-contact"].includes(type)){
     const m=p.matches.find(m=>m.id===button.dataset.match);if(!m||!participating(p,m))return;
-    if(type==="cancel-match"){if(!confirm("매칭을 취소할까요? 교환 영역의 연락 수단은 제거됩니다. 이미 확인·복사한 내용은 회수할 수 없습니다."))return;await deleteDoc(matchRef(p.id,m.id));flash("매칭을 취소했습니다.");return}
+    if(type==="cancel-match"){if(!confirm("매칭을 취소할까요? 교환 영역의 연락 수단은 제거됩니다. 이미 확인·복사한 내용은 회수할 수 없습니다."))return;const batch=writeBatch(db);batch.delete(matchRef(p.id,m.id));queueAlert(batch,m.ownerId,"cancel",p.id,m.guestId,uid);queueAlert(batch,m.guestId,"cancel",p.id,m.guestId,uid);await batch.commit();flash("매칭을 취소했습니다.");return}
     if(type==="withdraw-contact"){if(!visibleContact(p,m,uid))return;if(!confirm("내 연락 수단 공유를 취소할까요? 이미 확인한 내용은 회수할 수 없습니다."))return;await updateDoc(matchRef(p.id,m.id),{[m.ownerId===uid?"ownerContact":"guestContact"]:null,updatedAt:serverTimestamp()});flash("내 연락 수단 공유를 취소했습니다.");return}
     const contact=visibleContact(p,m,m.ownerId===uid?m.guestId:m.ownerId);if(contact)await copyText(contact.value);return;
   }
   if(!owns(p))return;
-  if(type==="toggle"){await updateDoc(postRef(p.id),{done:!p.done,updatedAt:serverTimestamp()});flash(p.done?"모집을 재개했습니다.":"모집 완료로 변경했습니다.");return}
+  if(type==="toggle"){
+    if(deadlineExpired(p)){openComposer(p);flash("모집을 재개하려면 마감일을 연장하거나 비워 주세요. 수동 완료 상태라면 수정 후 모집 재개를 눌러 주세요.");return}
+    await updateDoc(postRef(p.id),{done:!p.done,updatedAt:serverTimestamp()});flash(p.done?"모집을 재개했습니다.":"모집 완료로 변경했습니다.");return
+  }
+  if(type==="bump"){
+    if(!canBump(p))fail("끌어올리기는 모집 중인 글에 한해 등록 또는 마지막 끌어올림 후 24시간부터 가능합니다.");
+    if(!confirm("이 모집글을 최신 목록 상단으로 끌어올릴까요?"))return;
+    await updateDoc(postRef(p.id),{bumpedAt:serverTimestamp(),updatedAt:serverTimestamp()});flash("모집글을 끌어올렸습니다.");return
+  }
   if(type==="delete"){
     if(!confirm("이 모집글과 댓글, 연락처 교환 내용을 삭제할까요? 이미 상대방이 확인한 연락처는 회수할 수 없습니다."))return;
     const [comments,matches]=await Promise.all([getDocsFromServer(commentsRef(p.id)),getDocsFromServer(matchesRef(p.id))]);
@@ -603,6 +840,13 @@ $("feed").addEventListener("click",ev=>{
  });
 });
 renderAccount();render(false);
+let lifecycleFingerprint="";
+function refreshLifecycle(){
+ const next=[...state.posts.values()].map(p=>p.id+":"+String(closed(p))+":"+String(canBump(p))).join("|");
+ if(next!==lifecycleFingerprint){lifecycleFingerprint=next;scheduleRender()}
+}
+setInterval(refreshLifecycle,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLifecycle()});
 
 // Public visit totals; identity markers are private, the count documents contain no UID.
 function koreaDayKey(date=new Date()){
