@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f2">
+<title>같이 스쿼시 · 교류 매칭</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f2;--surface:#fff;--ink:#18251f;--muted:#617067;--line:#e3e7e0;--green:#216345;--green-dark:#174d35;--green-tint:#e9f2ec;--radius:15px;--shadow:0 2px 8px #172b1d06;font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9ecbb0;outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button,input,select,textarea{border-radius:8px}
+button{border:1px solid transparent;background:none;color:inherit;font-weight:650;white-space:nowrap}
+a{color:inherit}
+.header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1040px;margin:auto;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{width:38px;height:38px;background:var(--green);border-radius:10px;color:#fff;display:grid;place-items:center;flex:none;position:relative;overflow:hidden}
+.mark:after{content:"";position:absolute;left:0;top:19px;width:100%;height:3px;background:#d9ec65;transform:rotate(-35deg)}
+.mark:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:white;left:9px;top:7px}
+.brand-title{font-size:21px;letter-spacing:-.9px;font-weight:850;line-height:1.18}
+.brand-sub{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
+.primary{background:var(--green);color:white;border-color:var(--green);padding:11px 17px;min-height:44px}
+.primary:hover{background:var(--green-dark)}
+.secondary{padding:9px 15px;border:1px solid #d9dfd8;background:white}
+.secondary:hover{background:#f3f6f1}
+.text-btn{padding:5px 7px;color:var(--muted);font-size:13px;font-weight:600}
+.text-btn:hover{background:#f1f4ef;color:var(--green-dark)}
+.danger{color:#a34b42}
+.container{max-width:1040px;margin:auto;padding:26px 26px 50px}
+.feed-heading{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 13px}
+.feed-heading h1{margin:0;font-size:19px;letter-spacing:-.6px}
+.feed-count{color:var(--muted);font-size:13px}
+.local-note{font-size:12px;color:var(--muted);margin:0 0 16px;display:flex;align-items:center;gap:7px}
+.local-note::before{content:"";height:6px;width:6px;background:#7b947e;border-radius:50%;flex:none}
+.feed{display:flex;flex-direction:column;gap:14px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px 22px 16px}
+.post.complete{background:#fafbf9}
+.post.complete .post-headline,.post.complete .detail-value{color:#6a766e}
+.post-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.post-meta-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:750;line-height:1.25}
+.badge.together{background:#e7f1eb;color:#216345}
+.badge.guest{background:#fff0dd;color:#95621e}
+.badge.exchange{background:#e7eefb;color:#375b96}
+.badge.invite{background:#f0eafa;color:#725193}
+.author{font-size:13px;color:#53645a;font-weight:700}
+.date{color:#849087;font-size:12px}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green)}
+.status:before{content:"";width:6px;height:6px;background:#43885d;border-radius:50%}
+.status.done{color:#7c887c}
+.status.done:before{background:#aab5a9}
+.post-headline{font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.55px;margin:0 0 14px;overflow-wrap:anywhere}
+.details{background:#f7f9f6;border:1px solid #edf0eb;border-radius:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 1.35fr;padding:11px 12px;gap:0;margin-bottom:12px}
+.detail{padding:0 12px;min-width:0;border-left:1px solid #e7ebe5}
+.detail:first-child{padding-left:0;border:0}
+.detail:last-child{padding-right:0}
+.detail-label{font-size:11px;color:var(--muted);margin-bottom:3px}
+.detail-value{font-size:14px;font-weight:750;word-break:keep-all;overflow-wrap:anywhere}
+.detail-value.important{color:var(--green)}
+.own-actions{display:flex;justify-content:flex-end;gap:4px;margin:-3px 0 7px}
+.comments{border-top:1px solid var(--line);padding-top:10px}
+.comments-head{display:flex;align-items:center;gap:6px;font-size:13px;color:#59695e;font-weight:700;margin-bottom:6px}
+.comment{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 0;border-bottom:1px solid #f0f2ef;align-items:start}
+.comment:last-of-type{border-bottom:none}
+.comment-text{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;color:#36473d;line-height:1.55}
+.comment-name{font-weight:750;color:#26382d;margin-right:8px;font-size:13px}
+.comment-side{display:flex;align-items:center;gap:4px;color:#87948a;font-size:11px}
+.reply{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:7px;margin-top:9px}
+.reply input{width:100%;border:1px solid #dde3dc;background:#fff;padding:9px 10px;min-width:0;font-size:13px}
+.reply button{color:var(--green);background:#edf4ee;border:1px solid #dbe9de;padding:8px 13px;font-size:13px}
+.reply button:hover{background:#e2eee4}
+.panel{background:#fff;box-shadow:var(--shadow);border:1px solid #c5d7ca;border-radius:var(--radius);padding:20px 22px;margin-bottom:20px}
+.panel[hidden]{display:none!important}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.panel-header h2{font-size:18px;margin:0;letter-spacing:-.5px}
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 12px}
+.field{min-width:0}
+.field label,.field .field-title{display:block;font-size:12px;color:#526159;font-weight:700;margin-bottom:5px}
+.field input:not([type=checkbox]),.field select,.field textarea{width:100%;border:1px solid #dce2dc;height:41px;padding:9px 10px;min-width:0;background:white;color:var(--ink)}
+.field textarea{height:auto;min-height:62px;resize:vertical}
+.span2{grid-column:span 2}
+.span4{grid-column:1/-1}
+.day-picker{display:flex;flex-wrap:wrap;gap:4px}
+.day-picker label{margin:0;position:relative}
+.day-picker input{position:absolute;opacity:0;pointer-events:none}
+.day-picker span{display:block;border:1px solid #dce2dc;color:#64736a;padding:8px 11px;border-radius:7px;line-height:1.2;min-width:35px;text-align:center;cursor:pointer;font-size:13px;font-weight:600}
+.day-picker input:checked+span{background:var(--green-tint);color:var(--green);border-color:#9ebfa7;font-weight:750}
+.day-picker input:focus-visible+span{outline:3px solid #9ecbb0;outline-offset:2px}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;align-items:center}
+.form-hint{margin-right:auto;color:var(--muted);font-size:12px}
+.notice{padding:10px 14px;margin-bottom:14px;border:1px solid #c5d7ca;background:#edf5ef;color:var(--green-dark);font-size:13px;border-radius:9px}
+.notice[hidden]{display:none}
+.empty{border:1px dashed #cbd5cb;border-radius:12px;padding:45px 15px;color:var(--muted);text-align:center}
+.footer{padding:18px 0;text-align:center;font-size:12px;color:#849087}
+@media (max-width:700px){
+.header-inner{padding:14px 15px}.brand{gap:9px}.brand-title{font-size:19px}.brand-sub{font-size:11px}.mark{width:34px;height:34px}.primary{padding:10px 13px;font-size:13px}.container{padding:19px 13px 38px}
+.feed-heading h1{font-size:18px}.local-note{font-size:11px;margin-bottom:12px}.post{padding:14px 13px 13px;border-radius:12px}.post-header{margin-bottom:8px}.post-meta-left{gap:7px}.author{font-size:12px}.post-headline{font-size:17px;margin-bottom:11px}
+.details{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;row-gap:11px}.detail{padding:0 9px}.detail:nth-child(4){border-left:0;padding-left:0}.detail:nth-child(3){padding-right:0}.detail-value{font-size:13px}.detail-label{font-size:11px}
+.comments-head{font-size:12px}.comment-text{font-size:13px}.comment-side{font-size:10px}.reply{grid-template-columns:76px minmax(0,1fr) auto;gap:5px}.reply input{font-size:12px;padding:9px 7px}.reply button{padding:8px;font-size:12px}
+.panel{padding:15px 13px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}.span2,.span4{grid-column:1/-1}.day-picker span{padding:9px 10px}.form-hint{max-width:45%}.form-actions .secondary{padding:9px 12px}
+}
+@media (max-width:360px){.brand-sub{display:none}.mark{width:30px;height:30px}.header-inner{padding:12px 11px}.brand-title{font-size:17px}.container{padding:15px 10px}.post{padding:12px 10px}.reply{grid-template-columns:66px minmax(0,1fr) auto}.detail{padding:0 6px}.day-picker span{padding:8px}}
+
+/* Region and availability are the primary information on every card. */
+.focus-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#eaf3ed;border:1px solid #cee2d3;border-radius:11px;margin:0 0 11px;overflow:hidden}
+.focus-item{padding:13px 15px;min-width:0}
+.focus-item+ .focus-item{border-left:1px solid #d0e2d4}
+.focus-label{font-size:12px;font-weight:750;color:#46694f;margin-bottom:4px}
+.focus-value{font-size:23px;line-height:1.25;color:#164b31;font-weight:850;letter-spacing:-.5px;overflow-wrap:anywhere;word-break:keep-all}
+.focus-day{font-size:15px;color:#46694f;font-weight:750;margin-top:4px;overflow-wrap:anywhere}
+.details{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.8fr);padding:9px 12px;margin-bottom:12px}
+.detail:nth-child(3){padding-right:0}
+.affiliation{font-size:12px;color:#6a7a6e;overflow-wrap:anywhere;margin:-5px 0 11px}
+.comment-affiliation{font-size:11px;color:#7c8a7f;margin-top:2px;overflow-wrap:anywhere}
+.post.complete .focus-value{color:#647b69}
+.comment{grid-template-columns:minmax(0,1fr) auto;padding:10px 0;gap:5px 9px}
+.comment-main{min-width:0}
+.comment-text{white-space:pre-wrap}
+.comment-name{display:inline-block}
+.comment-side{flex-wrap:wrap;justify-content:flex-end;gap:5px;align-self:start}
+.match-btn{font-size:12px;padding:6px 9px;background:#236b47;color:white;border-radius:7px;line-height:1.25}
+.match-btn:hover{background:#174d35}
+.match-mark{font-size:11px;color:#216345;background:#e7f2eb;border-radius:5px;padding:4px 6px;font-weight:750}
+.private-match{grid-column:1/-1;min-width:0;background:#edf5ef;border:1px solid #a9cbb1;border-radius:10px;padding:12px 13px;margin-top:4px}
+.private-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.private-title{font-weight:800;color:#1b593b;font-size:14px}
+.private-tag{font-size:11px;color:#527961;font-weight:700;background:white;border:1px solid #c9ded0;padding:3px 6px;border-radius:5px}
+.private-note{font-size:12px;color:#5d7463;margin:5px 0 10px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:7px 0 9px}
+.contact-box{min-width:0;background:#fff;border:1px solid #d7e6da;border-radius:7px;padding:8px 10px;font-size:12px;color:#5d7463;overflow-wrap:anywhere}
+.contact-box strong{display:block;font-size:12px;color:#2c6142;margin-bottom:3px}
+.contact-value{font-weight:700;color:#263d30;white-space:pre-wrap;overflow-wrap:anywhere}
+.contact-form{display:grid;grid-template-columns:151px minmax(0,1fr) auto;gap:6px}
+.contact-form input,.contact-form select{width:100%;min-width:0;background:#fff;border:1px solid #cbded0;padding:8px;font-size:12px;color:#253d2d}
+.contact-form .primary{font-size:12px;min-height:35px;padding:8px 10px}
+.private-actions{display:flex;gap:5px;justify-content:flex-end;margin-top:3px}
+.copy-contact{padding:3px 7px;margin-top:4px;border:1px solid #d3e3d7;border-radius:5px;font-size:11px;color:#256540;background:#f5faf6}
+.reply-wrap{margin-top:9px}
+.reply{margin-top:0}
+.reply-affiliation{font-size:11px;color:#6a7c6e;margin-top:5px}
+.reply-affiliation summary{cursor:pointer;display:list-item;max-width:max-content}
+.reply-affiliation-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.reply-affiliation-grid input{width:100%;min-width:0;padding:7px 8px;border:1px solid #dde3dc;background:#fff;font-size:12px}
+.reply-reminder{font-size:11px;color:#76867a;margin-top:4px}
+.priority-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:10px;padding:12px;background:#eaf3ed;border-radius:9px;border:1px solid #cfdfd2;margin-bottom:12px}
+.priority-fields .field label,.priority-fields .field .field-title{color:#215b3d;font-size:13px}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 11px;margin-bottom:12px;background:#f8f9f6;border:1px solid #e1e7df;border-radius:8px}
+.demo-bar label{font-size:12px;color:#758278;font-weight:700}
+.demo-bar select{min-width:0;max-width:240px;flex:0 1 auto;background:#fff;border:1px solid #d6dfd6;padding:7px 8px;font-size:12px;color:#3b503f}
+.demo-bar .demo-desc{font-size:11px;color:#7d8b80;flex:1;overflow-wrap:anywhere}
+.match-count{color:#256746;font-weight:700;font-size:12px}
+@media(max-width:700px){
+.focus-item{padding:11px 10px}.focus-value{font-size:19px;line-height:1.3}.focus-label{font-size:11px}.focus-day{font-size:13px}
+.details{grid-template-columns:.8fr 1fr 1.35fr;padding:9px 8px;gap:0}.detail{padding:0 7px}.detail:nth-child(3){padding-right:0}
+.affiliation{font-size:11px;margin:-4px 0 9px}
+.contact-form{grid-template-columns:minmax(0,1fr) auto}.contact-form select{grid-column:1/-1}
+.private-match{padding:10px}.contact-grid{gap:6px}.contact-box{padding:7px 8px}
+.demo-bar{flex-wrap:wrap;justify-content:flex-start;gap:5px 8px}.demo-bar select{max-width:100%}.demo-bar .demo-desc{flex:1 0 100%}
+.priority-fields{grid-template-columns:1fr 1fr;gap:9px}.priority-fields .day-field{grid-column:1/-1}
+.comment-side{max-width:110px}.match-btn{font-size:11px;padding:6px 7px}
+}
+@media(max-width:375px){.focus-value{font-size:17px}.focus-item{padding:10px 8px}.focus-day{font-size:11px}.detail-value{font-size:12px}.demo-bar select{max-width:100%;width:100%}.reply-affiliation-grid{grid-template-columns:1fr}}
+
+/* V3: A distinct enclosure for each post and its own conversation. */
+:root{--bg:#e5ebe6}
+.feed{gap:26px}
+.post{
+  --post-accent:#34734d;--post-header:#e8f0e9;
+  padding:0;border:1.5px solid #aabbb0;border-top:4px solid var(--post-accent);
+  border-radius:13px;background:#fff;overflow:hidden;
+  box-shadow:0 3px 0 #77938326,0 6px 14px #244b3210;
+}
+.post-guest{--post-accent:#bd8a38;--post-header:#faf0e0}
+.post-exchange{--post-accent:#6080b1;--post-header:#eaf0fa}
+.post-invite{--post-accent:#8b6bb1;--post-header:#f1ebf8}
+.post.complete{--post-accent:#9eac9f;--post-header:#edf0ed;background:#f9faf9;border-color:#b5bfb5;border-top-color:var(--post-accent)}
+.post-header{
+  margin:0;padding:13px 20px;background:var(--post-header);
+  border-bottom:1px solid #d3ded4;min-height:52px
+}
+.post-header .badge{font-weight:800;font-size:13px;border:1px solid #0000000d;padding:5px 10px;background:#fff}
+.post-header .status{background:#fff;border:1px solid #d5e2d7;padding:4px 8px;border-radius:6px;font-weight:700}
+.post-header .author{color:#31463a}
+.post-header .date{color:#627468}
+.post-content{padding:17px 20px 13px}
+.post-content .affiliation{margin:0 0 8px;font-size:12px}
+.post-content .post-headline{margin:0 0 12px}
+.post-content .details{margin-bottom:0}
+.post-content .own-actions{margin:9px -5px -4px 0}
+.comments{
+  border-top:1px solid #c6d3c8;background:#f3f6f3;
+  padding:12px 20px 14px
+}
+.comments-head{color:#344f3c;margin:0 0 4px;font-size:13px}
+.comments-head:before{content:"";width:11px;height:9px;border:1.5px solid #6f8875;border-radius:3px;display:inline-block}
+.comment{border-bottom:1px solid #dce5dc;padding:9px 0}
+.reply-wrap{padding-top:8px;border-top:1px solid #dce5dc}
+.reply-wrap:first-child{border-top:0}
+.private-match{background:#e4f0e7;border-color:#a1c5ab}
+@media(max-width:700px){
+  .feed{gap:19px}
+  .post{padding:0;border-radius:11px;border-width:1.5px;border-top-width:4px}
+  .post-header{padding:10px 12px;min-height:45px}
+  .post-header .badge{font-size:12px;padding:4px 7px}
+  .post-header .status{font-size:11px;padding:3px 6px}
+  .post-content{padding:12px 12px 11px}
+  .post-content .affiliation{font-size:11px;margin:0 0 7px}
+  .post-content .post-headline{margin-bottom:10px}
+  .comments{padding:10px 12px 12px}
+}
+@media(max-width:360px){
+  .post-header,.post-content,.comments{padding-left:10px;padding-right:10px}
+  .post-header .post-meta-left{gap:5px}
+}
+
+
+/* Firebase V4: account management is optional, never a barrier to browsing. */
+.account-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #bfcfc1;border-radius:10px;margin-bottom:17px;padding:12px 14px}
+.account-bar strong{display:block;font-size:14px;color:#244f34;overflow-wrap:anywhere}
+.account-bar span{display:block;font-size:12px;color:#617067;margin-top:2px;overflow-wrap:anywhere}
+.account-bar button{font-size:12px;flex:none}
+.account-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.account-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-top:10px}
+.account-actions .secondary{font-size:12px}
+.account-help{font-size:12px;color:#607166;line-height:1.6;margin:0 0 10px}
+.account-divider{height:1px;background:#e0e7df;margin:15px 0 5px}
+[hidden]{display:none!important}
+.notice.error{color:#8d352d;background:#fff1ee;border-color:#e0b8b1}
+.notice{position:sticky;top:8px;z-index:10;box-shadow:var(--shadow)}
+.reply-reminder{color:#67796b}
+@media(max-width:700px){.account-bar{padding:10px 12px}.account-fields{grid-template-columns:1fr}.account-actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><div><div class="brand-title">같이 스쿼시</div><span class="brand-sub">운동·게스트·교류전 매칭</span></div></div>
+    <button type="button" id="new-post" disabled class="primary" aria-expanded="false" aria-controls="composer">＋ 모집글 등록</button>
+  </div>
+</header>
+<main class="container">
+  <div class="account-bar">
+    <div><strong id="account-status">방문자</strong><span id="account-description">로그인 없이 글과 댓글을 볼 수 있어요.</span></div>
+    <button id="account-toggle" type="button" class="secondary" aria-controls="account-panel" aria-expanded="false">내 정보</button>
+  </div>
+  <section id="account-panel" class="panel account-panel" hidden aria-label="내 정보">
+    <div class="panel-header"><h2>내 정보</h2><button id="account-close" type="button" class="text-btn">닫기 ×</button></div>
+    <p id="account-help" class="account-help">처음 활동하면 이 브라우저에 익명 이용자 권한이 생성됩니다. 브라우저 데이터를 삭제하면 권한을 잃을 수 있습니다.</p>
+    <form id="profile-form">
+      <div class="account-fields">
+        <div class="field"><label for="profile-name">닉네임</label><input id="profile-name" maxlength="40" placeholder="닉네임 또는 클럽명" required></div>
+        <div class="field"><label for="profile-center">소속 센터 (선택)</label><input id="profile-center" maxlength="80" placeholder="자유 입력"></div>
+        <div class="field"><label for="profile-club">소속 클럽 (선택)</label><input id="profile-club" maxlength="80" placeholder="자유 입력"></div>
+      </div>
+      <div class="account-actions"><button class="primary" type="submit">내 정보 저장</button></div>
+    </form>
+    <div class="account-divider"></div>
+    <div class="account-actions">
+      <button id="google-link" type="button" class="secondary" hidden>Google 계정 연결</button>
+      <button id="google-restore" type="button" class="secondary" hidden>연결한 Google 계정으로 접속</button>
+      <button id="disconnect" type="button" class="text-btn danger" hidden>이 기기 연결 해제</button>
+    </div>
+    <p id="account-link-help" class="account-help">Google 연결은 선택 사항이며, 연결 후 다른 기기에서도 기존 작성 권한을 이용할 수 있습니다. 구글 실명·이메일은 게시판에 표시하지 않습니다.</p>
+  </section>
+  <section id="composer" class="panel" aria-labelledby="form-title" hidden>
+    <div class="panel-header"><h2 id="form-title">모집글 등록</h2><button class="text-btn" type="button" id="close-form" aria-label="작성 닫기">닫기 ×</button></div>
+    <form id="post-form">
+      <div class="priority-fields">
+        <div class="field"><label for="area">희망 지역</label><input id="area" maxlength="60" placeholder="예: 경기 / 무관" list="areas"><datalist id="areas"><option>무관</option><option>서울</option><option>경기</option><option>인천</option><option>서울·경기</option><option>강원</option><option>충청</option><option>경상</option><option>전라</option><option>제주</option></datalist></div>
+        <div class="field"><label for="time">희망 시간대</label><input id="time" maxlength="40" placeholder="무관 또는 직접 입력" list="times"><datalist id="times"><option>무관</option><option>오전</option><option>오후</option><option>저녁</option><option>협의</option></datalist></div>
+        <div class="field day-field"><span class="field-title" id="day-label">희망 요일 (복수 선택)</span><div class="day-picker" role="group" aria-labelledby="day-label" id="day-picker"></div></div>
+      </div>
+      <div class="formgrid">
+        <div class="field"><label for="author">닉네임 또는 클럽명</label><input id="author" maxlength="40" placeholder="예: 스쿼시러버" required></div>
+        <div class="field"><label for="kind">목적</label><select id="kind"><option>같이 운동해요</option><option>게스트 모집</option><option>교류전</option><option>센터 초대</option></select></div>
+        <div class="field"><label id="count-label" for="count">참여 인원</label><input type="number" id="count" min="1" max="999" step="1" value="1" required></div>
+        <div class="field"><label for="month">희망 월 (선택)</label><input type="month" id="month"></div>
+        <div class="field span2"><label for="home-center">소속 센터 (선택)</label><input id="home-center" maxlength="80" placeholder="현재 운동하는 센터명 · 자유 입력"></div>
+        <div class="field span2"><label for="club">소속 클럽 (선택)</label><input id="club" maxlength="80" placeholder="현재 소속된 클럽명 · 자유 입력"></div>
+        <div class="field span2"><label for="center">희망 운동 센터</label><input id="center" maxlength="80" placeholder="예: 세화스쿼시 / 무관"></div>
+        <div class="field span2"><label for="note">추가 요청 내용 (선택)</label><textarea id="note" rows="2" maxlength="240" placeholder="예: 센터에 초대해 주세요!"></textarea></div>
+      </div>
+      <div class="form-actions"><span class="form-hint">미입력 조건은 무관 또는 협의로 표시 · 연락처는 공개글에 쓰지 마세요</span><button type="button" class="secondary" id="cancel-form">취소</button><button class="primary" type="submit" id="submit-post">등록하기</button></div>
+    </form>
+  </section>
+  <div class="feed-heading"><h1>전체 모집글</h1><span class="feed-count" id="feed-count"></span></div>
+  <p class="local-note" id="storage-note">서비스에 연결 중입니다.</p>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
+  <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
+  <footer class="footer">같이 스쿼시 · 교류 매칭</footer>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, GoogleAuthProvider, linkWithPopup, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC5JLMO5ynwmkyEwc1EcsT8xdF9yM86cPE",
+  authDomain: "squash-together.firebaseapp.com",
+  projectId: "squash-together",
+  storageBucket: "squash-together.firebasestorage.app",
+  messagingSenderId: "518584285557",
+  appId: "1:518584285557:web:a6f0f237b0d7f2bb08bb3c"
+};
+// Analytics is intentionally omitted in this initial version.
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const KINDS={"같이 운동해요":"together","게스트 모집":"guest","교류전":"exchange","센터 초대":"invite"};
+const DAY_LIST=["무관","월","화","수","목","금","토","일"];
+const CONTACT_TYPES=["카카오톡 오픈채팅 링크","카카오톡 ID","전화번호","기타 연락 방법"];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nextMonth=()=>{let d=new Date();d.setMonth(d.getMonth()+1,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const monthText=v=>{if(!/^\d{4}-\d{2}$/.test(v||""))return "협의";let [y,m]=v.split("-");return y+"년 "+Number(m)+"월"};
+const millis=v=>typeof v?.toMillis==="function"?v.toMillis():typeof v==="number"?v:Date.now();
+const rowsFrom=snap=>snap.docs.map(s=>({...s.data({serverTimestamps:"estimate"}),id:s.id}));
+const state={user:null,profile:null,posts:new Map(),comments:new Map(),matches:new Map(),loading:true,feedError:"",authReady:false};
+const commentSubs=new Map(),matchSubs=new Map();
+let profileUnsub=null,authEpoch=0,pendingAuth=null,editingId=null,noticeTimer,busy=false,renderQueued=false,dropDrafts=false;
+let readyResolve;const authReady=new Promise(resolve=>{readyResolve=resolve});
+const viewer=()=>state.user?.uid||null;
+const profile=()=>state.profile||{name:"",homeCenter:"",club:""};
+const owns=p=>!!viewer()&&p.authorId===viewer();
+const participating=(p,m)=>!!viewer()&&(m.ownerId===viewer()||m.guestId===viewer())&&m.ownerId===p.authorId;
+const postRef=id=>doc(db,"posts",id);
+const commentsRef=id=>collection(db,"posts",id,"comments");
+const matchesRef=id=>collection(db,"posts",id,"matches");
+const matchRef=(id,guest)=>doc(db,"posts",id,"matches",guest);
+const userRef=uid=>doc(db,"users",uid);
+function currentPost(id){const p=state.posts.get(id);return p?{...p,comments:state.comments.get(id)||[],matches:state.matches.get(id)||[]}:null}
+function flash(message,error=false){clearTimeout(noticeTimer);$("notice").textContent=message;$("notice").classList.toggle("error",error);$("notice").hidden=false;noticeTimer=setTimeout(()=>$("notice").hidden=true,error?9000:3500)}
+function errorText(e){const c=e?.code||"";if(c.includes("permission-denied"))return "요청 권한이 없습니다. Firebase 보안 규칙 게시 여부와 현재 작성자 권한을 확인해 주세요.";if(c.includes("operation-not-allowed"))return "Firebase에서 익명 또는 Google 인증이 아직 활성화되지 않았습니다.";if(c.includes("unauthorized-domain"))return "Firebase Authentication에서 이 웹사이트 도메인을 승인해 주세요.";if(c.includes("popup-blocked"))return "팝업이 차단되었습니다. Chrome 또는 Safari에서 팝업을 허용하고 다시 시도해 주세요.";if(c.includes("popup-closed-by-user")||c.includes("cancelled-popup-request"))return "Google 계정 연결을 취소했습니다.";if(c.includes("credential-already-in-use")||c.includes("account-exists-with-different-credential"))return "이미 다른 이용자와 연결된 Google 계정입니다. 현재 익명 권한은 그대로 유지됩니다.";if(c.includes("network")||c.includes("unavailable"))return "네트워크 연결을 확인한 후 다시 시도해 주세요.";if(c.includes("too-many-requests")||c.includes("quota-exceeded")||c.includes("resource-exhausted"))return "일시적인 서비스 사용량 제한입니다. 잠시 후 다시 시도해 주세요.";return e?.userMessage||"처리하지 못했습니다. 잠시 후 다시 시도해 주세요."}
+function fail(message){const e=new Error(message);e.userMessage=message;throw e}
+function ago(v){const stamp=millis(v);let diff=Math.max(0,Math.floor((Date.now()-stamp)/60000));if(diff<1)return "방금";if(diff<60)return diff+"분 전";if(diff<1440)return Math.floor(diff/60)+"시간 전";let d=new Date(stamp);return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
+function scheduleRender(reset=false){dropDrafts=dropDrafts||reset;if(renderQueued)return;renderQueued=true;queueMicrotask(()=>{renderQueued=false;const resetNow=dropDrafts;dropDrafts=false;render(!resetNow)})}
+function stopPrivate(){for(const stop of matchSubs.values())stop();matchSubs.clear();state.matches.clear();if(profileUnsub)profileUnsub();profileUnsub=null;state.profile=null}
+function syncSubs(){
+ for(const [id,stop] of commentSubs){if(!state.posts.has(id)){stop();commentSubs.delete(id);state.comments.delete(id)}}
+ for(const [id,stop] of matchSubs){if(!state.posts.has(id)||!viewer()){stop();matchSubs.delete(id);state.matches.delete(id)}}
+ for(const [id,p] of state.posts){
+   if(!commentSubs.has(id)){
+     const stop=onSnapshot(commentsRef(id),s=>{if(!state.posts.has(id))return;state.comments.set(id,rowsFrom(s).sort((a,b)=>millis(a.createdAt)-millis(b.createdAt)));scheduleRender()},e=>{state.comments.delete(id);scheduleRender();if(state.posts.has(id))flash("댓글을 불러오지 못했습니다. "+errorText(e),true)});
+     commentSubs.set(id,stop);
+   }
+   if(viewer()&&!matchSubs.has(id)){
+     const epoch=authEpoch,uid=viewer(),isOwner=p.authorId===uid;
+     const target=isOwner?matchesRef(id):matchRef(id,uid);
+     const stop=onSnapshot(target,s=>{
+       if(epoch!==authEpoch||viewer()!==uid||!state.posts.has(id))return;
+       const matches=isOwner?rowsFrom(s):s.exists()?[{...s.data({serverTimestamps:"estimate"}),id:s.id}]:[];
+       state.matches.set(id,matches.filter(m=>m.ownerId===p.authorId&&(m.ownerId===uid||m.guestId===uid)));scheduleRender();
+     },e=>{if(epoch!==authEpoch)return;state.matches.delete(id);scheduleRender(true);if(state.posts.has(id))flash("매칭 정보를 불러오지 못했습니다. "+errorText(e),true)});
+     matchSubs.set(id,stop);
+   }
+ }
+}
+onAuthStateChanged(auth,user=>{
+ const previous=state.user?.uid||null,next=user?.uid||null;
+ const changed=previous!==next;
+ if(changed){authEpoch++;stopPrivate();if(previous)closeComposer();}
+ state.user=user||null;state.authReady=true;
+ if(user&&(changed||!profileUnsub)){
+   const epoch=authEpoch,uid=user.uid;
+   profileUnsub=onSnapshot(userRef(uid),s=>{
+     if(epoch!==authEpoch||viewer()!==uid)return;
+     state.profile=s.exists()?s.data():null;renderAccount();scheduleRender();
+   },e=>{if(epoch===authEpoch)flash("내 정보를 불러오지 못했습니다. "+errorText(e),true)});
+ }
+ readyResolve();
+ syncSubs();renderAccount();scheduleRender(changed&&!!previous);
+},e=>{state.authReady=true;readyResolve();flash("인증 초기화 실패: "+errorText(e),true);renderAccount()});
+onSnapshot(query(collection(db,"posts"),where("deleted","==",false)),s=>{
+ state.loading=false;state.feedError="";state.posts=new Map(rowsFrom(s).map(p=>[p.id,p]));$("storage-note").textContent="실시간 모집글 · 공개 게시판에는 개인 연락처를 입력하지 마세요.";
+ $("new-post").disabled=false;syncSubs();scheduleRender();
+},e=>{state.loading=false;state.feedError=errorText(e);state.posts.clear();syncSubs();$("new-post").disabled=true; $("storage-note").textContent="데이터베이스 연결 오류 · 규칙 게시 후 새로고침해 주세요.";scheduleRender(true)});
+async function ensureAuth(){
+ await authReady;
+ if(auth.currentUser)return auth.currentUser.uid;
+ if(!pendingAuth)pendingAuth=(async()=>{await setPersistence(auth,browserLocalPersistence);return (await signInAnonymously(auth)).user.uid})().finally(()=>{pendingAuth=null});
+ return pendingAuth;
+}
+function requireUid(){const uid=auth.currentUser?.uid;if(!uid||uid!==viewer())fail("현재 이용자 확인이 필요합니다. 새로고침 후 다시 시도해 주세요.");return uid}
+function assertUser(uid){if(auth.currentUser?.uid!==uid)fail("이용자 상태가 변경되었습니다. 다시 시도해 주세요.")}
+async function action(button,fn){if(busy)return;busy=true;if(button)button.disabled=true;try{await fn()}catch(e){console.warn("Action failed",e?.code||e?.name);flash(errorText(e),true)}finally{busy=false;if(button&&button.isConnected)button.disabled=false}}
+function clean(v,max){return String(v??"").trim().slice(0,max)}
+function publicSafe(values){const str=values.join(" ");return !/(?:https?:\/\/|open\.kakao\.com|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|01[016789][\s.\-]?\d{3,4}[\s.\-]?\d{4})/i.test(str)}
+function checkPublic(...v){if(!publicSafe(v))fail("공개 게시물에는 전화번호·이메일·연락 링크를 올릴 수 없습니다. 매칭 후 교환해 주세요.")}
+function pfData(name,homeCenter,club){const result={name:clean(name,40),homeCenter:clean(homeCenter,80),club:clean(club,80)};if(!result.name)fail("닉네임을 입력해 주세요.");checkPublic(result.name,result.homeCenter,result.club);return result}
+function writeProfile(batch,uid,pf){batch.set(userRef(uid),{...pf,updatedAt:serverTimestamp()})}
+function renderAccount(){
+ const u=state.user,pf=profile();
+ $("account-status").textContent=u?(pf.name||"내 이용자")+(u.isAnonymous?" · 익명":" · 계정 연결됨"):"방문자";
+ $("account-description").textContent=u?(u.isAnonymous?"이 브라우저에서 작성 권한을 유지합니다.":"연결한 Google 계정으로 다른 기기에서도 이용할 수 있어요."):"로그인 없이 글·댓글을 볼 수 있어요.";
+ $("google-link").hidden=!u?.isAnonymous;
+ $("google-restore").hidden=!!u;
+ $("disconnect").hidden=!u;
+}
+function showAccount(){const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
+function hideAccount(){$("account-panel").hidden=true;$("account-toggle").setAttribute("aria-expanded","false")}
+$("account-toggle").addEventListener("click",()=>$("account-panel").hidden?showAccount():hideAccount());
+$("account-close").addEventListener("click",hideAccount);
+$("profile-form").addEventListener("submit",ev=>{ev.preventDefault();const button=ev.target.querySelector("button[type=submit]");action(button,async()=>{const pf=pfData($("profile-name").value,$("profile-center").value,$("profile-club").value);const uid=await ensureAuth();assertUser(uid);await setDoc(userRef(uid),{...pf,updatedAt:serverTimestamp()});flash("내 정보를 저장했습니다.");hideAccount()})});
+$("google-link").addEventListener("click",()=>action($("google-link"),async()=>{if(!auth.currentUser?.isAnonymous)return;const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await linkWithPopup(auth.currentUser,provider);state.user=result.user;renderAccount();flash("Google 계정을 연결했습니다. 기존 작성자 권한은 유지됩니다.")}));
+$("google-restore").addEventListener("click",()=>action($("google-restore"),async()=>{if(auth.currentUser)return;await setPersistence(auth,browserLocalPersistence);const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider);hideAccount();flash("Google 계정으로 접속했습니다.")}));
+$("disconnect").addEventListener("click",()=>action($("disconnect"),async()=>{const message=auth.currentUser?.isAnonymous?"익명 이용자의 연결을 해제하면 작성글과 매칭 권한을 다시 찾지 못할 수 있습니다. 이 기기 연결을 해제할까요?":"이 기기에서 연결을 해제할까요?";if(!confirm(message))return;await signOut(auth);hideAccount();flash("이 기기의 이용자 연결을 해제했습니다.")}));
+function field(label,value,important=false){return '<div class="detail"><div class="detail-label">'+esc(label)+'</div><div class="detail-value'+(important?' important':'')+'">'+esc(value)+'</div></div>'}
+function affiliationMarkup(center,club,cls="affiliation"){let a=[];if(center)a.push("소속 센터: "+center);if(club)a.push("소속 클럽: "+club);return a.length?'<div class="'+cls+'">'+esc(a.join(" · "))+'</div>':''}
+function visibleContact(p,m,userId){if(!participating(p,m))return null;if(userId===m.ownerId)return m.ownerContact||null;if(userId===m.guestId)return m.guestContact||null;return null}
+function privateMatchMarkup(p,m){
+ if(!participating(p,m))return "";
+ const id=esc(p.id),mid=esc(m.id),otherId=owns(p)?m.guestId:m.ownerId,otherName=owns(p)?m.commentAuthor:p.author;
+ const mine=visibleContact(p,m,viewer()),other=visibleContact(p,m,otherId);
+ function contact(label,value,allowedCopy=false){return '<div class="contact-box"><strong>'+esc(label)+'</strong>'+(value?'<div class="contact-value">'+esc(value.method)+' · '+esc(value.value)+'</div>'+(allowedCopy?'<button type="button" class="copy-contact" data-action="copy-contact" data-id="'+id+'" data-match="'+mid+'">연락 수단 복사</button>':''):'아직 공유하지 않았어요.')+'</div>'}
+ const options=CONTACT_TYPES.map(type=>'<option'+(mine?.method===type?' selected':'')+'>'+esc(type)+'</option>').join("");
+ return '<section class="private-match" aria-label="매칭 당사자 전용 연락 수단"><div class="private-heading"><span class="private-title">✓ '+esc(otherName)+'님과 매칭 확정</span><span class="private-tag">당사자 전용</span></div><p class="private-note">연락 수단은 직접 공유하며 상대방에게만 표시됩니다. 오픈채팅 링크를 권장합니다.</p><div class="contact-grid">'+contact("내가 공유한 연락 수단",mine)+contact("상대방 연락 수단",other,true)+'</div><form class="contact-form" data-id="'+id+'" data-match="'+mid+'"><select name="contactMethod" aria-label="연락 수단">'+options+'</select><input name="contactValue" aria-label="개별 연락 수단" maxlength="180" placeholder="오픈채팅 링크 또는 연락 방법" required value="'+esc(mine?.value||"")+'"><button type="submit" class="primary">'+(mine?"변경":"상대에게 공유")+'</button></form><div class="private-actions">'+(mine?'<button type="button" class="text-btn" data-action="withdraw-contact" data-id="'+id+'" data-match="'+mid+'">연락 수단 공유 취소</button>':'')+'<button type="button" class="text-btn danger" data-action="cancel-match" data-id="'+id+'" data-match="'+mid+'">매칭 취소</button></div></section>';
+}
+function commentMarkup(p,c){
+ const id=esc(p.id),cid=esc(c.id);
+ const match=p.matches.find(m=>m.guestId===c.userId);
+ const isSelected=match?.commentId===c.id;
+ const canConfirm=owns(p)&&!p.done&&c.userId!==p.authorId&&!match;
+ const canDelete=!!viewer()&&c.userId===viewer()&&!isSelected;
+ const mark=isSelected?'<span class="match-mark">매칭 확정</span>':match?'<span class="match-mark">매칭됨</span>':canConfirm?'<button type="button" class="match-btn" data-action="confirm-match" data-id="'+id+'" data-comment="'+cid+'">매칭 확정</button>':'';
+ return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'</div><div class="comment-side"><span>'+esc(ago(c.createdAt))+'</span>'+mark+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
+}
+function replyMarkup(p){
+ if(p.done)return "";
+ const id=esc(p.id),pf=profile();
+ return '<form class="reply-wrap" data-id="'+id+'" aria-label="'+esc(p.author)+' 게시글 댓글 작성"><div class="reply"><input aria-label="댓글 닉네임" name="commentAuthor" maxlength="40" placeholder="닉네임" value="'+esc(pf.name||"")+'" required><input aria-label="댓글 내용" name="commentText" maxlength="400" placeholder="초대 제안이나 댓글을 남겨주세요." required><button type="submit">등록</button></div><details class="reply-affiliation"><summary>소속 센터·클럽 입력 (선택)</summary><div class="reply-affiliation-grid"><input name="commentCenter" aria-label="댓글 작성자 소속 센터" maxlength="80" placeholder="소속 센터" value="'+esc(pf.homeCenter||"")+'"><input name="commentClub" aria-label="댓글 작성자 소속 클럽" maxlength="80" placeholder="소속 클럽" value="'+esc(pf.club||"")+'"></div></details><div class="reply-reminder">연락 수단은 공개 댓글 대신 매칭 확정 후 교환하세요.</div></form>';
+}
+function formKey(form){return (form.classList.contains("contact-form")?"contact:"+form.dataset.match+":":"reply:")+form.dataset.id}
+function captureDrafts(){
+ const drafts=new Map(),focus=document.activeElement;
+ for(const f of $("feed").querySelectorAll("form")){
+   const values={};for(const e of f.querySelectorAll("input,select"))if(e.name&&e.dataset.dirty==="1")values[e.name]=e.value;
+   const focused=focus&&f.contains(focus)?focus.name:null,range=focused&&typeof focus.selectionStart==="number"?[focus.selectionStart,focus.selectionEnd]:null;
+   drafts.set(formKey(f),{values,focused,range,open:!!f.querySelector("details")?.open});
+ }
+ return drafts;
+}
+function restoreDrafts(drafts){for(const f of $("feed").querySelectorAll("form")){const d=drafts.get(formKey(f));if(!d)continue;for(const [name,value] of Object.entries(d.values)){const el=f.elements.namedItem(name);if(el){el.value=value;el.dataset.dirty="1"}}const detail=f.querySelector("details");if(detail)detail.open=d.open;if(d.focused){const el=f.elements.namedItem(d.focused);if(el){el.focus({preventScroll:true});if(d.range&&typeof el.setSelectionRange==="function")try{el.setSelectionRange(...d.range)}catch(_){}}}}}
+function render(keep=true){
+ const feed=$("feed"),drafts=keep?captureDrafts():new Map();
+ const posts=[...state.posts.values()].map(p=>currentPost(p.id)).sort((a,b)=>millis(b.createdAt)-millis(a.createdAt));
+ $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":"모집 중 "+posts.filter(p=>!p.done).length+" · 전체 "+posts.length+"건";
+ if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":"아직 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';return}
+ feed.innerHTML=posts.map(p=>{
+   const id=esc(p.id),kind=esc(p.kind),author=esc(p.author),kindClass=KINDS[p.kind]||"together";
+   const isRecruit=p.kind==="게스트 모집"||p.kind==="센터 초대";
+   const comments=p.comments||[],dayText=!p.days?.length||p.days.includes("무관")?"요일 무관":p.days.join("·")+(p.days.length===1?"요일":"");
+   const rows=comments.map(c=>commentMarkup(p,c)).join("");
+   const remaining=p.matches.filter(m=>!comments.some(c=>c.id===m.commentId)).map(m=>privateMatchMarkup(p,m)).join("");
+   const actions=owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(p.done?'모집 재개':'모집 완료')+'</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'">삭제</button></div>':'';
+   const count=p.matches.length;
+   return '<article class="post post-'+kindClass+(p.done?' complete':'')+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'">'+kind+'</span><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span><span class="date">'+esc(ago(p.createdAt))+'</span></div><span class="status'+(p.done?' done':'')+'">'+(p.done?'모집 완료':'모집 중')+'</span></header><div class="post-content">'+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(p.note||p.kind)+'</h2><div class="focus-band"><div class="focus-item"><div class="focus-label">희망 지역</div><div class="focus-value">'+esc(p.area==="무관"||!p.area?"지역 무관":p.area)+'</div></div><div class="focus-item"><div class="focus-label">희망 시간대</div><div class="focus-value">'+esc(p.time==="무관"||!p.time?"시간 무관":p.time)+'</div><div class="focus-day">'+esc(dayText)+'</div></div></div><div class="details">'+field(isRecruit?"모집 인원":"참여 인원",p.count+"명",true)+field("희망 월",monthText(p.month))+field("희망 운동 센터",p.center||"무관")+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+comments.length+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+replyMarkup(p)+'</section></article>';
+ }).join("");
+ if(keep)restoreDrafts(drafts);
+}
+$("feed").addEventListener("input",e=>{if(e.target.matches("form input,form select"))e.target.dataset.dirty="1"});
+function setDays(days){let keys=days?.length?days:["무관"];$("day-picker").querySelectorAll("input").forEach(el=>el.checked=keys.includes(el.value))}
+function currentDays(){const picked=[...$("day-picker").querySelectorAll("input:checked")].map(el=>el.value);return picked.length?picked:["무관"]}
+$("day-picker").innerHTML=DAY_LIST.map(d=>'<label><input type="checkbox" name="day" value="'+d+'"><span>'+d+'</span></label>').join("");
+$("day-picker").addEventListener("change",e=>{if(e.target.value==="무관"&&e.target.checked){setDays(["무관"])}else if(e.target.checked){$("day-picker").querySelector('input[value="무관"]').checked=false}else if(!currentDays().some(d=>d!=="무관"))setDays(["무관"])});
+function adjustCountLabel(){$("count-label").textContent=["게스트 모집","센터 초대"].includes($("kind").value)?"모집 인원":"참여 인원"}
+$("kind").addEventListener("change",adjustCountLabel);
+function openComposer(post=null){
+ if(post&&!owns(post))return;
+ editingId=post?.id||null;$("form-title").textContent=post?"모집글 수정":"모집글 등록";$("submit-post").textContent=post?"수정하기":"등록하기";
+ const pf=profile();$("author").value=post?.author||pf.name||"";$("home-center").value=post?post.homeCenter||"":pf.homeCenter||"";$("club").value=post?post.club||"":pf.club||"";
+ $("kind").value=post?.kind||"같이 운동해요";$("count").value=post?.count||1;$("month").value=post?post.month||"":nextMonth();
+ setDays(post?.days||["무관"]);$("time").value=post?.time||"무관";$("area").value=post?.area||"무관";$("center").value=post?.center||"무관";$("note").value=post?.note||"";
+ adjustCountLabel();$("composer").hidden=false;$("new-post").setAttribute("aria-expanded","true");$("composer").scrollIntoView({behavior:"smooth",block:"start"});$("area").focus({preventScroll:true});
+}
+function closeComposer(){$("composer").hidden=true;$("new-post").setAttribute("aria-expanded","false");editingId=null}
+$("new-post").addEventListener("click",()=>{$("composer").hidden?openComposer():closeComposer()});
+$("close-form").addEventListener("click",closeComposer);$("cancel-form").addEventListener("click",closeComposer);
+$("post-form").addEventListener("submit",ev=>{
+ ev.preventDefault();action($("submit-post"),async()=>{
+   const editId=editingId,count=Number($("count").value),pf=pfData($("author").value,$("home-center").value,$("club").value);
+   if(!Number.isInteger(count)||count<1||count>999)fail("인원은 1~999명으로 입력해 주세요.");
+   const kind=$("kind").value,month=$("month").value;
+   if(!Object.hasOwn(KINDS,kind)||month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))fail("모집 목적 또는 희망 월을 확인해 주세요.");
+   const data={author:pf.name,homeCenter:pf.homeCenter,club:pf.club,kind,count,month,days:currentDays(),time:clean($("time").value,40)||"무관",area:clean($("area").value,60)||"무관",center:clean($("center").value,80)||"무관",note:clean($("note").value,240)};
+   checkPublic(data.time,data.area,data.center,data.note);
+   const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);
+   if(editId){const p=currentPost(editId);if(!p||p.authorId!==uid)fail("본인이 작성한 글만 수정할 수 있습니다.");batch.update(postRef(editId),{...data,updatedAt:serverTimestamp()})}
+   else {batch.set(doc(collection(db,"posts")),{...data,authorId:uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),done:false,deleted:false})}
+   writeProfile(batch,uid,pf);await batch.commit();closeComposer();flash(editId?"모집글을 수정했습니다.":"모집글이 등록되었습니다.");window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+function cleanDraft(form,name){const el=form.elements.namedItem(name);if(el){el.value="";delete el.dataset.dirty}}
+$("feed").addEventListener("submit",ev=>{
+ const form=ev.target.closest("form");if(!form)return;ev.preventDefault();
+ const p=currentPost(form.dataset.id);if(!p)return;
+ action(form.querySelector("button[type=submit]"),async()=>{
+  if(form.classList.contains("reply-wrap")){
+    if(p.done)fail("모집이 완료된 글입니다.");
+    const val=name=>form.elements.namedItem(name).value;
+    const pf=pfData(val("commentAuthor"),val("commentCenter"),val("commentClub")),text=clean(val("commentText"),400);if(!text)fail("댓글을 입력해 주세요.");checkPublic(text);
+    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);batch.set(doc(commentsRef(p.id)),{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,text,createdAt:serverTimestamp()});writeProfile(batch,uid,pf);
+    cleanDraft(form,"commentText");try{await batch.commit()}catch(e){const now=[...$("feed").querySelectorAll("form.reply-wrap")].find(f=>f.dataset.id===p.id);const el=now?.elements.namedItem("commentText");if(el){el.value=text;el.dataset.dirty="1"}throw e}
+    flash("댓글을 등록했습니다.");scheduleRender();return;
+  }
+  if(form.classList.contains("contact-form")){
+    const uid=requireUid(),m=p.matches.find(m=>m.id===form.dataset.match);if(!m||!participating(p,m))fail("매칭 당사자만 공유할 수 있습니다.");
+    const method=form.elements.namedItem("contactMethod").value,value=clean(form.elements.namedItem("contactValue").value,180);
+    if(!CONTACT_TYPES.includes(method)||!value)fail("연락 방법과 내용을 입력해 주세요.");
+    if(!confirm("이 연락 수단을 매칭된 상대에게만 공유할까요?"))return;
+    const ownField=m.ownerId===uid?"ownerContact":"guestContact";
+    for(const el of form.querySelectorAll("input,select"))delete el.dataset.dirty;
+    await updateDoc(matchRef(p.id,m.id),{[ownField]:{method,value},updatedAt:serverTimestamp()});flash("연락 수단을 공유했습니다.");return;
+  }
+ });
+});
+async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);flash("연락 수단을 복사했습니다.");return}}catch(_){}const input=document.createElement("textarea");input.value=value;input.style.position="fixed";input.style.left="-9999px";document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}input.remove();flash(ok?"연락 수단을 복사했습니다.":"표시된 연락 수단을 직접 복사해 주세요.",!ok)}
+$("feed").addEventListener("click",ev=>{
+ const button=ev.target.closest("button[data-action]");if(!button)return;
+ const p=currentPost(button.dataset.id);if(!p)return;const type=button.dataset.action;
+ if(type==="edit"){if(owns(p))openComposer(p);return}
+ action(button,async()=>{
+  const uid=requireUid();
+  if(type==="delete-comment"){
+    const c=p.comments.find(c=>c.id===button.dataset.comment&&c.userId===uid);
+    if(!c||p.matches.some(m=>m.commentId===c.id))return;
+    if(!confirm("내 댓글을 삭제할까요?"))return;
+    await deleteDoc(doc(commentsRef(p.id),c.id));flash("댓글을 삭제했습니다.");return;
+  }
+  if(type==="confirm-match"){
+    if(!owns(p)||p.done)return;const c=p.comments.find(c=>c.id===button.dataset.comment);
+    if(!c||c.userId===uid||p.matches.some(m=>m.guestId===c.userId))return;
+    if(!confirm(c.author+"님과 매칭을 확정할까요? 각자 원하는 연락 수단을 공유할 수 있습니다."))return;
+    await setDoc(matchRef(p.id,c.userId),{ownerId:uid,guestId:c.userId,commentId:c.id,commentAuthor:c.author,ownerContact:null,guestContact:null,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});flash(c.author+"님과 매칭이 확정되었습니다.");return;
+  }
+  if(["cancel-match","withdraw-contact","copy-contact"].includes(type)){
+    const m=p.matches.find(m=>m.id===button.dataset.match);if(!m||!participating(p,m))return;
+    if(type==="cancel-match"){if(!confirm("매칭을 취소할까요? 교환 영역의 연락 수단은 제거됩니다. 이미 확인·복사한 내용은 회수할 수 없습니다."))return;await deleteDoc(matchRef(p.id,m.id));flash("매칭을 취소했습니다.");return}
+    if(type==="withdraw-contact"){if(!visibleContact(p,m,uid))return;if(!confirm("내 연락 수단 공유를 취소할까요? 이미 확인한 내용은 회수할 수 없습니다."))return;await updateDoc(matchRef(p.id,m.id),{[m.ownerId===uid?"ownerContact":"guestContact"]:null,updatedAt:serverTimestamp()});flash("내 연락 수단 공유를 취소했습니다.");return}
+    const contact=visibleContact(p,m,m.ownerId===uid?m.guestId:m.ownerId);if(contact)await copyText(contact.value);return;
+  }
+  if(!owns(p))return;
+  if(type==="toggle"){await updateDoc(postRef(p.id),{done:!p.done,updatedAt:serverTimestamp()});flash(p.done?"모집을 재개했습니다.":"모집 완료로 변경했습니다.");return}
+  if(type==="delete"){
+    if(!confirm("이 모집글과 댓글, 연락처 교환 내용을 삭제할까요? 이미 상대방이 확인한 연락처는 회수할 수 없습니다."))return;
+    const [comments,matches]=await Promise.all([getDocsFromServer(commentsRef(p.id)),getDocsFromServer(matchesRef(p.id))]);
+    if(comments.size+matches.size>400)fail("게시글 데이터가 너무 많습니다. 관리자에게 삭제를 요청해 주세요.");
+    assertUser(uid);const batch=writeBatch(db);
+    for(const item of comments.docs)batch.delete(item.ref);for(const item of matches.docs)batch.delete(item.ref);
+    batch.update(postRef(p.id),{done:true,deleted:true,updatedAt:serverTimestamp()});await batch.commit();if(editingId===p.id)closeComposer();flash("모집글을 삭제했습니다.");return;
+  }
+ });
+});
+renderAccount();render(false);
+
+</script>
+</body>
+</html>
