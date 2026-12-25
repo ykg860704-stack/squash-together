@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f2">
 <title>같이 스쿼시 · 교류 매칭</title>
-<meta name="app-version" content="14.0">
+<meta name="app-version" content="18.0">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{color-scheme:light;--bg:#f5f6f2;--surface:#fff;--ink:#18251f;--muted:#617067;--line:#e3e7e0;--green:#216345;--green-dark:#174d35;--green-tint:#e9f2ec;--radius:15px;--shadow:0 2px 8px #172b1d06;font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
@@ -1223,6 +1226,71 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .passport-country.active{background:#e7f2ea;border-color:#8cb99a}
 @media(max-width:430px){.center-country-tabs button{padding:10px;min-height:44px;font-size:13px}.center-country-tabs button small{font-size:11px}.passport-country{padding:5px 3px}.passport-country b{font-size:12px}}
 
+/* V15–V18: user guide, private activity, friends, notes, presence */
+.v18-top-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v18-top-actions button{font-size:12px;padding:7px 10px}
+.v18-social-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px}
+.v18-social-bar .secondary{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.v18-social-bar>div{display:flex;gap:7px;flex-wrap:wrap}
+.v18-dot{height:8px;width:8px;display:inline-block;border-radius:100%;background:#8a9990;flex-shrink:0}
+.v18-dot.live{background:#268653}
+.v18-count{font-size:11px;background:#216345;color:#fff;border-radius:99px;padding:2px 6px;min-width:20px;text-align:center}
+#v18-guide[hidden],#v18-social[hidden],#v18-online[hidden],#v18-activity[hidden],#v18-chat[hidden],.v18-count[hidden],#v18-member[hidden],#v18-online-empty[hidden]{display:none!important}
+.v18-panel{margin-bottom:14px;scroll-margin-top:12px}
+.v18-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v18-guide-grid details{border:1px solid #dce5de;border-radius:10px;padding:11px 12px;background:#fafbf9}
+.v18-guide-grid summary{font-weight:700;color:#225a3e;cursor:pointer;line-height:1.5}
+.v18-guide-grid p,.v18-guide-grid ol{font-size:13px;color:#526258;line-height:1.65;margin:9px 0 0}
+.v18-guide-grid ol{padding-left:19px}
+.v18-guide-note{font-size:12px;color:#65502e;padding:10px;background:#fff6e7;border:1px solid #e9d8bb;border-radius:9px;margin:10px 0}
+.v18-activity-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 10px}
+.v18-activity-top h2{font-size:19px;margin:0}
+.v18-activity-top small{color:#667b6e}
+#v18-activity .passport{margin:0 0 10px}
+#v18-activity .passport-country.active{background:#f2f7f2}
+.v18-passport-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v18-passport-mini .secondary{font-size:12px;line-height:1.4;white-space:normal}
+.v18-visited-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-top:10px}
+.v18-visited-item{border:1px solid #dce5de;background:#fff;border-radius:8px;padding:8px;text-align:left;white-space:normal;font-size:13px;overflow-wrap:anywhere}
+.v18-visited-item small{display:block;color:#627468;font-size:11px}
+.v18-small-note{font-size:12px;color:#627468;margin:8px 0;line-height:1.6}
+.v18-profile-box{border:1px solid #d6e3d9;background:#f5faf5;border-radius:10px;margin:10px 0;padding:11px}
+.v18-profile-box h3{font-size:15px;margin:0 0 6px}
+.v18-profile-box label{display:flex;align-items:flex-start;gap:8px;margin:8px 0;line-height:1.5;font-size:13px}
+.v18-profile-box input[type=checkbox]{width:18px;height:18px;min-width:18px;accent-color:#216345}
+.v18-profile-box .secondary{font-size:12px;margin-top:4px}
+.v18-social-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.v18-social-tabs button{border:1px solid #d7e2d9;border-radius:8px;padding:8px 10px;color:#3b5345;font-size:13px}
+.v18-social-tabs button[aria-selected=true]{background:#216345;color:white;border-color:#216345}
+.v18-search-row{display:flex;gap:7px;align-items:center;margin:8px 0}
+.v18-search-row input{flex:1;min-width:0}
+.v18-search-row button{flex-shrink:0}
+.v18-person-list{display:grid;gap:7px}
+.v18-person{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #dce5de;border-radius:10px;padding:10px}
+.v18-avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8f2e9;color:#216345;font-weight:700}
+.v18-person-info{flex:1;min-width:110px;overflow-wrap:anywhere}
+.v18-person-info strong{display:block;font-size:14px}
+.v18-person-info small{display:block;font-size:12px;color:#65786d}
+.v18-person-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.v18-person-actions button{padding:6px 9px;font-size:12px}
+.v18-unread{font-size:11px;color:#186441;font-weight:700}
+.v18-member-btn{font-size:11px!important;color:#216345!important;padding:1px 4px!important;vertical-align:baseline}
+.v18-chat{border:1px solid #b6d1bd;border-radius:12px;background:#f7faf7;padding:10px;margin:12px 0}
+.v18-chat-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v18-chat-header h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.v18-chat-log{display:flex;flex-direction:column;gap:8px;max-height:340px;min-height:90px;overflow:auto;padding:8px 2px;overscroll-behavior:contain}
+.v18-message{align-self:flex-start;max-width:85%;border:1px solid #d8e3d9;background:white;border-radius:10px 10px 10px 2px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
+.v18-message.mine{align-self:flex-end;border-radius:10px 10px 2px 10px;background:#dcefe2;border-color:#c1d9c8}
+.v18-message small{display:block;margin-top:4px;font-size:10px;color:#627468}
+.v18-chat-form{display:flex;align-items:flex-end;gap:6px;margin-top:8px}
+.v18-chat-form textarea{resize:vertical;flex:1;min-width:0;min-height:52px;max-height:130px;line-height:1.4}
+.v18-chat-form button{flex:none}
+.v18-online-summary{border-radius:10px;background:#eaf3ec;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.v18-online-summary b{font-size:21px;color:#216345}
+.v18-online-summary small{font-size:12px;color:#567063}
+.v18-status{font-size:12px;color:#5b6e61;line-height:1.5}
+.v18-social-count{white-space:nowrap}
+@media(max-width:500px){.v18-top-actions button{padding:6px 8px;font-size:12px}.v18-guide-grid{grid-template-columns:1fr}.v18-social-bar{flex-wrap:wrap}.v18-social-bar .secondary{font-size:12px;padding:7px 10px}.v18-person{padding:9px;gap:7px}.v18-person-info{min-width:90px}.v18-chat-form textarea{font-size:16px}.v18-search-row input{font-size:16px}.v18-activity-top{flex-wrap:wrap}.v18-visited-list{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1235,14 +1303,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <main class="container">
   <div class="account-bar">
     <div><strong id="account-status">방문자</strong><span id="account-description">로그인 없이 글과 댓글을 볼 수 있어요.</span></div>
-    <div class="admin-actions"><button id="admin-toggle" type="button" class="secondary" hidden>관리자</button><button id="account-toggle" type="button" class="secondary" aria-controls="account-panel" aria-expanded="false">내 정보</button></div>
+    <div class="admin-actions"><button id="admin-toggle" type="button" class="secondary" hidden>관리자</button><button id="v18-guide-toggle" type="button" class="secondary" aria-controls="v18-guide">이용 안내</button><button id="account-toggle" type="button" class="secondary" aria-controls="account-panel" aria-expanded="false">내 정보</button></div>
   </div>
   <section class="visit-stats" aria-label="방문자 통계">
     <div class="visit-numbers">
       <div class="visit-number">오늘 방문자 <strong id="visit-today">—</strong>명</div>
       <div class="visit-number">누적 방문자 <strong id="visit-total">—</strong>명</div>
     </div>
-    <span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span>
+    <div class="v18-social-bar"><span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span><div><button type="button" class="secondary" id="v18-online-toggle"><span class="v18-dot"></span> 접속자</button><button type="button" class="secondary" id="v18-social-toggle">친구 · 쪽지 <span class="v18-count" id="v18-social-badge" hidden>0</span></button></div></div>
   </section>
   <nav class="board-nav" aria-label="게시판 메뉴">
     <div role="tablist" class="board-tabs" aria-label="모집글 보기">
@@ -1252,6 +1320,63 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <button type="button" class="secondary alert-trigger" id="alerts-toggle" aria-expanded="false" aria-controls="alerts-panel"><svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>알림 <span class="alert-count" id="alert-count" hidden>0</span></button>
   </nav>
+  <section id="v18-guide" class="panel v18-panel" hidden aria-label="이용 안내">
+  <div class="panel-header"><h2>이용 안내</h2><button type="button" class="text-btn" id="v18-guide-close">닫기 ×</button></div>
+  <div class="v18-guide-grid">
+    <details open><summary>모집과 매칭</summary><ol><li>희망 지역·요일·시간대와 인원을 등록하거나 모집글에 댓글을 남깁니다.</li><li>작성자가 댓글의 매칭 확정을 선택하면 당사자끼리 연락 수단을 직접 공유할 수 있습니다.</li><li>구체적인 일정, 장소, 입장료 및 교통비는 당사자끼리 협의합니다. 모집 인원은 자동 차감되지 않습니다.</li></ol></details>
+    <details><summary>익명 이용과 Google 계정 연결</summary><p>회원가입 없이 이용할 수 있습니다. 같은 브라우저·사이트 주소에서 작성 권한이 유지됩니다. 카카오톡 내부 브라우저, 다른 브라우저, 시크릿 모드, 사이트 데이터 삭제 또는 기기 연결 해제는 기존 작성·매칭 권한을 잃게 할 수 있습니다. 글은 그대로 남습니다. 처음 연동할 때 기존 권한을 유지하려면 내 정보 → Google 계정 연결을 선택하세요. 이미 연결된 계정으로 접속하면 현재 익명 권한을 대체할 수 있습니다.</p></details>
+    <details><summary>휴대폰 홈 화면에 추가</summary><p><strong>아이폰 Safari</strong> · 공유 → 홈 화면에 추가 → 추가. Safari와 같은 접속 권한을 유지하려면 '웹 앱으로 열기'가 보일 때 끄고, 추가 후 접속 상태를 확인하세요.</p><p><strong>안드로이드 Chrome</strong> · 오른쪽 상단 ⋮ → 홈 화면에 추가/설치 및 바로가기 만들기 → 추가. 별도 앱스토어 설치가 필요 없습니다.</p><p>기존 익명 권한을 잃지 않도록 먼저 Google 계정에 연결하는 것을 권장합니다.</p></details>
+    <details><summary>모집 마감과 알림</summary><p>마감일이 지나면 새 신청이 제한됩니다. 일반 모집은 마감일 미입력 시 직접 완료 처리하세요. 대회·카풀 일정은 마감 상한입니다. 끌어올리기는 등록 또는 마지막 끌어올림 후 24시간부터 가능합니다. 알림 및 쪽지 알림음은 사이트가 열린 상태에서만 지원하며 브라우저의 소리 허용이 필요합니다.</p></details>
+    <details><summary>친구·쪽지·실시간 접속</summary><p>Google 연결 회원이 공개 프로필을 직접 등록하면 친구 신청을 주고받을 수 있습니다. 상대가 수락한 친구끼리만 쪽지를 보냅니다. 접속 닉네임은 별도로 공개에 동의한 회원만 표시하고, 익명 방문자는 숫자로만 표시합니다. 접속 수는 열린 연결 기준으로 지연 또는 오차가 있을 수 있습니다. 접속 기록 수집을 끌 수 있습니다.</p></details>
+    <details><summary>개인정보와 안전</summary><p>공개 글에는 연락처·상세 주소·차량 번호를 남기지 마세요. Google 실명·이메일은 공개 프로필에 자동 표시하지 않습니다. 매칭 연락처 및 쪽지는 당사자만 조회하도록 권한을 제한하지만, 상대가 복사한 내용은 회수할 수 없습니다. 운영자는 서비스 안전을 위해 신고된 공개 내용을 확인합니다. 불편한 이용자는 차단하세요. 낯선 사람과의 만남은 안전한 공개 장소에서 진행하고 거래·탑승 조건은 직접 확인하세요.</p></details>
+    <details><summary>센터 정보와 스쿼시 발자국</summary><p>센터의 방문 체크는 Google 계정 연결 후 사용할 수 있습니다. 내 활동에서 국가별 방문 달성률을 확인하세요. 일본 핀은 주소 주변 대표점이며 정확한 위치, 영업 여부와 외부 이용 조건은 방문 전 시설에 확인하세요.</p></details>
+  </div>
+</section>
+<section id="v18-social" class="panel v18-panel" hidden aria-label="친구와 쪽지">
+  <div class="panel-header"><h2>친구 · 쪽지</h2><button type="button" class="text-btn" id="v18-social-close">닫기 ×</button></div>
+  <div id="v18-social-guest"><p class="v18-small-note">Google 계정을 연결하면 친구 신청과 쪽지가 가능해요.</p><button type="button" class="primary" id="v18-social-login">계정 연결</button></div>
+  <div id="v18-social-content" hidden>
+    <details class="v18-profile-box" id="v18-profile-box">
+      <summary>공개 프로필 및 접속 설정</summary>
+      <p class="v18-small-note">공개에 동의할 때만 등록한 닉네임·소속 센터·클럽이 Google 연결 회원에게 표시됩니다. Google 실명·이메일은 자동으로 가져오지 않습니다.</p>
+      <form id="v18-profile-form">
+        <label><input id="v18-public" type="checkbox">친구 검색 및 신청을 위한 공개 프로필 등록</label>
+        <label><input id="v18-public-online" type="checkbox">실시간 접속 목록에 내 닉네임 공개 (선택)</label>
+        <p class="v18-small-note" id="v18-profile-note"></p>
+        <button type="submit" class="secondary">공개 설정 저장</button>
+      </form>
+    </details>
+    <nav class="v18-social-tabs" role="tablist" aria-label="친구와 쪽지 메뉴">
+      <button id="v18-tab-friends" type="button" role="tab" aria-selected="true" data-v18-tab="friends">친구 <span id="v18-friends-count"></span></button>
+      <button id="v18-tab-requests" type="button" role="tab" aria-selected="false" data-v18-tab="requests">친구 신청 <span id="v18-requests-count"></span></button>
+      <button id="v18-tab-notes" type="button" role="tab" aria-selected="false" data-v18-tab="notes">쪽지 <span id="v18-notes-count"></span></button>
+      <button id="v18-tab-search" type="button" role="tab" aria-selected="false" data-v18-tab="search">회원 찾기</button>
+    </nav>
+    <section id="v18-member" hidden>
+      <form id="v18-search-form" class="v18-search-row"><input id="v18-search" type="search" maxlength="40" placeholder="정확한 닉네임 입력" aria-label="회원 닉네임"><button type="submit" class="secondary">찾기</button></form>
+      <p class="v18-small-note" id="v18-search-state">공개에 동의한 회원만 검색됩니다.</p>
+      <div class="v18-person-list" id="v18-search-results"></div>
+    </section>
+    <div class="v18-person-list" id="v18-friend-list"></div>
+    <section id="v18-chat" class="v18-chat" hidden aria-label="1대1 쪽지">
+      <div class="v18-chat-header"><h3 id="v18-chat-title">쪽지</h3><button type="button" class="text-btn" id="v18-chat-close">닫기 ×</button></div>
+      <button class="text-btn" type="button" id="v18-chat-more" hidden>이전 쪽지 20개 더 보기</button>
+      <div id="v18-chat-log" class="v18-chat-log" role="log" aria-live="polite"></div>
+      <form id="v18-chat-form" class="v18-chat-form"><textarea id="v18-chat-text" maxlength="500" rows="2" required placeholder="쪽지 입력 (500자 이내)" aria-label="쪽지 내용"></textarea><button type="submit" class="primary" id="v18-send">보내기</button></form>
+      <p class="v18-small-note">친구끼리만 전송 · 문자만 가능 · 연속 전송 2초 제한. 개인정보 공유는 주의하세요.</p>
+    </section>
+    <p class="v18-status" id="v18-social-status" role="status"></p>
+  </div>
+</section>
+<section id="v18-online" class="panel v18-panel" hidden aria-label="실시간 접속자">
+  <div class="panel-header"><h2>실시간 접속자</h2><button type="button" class="text-btn" id="v18-online-close">닫기 ×</button></div>
+  <div class="v18-online-summary"><span class="v18-dot" id="v18-online-dot"></span><b id="v18-online-number">—</b><small id="v18-online-state">연결 상태 확인 중</small></div>
+  <div class="v18-passport-mini"><button type="button" class="secondary" id="v18-online-refresh">목록 새로고침</button><button type="button" class="secondary" id="v18-presence-opt">내 접속 집계 끄기</button><button type="button" class="secondary" id="v18-online-settings">닉네임 공개 설정</button></div>
+  <p class="v18-small-note">이 사이트를 열고 연결된 참여자 기준 · 여러 탭은 같은 이용자 1명으로 집계합니다. 공개에 동의한 Google 연결 회원만 이름을 표시합니다. 집계에 참여하지 않거나 연결이 끊긴 사람은 제외됩니다.</p>
+  <div class="v18-person-list" id="v18-online-list"></div>
+  <p id="v18-online-empty" class="v18-status"></p>
+</section>
+
   <section id="alerts-panel" class="panel alert-panel" aria-label="내 알림" hidden>
     <div class="panel-header"><h2>내 알림</h2><button type="button" id="alerts-close" class="text-btn">닫기 ×</button></div>
     <div class="alert-tools"><button type="button" class="secondary" id="alerts-read-all">모두 읽음</button><button type="button" class="secondary" id="sound-toggle" aria-pressed="false">알림음 꺼짐</button><button type="button" class="text-btn" id="sound-test">알림음 테스트</button></div>
@@ -1276,8 +1401,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button id="google-restore" type="button" class="secondary" hidden>연결한 Google 계정으로 접속</button>
       <button id="disconnect" type="button" class="text-btn danger" hidden>이 기기 연결 해제</button>
     </div>
-    <details class="block-details" id="block-details"><summary>차단 관리 (<span id="block-count">0</span>)</summary><p class="account-help">차단은 공개글·댓글·후기를 숨기고 새 신청·매칭을 제한합니다. 기존 매칭은 내 활동에서 직접 취소할 수 있습니다.</p><div id="block-list"></div></details>
-    <p id="account-link-help" class="account-help">Google 연결은 선택 사항이며, 연결 후 다른 기기에서도 기존 작성 권한을 이용할 수 있습니다. 구글 실명·이메일은 게시판에 표시하지 않습니다.</p>
+    <details class="block-details" id="block-details"><summary>차단 관리 (<span id="block-count">0</span>)</summary><p class="account-help">차단은 공개글·댓글·후기를 숨기고 새 신청·매칭·친구 신청·쪽지를 제한합니다. 기존 매칭은 내 활동에서 직접 취소할 수 있습니다.</p><div id="block-list"></div></details>
+    <p id="account-link-help" class="account-help">Google 연결은 선택 사항이며, 연결 후 다른 기기에서도 기존 작성 권한을 이용할 수 있습니다. 구글 실명·이메일은 게시판에 표시하지 않습니다. 친구 기능은 Google 연결 후 공개 프로필에 동의하면 이용할 수 있습니다.</p>
   </section>
   <section id="admin-panel" class="panel" hidden aria-label="관리자">
     <div class="panel-header"><h2>관리자 · 운영 현황</h2><button id="admin-close" type="button" class="text-btn">닫기 ×</button></div>
@@ -1365,21 +1490,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="map-view-row"><span id="map-in-view">지도에 표시할 센터 확인 중</span><button id="map-viewport" type="button" aria-pressed="false">현재 지도 영역만</button></div>
         <div id="center-map-selection" hidden></div>
       </section>
-  <section class="passport" aria-label="내 코트 방문 기록">
-    <div class="passport-top">
-      <div><h2>내 스쿼시 발자국</h2><p class="passport-desc">대한민국과 일본의 방문 지도를 채워 보세요.</p></div>
-      <div class="passport-number" id="passport-number">—</div>
-    </div>
-    <div id="passport-progress" hidden>
-      <div class="passport-track"><div class="passport-fill" id="passport-fill" role="progressbar" aria-label="전국 센터 방문 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
-      <div class="passport-stats"><span id="passport-percent">0%</span><span id="passport-achievement" class="passport-achievement"></span></div>
-      <div class="passport-countries" id="passport-countries"></div>
-    </div>
-    <div class="passport-guest" id="passport-guest"><span id="passport-message">Google 계정을 연결하면 다른 기기에서도 방문 기록을 이어갈 수 있어요. 기록은 본인에게만 표시됩니다.</span><button id="passport-login" class="secondary" type="button">계정 연결</button></div>
-    <button id="passport-retry" class="text-btn" type="button" hidden>방문 기록 다시 연결</button>
-  </section>
+<div class="v18-passport-mini"><button type="button" class="secondary" id="v18-passport-link">내 활동에서 스쿼시 발자국 보기 →</button></div>
       <details class="center-regions"><summary>지역별 방문 달성률</summary><div id="region-grid" class="region-grid"></div></details>
-      <div class="center-source"><p id="source-kr" class="center-source">센터 자료: <a href="https://www.squash.pe.kr/" target="_blank" rel="noopener noreferrer"></a><span id="center-data-date"></span><br>지도: © OpenStreetMap contributors (일반 지도) · Made with Natural Earth (기본 지도). 상세 위치는 원본 좌표 기준이며, 이용 자격과 영업 여부·입장료는 센터에 확인하세요. 예정지는 방문 목표에서 제외합니다. <a href="https://www.squash.pe.kr/contactus/" target="_blank" rel="noopener noreferrer"></a></p>
+      <div class="center-source"><p id="source-kr" class="center-source">센터 자료: <a href="https://www.squash.pe.kr/" target="_blank" rel="noopener noreferrer"><span id="center-data-date"></span><br>지도: © OpenStreetMap contributors (일반 지도) · Made with Natural Earth (기본 지도). 상세 위치는 원본 좌표 기준이며, 이용 자격과 영업 여부·입장료는 센터에 확인하세요. 예정지는 방문 목표에서 제외합니다. ></a></p>
       <p id="source-jp" class="center-source" hidden>시설 정보: <a href="https://squash.or.jp/court/pdf/court_list.pdf" target="_blank" rel="noopener noreferrer">일본스쿼시협회 2025년도 목록</a> · 주소 일부 개별 정정 · 확인일 2026-12-25<br>주소 근사 좌표: <a href="https://geolonia.github.io/japanese-addresses/" target="_blank" rel="noopener noreferrer">Geolonia 일본 주소 데이터</a> (국토교통성 위치참조정보 및 일본우편 자료 기반, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; 주소를 정규화해 대표점 추출). 핀은 번지·건물 위치가 아닌 해당 주소 주변 대표점입니다. 정확한 시설 위치는 Google 지도 검색 및 공식 안내로 확인해야 합니다.<br>지도: © OpenStreetMap contributors · Natural Earth. 일본 센터명 한글은 검색 편의를 위한 표기입니다. 협회 수록이 현재 운영이나 비회원 이용을 보장하지 않습니다.</p></div>
     </div>
     <div>
@@ -1395,13 +1508,31 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="search-line"><input id="search-input" type="search" maxlength="100" aria-label="모집글 검색" placeholder="지역·시간·센터·대회명·출발/도착지 검색"><button id="search-reset" class="secondary" type="button">초기화</button></div>
     <details><summary>상세 검색 조건</summary><div class="search-options"><select id="search-kind" aria-label="모집 목적"><option value="">목적 전체</option><option>같이 운동해요</option><option>게스트 모집</option><option>교류전</option><option>센터 초대</option><option>대회 참가자 모집</option><option>대회 카풀</option></select><select id="search-status" aria-label="모집 상태"><option value="">상태 전체</option><option value="open">모집 중</option><option value="closed">모집 종료</option></select></div></details>
   </section>
+<section id="v18-activity" class="panel v18-panel" hidden aria-label="내 활동 및 스쿼시 발자국">
+<div class="v18-activity-top"><div><h2 id="v18-activity-name">내 활동</h2><small id="v18-activity-affiliation"></small></div><button type="button" class="secondary" id="v18-mine-social">친구 · 쪽지 <span id="v18-mine-social-badge" class="v18-count" hidden></span></button></div>
+  <section class="passport" aria-label="내 코트 방문 기록">
+    <div class="passport-top">
+      <div><h2>내 스쿼시 발자국</h2><p class="passport-desc">한국과 일본의 개인 방문 기록입니다.</p></div>
+      <div class="passport-number" id="passport-number">—</div>
+    </div>
+    <div id="passport-progress" hidden>
+      <div class="passport-track"><div class="passport-fill" id="passport-fill" role="progressbar" aria-label="전국 센터 방문 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+      <div class="passport-stats"><span id="passport-percent">0%</span><span id="passport-achievement" class="passport-achievement"></span></div>
+      <div class="passport-countries" id="passport-countries"></div>
+    </div>
+    <div class="passport-guest" id="passport-guest"><span id="passport-message">Google 계정을 연결하면 다른 기기에서도 방문 기록을 이어갈 수 있어요. 기록은 본인에게만 표시됩니다.</span><button id="passport-login" class="secondary" type="button">계정 연결</button></div>
+    <button id="passport-retry" class="text-btn" type="button" hidden>방문 기록 다시 연결</button>
+  </section>
+<div class="v18-passport-mini"><button type="button" class="secondary" id="v18-passport-map-kr">🇰🇷 한국 지도에서 방문 체크하기</button><button type="button" class="secondary" id="v18-passport-map-jp">🇯🇵 일본 지도에서 방문 체크하기</button></div>
+<p id="v18-visited-note" class="v18-small-note"></p><div id="v18-visited-list" class="v18-visited-list"></div>
+</section>
   <section id="activity-summary" class="activity-summary" aria-label="내 활동 필터" hidden><div id="activity-filters" class="activity-filters"></div><p id="activity-hint" class="activity-hint"></p></section>
   <div class="feed-heading" id="feed-heading"><h1 id="feed-title">전체 모집글</h1><span class="feed-count" id="feed-count"></span></div>
   <p class="local-note" id="storage-note">서비스에 연결 중입니다.</p>
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V14</footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V18<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
 </main>
 <script>
 /*
@@ -1470,7 +1601,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, GoogleAuthProvider, linkWithPopup, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, getDocFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction, orderBy, limit, Timestamp, deleteField, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, getDocFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction, orderBy, limit, Timestamp, deleteField, arrayUnion, arrayRemove, startAfter } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5JLMO5ynwmkyEwc1EcsT8xdF9yM86cPE",
@@ -1556,7 +1687,7 @@ function errorText(e){const c=e?.code||"";if(c.includes("permission-denied"))ret
 function fail(message){const e=new Error(message);e.userMessage=message;throw e}
 function ago(v){const stamp=millis(v);let diff=Math.max(0,Math.floor((Date.now()-stamp)/60000));if(diff<1)return "방금";if(diff<60)return diff+"분 전";if(diff<1440)return Math.floor(diff/60)+"시간 전";let d=new Date(stamp);return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
 function scheduleRender(reset=false){dropDrafts=dropDrafts||reset;if(renderQueued)return;renderQueued=true;queueMicrotask(()=>{renderQueued=false;const resetNow=dropDrafts;dropDrafts=false;render(!resetNow)})}
-function stopPrivate(){stopPassport();stopV10Private();clearInbox();for(const stop of matchSubs.values())stop();matchSubs.clear();state.matches.clear();if(profileUnsub)profileUnsub();profileUnsub=null;state.profile=null}
+function stopPrivate(){v18StopPrivate();stopPassport();stopV10Private();clearInbox();for(const stop of matchSubs.values())stop();matchSubs.clear();state.matches.clear();if(profileUnsub)profileUnsub();profileUnsub=null;state.profile=null}
 // V8–V10: moderation, local search, reviews, bounded detail subscriptions.
 const PAGE_SIZE=12, REPORT_LIMIT=50;
 const blockRef=(uid,other)=>doc(db,"users",uid,"blocks",other);
@@ -1585,7 +1716,7 @@ function stopV10Private(){
 }
 function startV10Private(uid,epoch){
  if(!blockUnsub)blockUnsub=onSnapshot(collection(db,"users",uid,"blocks"),s=>{
-   if(!safeView(epoch,uid))return;blocks=new Map(rowsFrom(s).map(b=>[b.id,b]));renderBlockList();scheduleRender();
+   if(!safeView(epoch,uid))return;blocks=new Map(rowsFrom(s).map(b=>[b.id,b]));renderBlockList();v18RenderSocial();v18RenderOnline();scheduleRender();
  },e=>{if(safeView(epoch,uid))flash("차단 목록을 불러오지 못했습니다. "+errorText(e),true)});
  void checkAdmin(uid,epoch);
 }
@@ -1854,7 +1985,7 @@ function stopPassport(){
  passportUnsub=null;passportEpoch++;passportOwner=null;passportVisited=new Set();passportBusy=null;passportState="guest";
 }
 function syncPassport(){
- const uid=mode==="centers"?googlePassportUid():null;
+ const uid=["centers","mine"].includes(mode)?googlePassportUid():null;
  if(!uid){if(passportOwner||passportUnsub)stopPassport();return}
  if(passportOwner===uid&&passportUnsub)return;
  if(passportOwner!==uid)stopPassport();
@@ -1862,13 +1993,13 @@ function syncPassport(){
  // One private document read while this tab is visible; stop on tab/account change.
  try{
    passportUnsub=onSnapshot(passportDoc(uid),{includeMetadataChanges:true},snap=>{
-      if(epoch!==passportEpoch||passportOwner!==uid||googlePassportUid()!==uid||mode!=="centers"||auth.currentUser?.uid!==uid)return;
+      if(epoch!==passportEpoch||passportOwner!==uid||googlePassportUid()!==uid||!["centers","mine"].includes(mode)||auth.currentUser?.uid!==uid)return;
       passportVisited=cleanPassportIds(snap.exists()?snap.data().visited:[]);
       passportState=snap.metadata?.hasPendingWrites?"saving":snap.metadata?.fromCache?"cached":"ready";
-      renderCenters();
+      if(mode==="mine")v18RenderActivity();else renderCenters();
    },err=>{
       if(epoch!==passportEpoch||passportOwner!==uid)return;
-      passportState="error";passportVisited=new Set();renderCenters();
+      passportState="error";passportVisited=new Set();if(mode==="mine")v18RenderActivity();else renderCenters();
    });
  }catch(_){passportState="error";passportVisited=new Set()}
 }
@@ -1884,9 +2015,9 @@ function achievementFor(n,total){
 }
 function passportPct(n,total){return total?Math.min(100,100*n/total):0}
 function renderPassport(){
- const uid=googlePassportUid(),known=passportKnown(),goals=currentGoals(),count=known?goals.filter(c=>passportVisited.has(c.id)).length:0,total=goals.length;
+ const uid=googlePassportUid(),known=passportKnown(),goals=mode==="mine"?CENTER_GOALS:currentGoals(),count=known?goals.filter(c=>passportVisited.has(c.id)).length:0,total=goals.length;
  const totals=["KR","JP"].map(k=>{const list=CENTER_GOALS.filter(c=>centerCountry(c)===k);return {country:k,total:list.length,count:known?list.filter(c=>passportVisited.has(c.id)).length:0}});
- $("passport-countries").innerHTML=totals.map(x=>'<div class="passport-country '+(x.country===selectedCountry?'active':'')+'"><small>'+COUNTRY_LABEL[x.country]+'</small><b>'+x.count+' / '+x.total+'곳</b></div>').join("")+'<div class="passport-country passport-combined"><small>전체 누적</small><b>'+totals.reduce((n,x)=>n+x.count,0)+'곳</b></div>';
+ $("passport-countries").innerHTML=totals.map(x=>'<div class="passport-country '+(mode!=="mine"&&x.country===selectedCountry?'active':'')+'"><small>'+COUNTRY_LABEL[x.country]+'</small><b>'+x.count+' / '+x.total+'곳</b></div>').join("")+'<div class="passport-country passport-combined"><small>전체 누적</small><b>'+totals.reduce((n,x)=>n+x.count,0)+'곳</b></div>';
  const n=$("passport-number"),pct=passportPct(count,total);
  n.innerHTML=known?esc(count)+' <small>/ '+esc(total)+'곳</small>':uid?'— <small>/ '+esc(total)+'곳</small>':'<small>내 기록</small>';
  $("passport-progress").hidden=!known;
@@ -2225,7 +2356,7 @@ function initCenters(){
  $("center-region").addEventListener("change",centerRegionChanged);
  $("center-more").addEventListener("click",()=>{centerLimit+=CENTER_PAGE;renderCenters()});
  $("passport-login").addEventListener("click",promptPassportLogin);
- $("passport-retry").addEventListener("click",()=>{stopPassport();syncPassport();renderCenters()});
+ $("passport-retry").addEventListener("click",()=>{stopPassport();syncPassport();if(mode==="mine")v18RenderActivity();else renderCenters()});
  $("region-grid").addEventListener("click",e=>{const b=e.target.closest("button[data-center-region]");if(!b)return;$("center-region").value=$("center-region").value===b.dataset.centerRegion?"":b.dataset.centerRegion;centerRegionChanged()});
  for(const id of ["center-list","center-map-selection"])$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-center-action]");if(b)centerAction(b.dataset.centerAction,CENTER_BY_ID.get(b.dataset.centerId))});
  installMapControls();
@@ -2333,13 +2464,14 @@ function activityLabel(p){
  return "";
 }
 function setMode(value,filter="all"){
+ if(mode!==value)v18ClosePanels();
  if(mode!==value||activityFilter!==filter){pageSize=PAGE_SIZE;pinId=null}
  if(value!=="centers")closeMapExpanded();
- mode=value;activityFilter=filter;$("activity-summary").hidden=mode!=="mine";$("search-panel").hidden=mode!=="all";
+ mode=value;activityFilter=filter;$("activity-summary").hidden=mode!=="mine";$("v18-activity").hidden=mode!=="mine";$("search-panel").hidden=mode!=="all";
  $("centers-panel").hidden=mode!=="centers";$("feed-heading").hidden=mode==="centers";$("storage-note").hidden=mode==="centers";$("feed").hidden=mode==="centers";
  if(mode==="centers")$("more-wrap").hidden=true;
  $("tab-centers").setAttribute("aria-selected",String(mode==="centers"));
- syncPassport();
+ syncPassport();if(mode==="mine")v18RenderActivity();
  $("tab-all").setAttribute("aria-selected",String(mode==="all"));$("tab-mine").setAttribute("aria-selected",String(mode==="mine"));
  $("feed-title").textContent=mode==="mine"?"내 활동":"전체 모집글";
  scheduleRender();
@@ -2369,6 +2501,370 @@ function finishJump(){
 window.addEventListener("hashchange",()=>{const id=initialSharedTarget();if(id)showPost(id)});
 renderAlerts();
 
+// V15–V18. UI-only changes + opt-in member directory, participant-only notes,
+// bounded listeners, and independent Realtime Database presence. No Functions.
+const V18_LINK_MAX=100,V18_CHAT_PAGE=20,V18_ONLINE_MAX=30;
+let v18Uid=null,v18Epoch=0,v18Own=null,v18OwnReady=false,v18Links=[],v18LinksReady=false,v18LinksStop=null,v18OwnStop=null,v18Baseline=null,v18SocialError="";
+let v18Tab="friends",v18SearchRows=[],v18SearchEpoch=0,v18Chat=null,v18ChatStop=null,v18ChatEpoch=0,v18ChatLive=[],v18ChatOlder=[],v18ChatCursor=null,v18ChatHasMore=false,v18ChatLoading=false,v18ReadPending=null,v18ReadDone=null;
+let v18Config=null,v18ConfigTask=null,v18Presence=null,v18PresenceEpoch=0,v18PresenceRows=null,v18PresenceState="설정 확인 중",v18PresenceListEpoch=0,v18PresenceRefreshTimer=null,v18PublicOnline=[],v18OnlineShownCount=0,v18OnlineLookupState="";
+const v18ConfigRef=()=>doc(db,"appConfig","community");
+const v18ProfileRef=uid=>doc(db,"communityProfiles",uid);
+const v18LinkRef=id=>doc(db,"friendLinks",id);
+const v18MessagesRef=(id,thread)=>collection(db,"friendLinks",id,"threads",thread,"messages");
+const v18Account=()=>googlePassportUid();
+const v18SocialOn=()=>v18Config?.socialEnabled!==false;
+const v18Safe=(epoch,uid)=>epoch===v18Epoch&&uid===v18Uid&&uid===v18Account();
+const v18Pair=(a,b)=>[a,b].sort().join("_");
+const v18Other=l=>l.members?.find(u=>u!==v18Uid)||"";
+const v18OtherName=l=>l.names?.[l.members.indexOf(v18Other(l))]||"회원";
+const v18CurrentLink=id=>v18Links.find(l=>l.id===id);
+const v18Unread=l=>l.status==="accepted"&&l.lastSender&&l.lastSender!==v18Uid&&Number.isFinite(finiteMillis(l.lastMessageAt))&&(!Number.isFinite(finiteMillis(l.members[0]===v18Uid?l.readA:l.readB))||finiteMillis(l.lastMessageAt)>finiteMillis(l.members[0]===v18Uid?l.readA:l.readB));
+const v18Incoming=l=>l.status==="pending"&&l.requester!==v18Uid;
+const v18LocalGet=key=>{try{return localStorage.getItem(key)}catch(_){return null}};
+const v18LocalSet=(key,val)=>{try{localStorage.setItem(key,val)}catch(_){}};
+let v18CountOpt=v18LocalGet("squash.presence.disabled")!=="1";
+function v18Status(msg){$("v18-social-status").textContent=msg}
+function v18PrivateReady(){if(!v18Account()||v18Uid!==v18Account())fail("Google 계정을 연결해 주세요.");if(!v18SocialOn())fail("친구·쪽지 기능을 잠시 운영 중지했습니다.");return v18Uid}
+function v18NewId(ref){return doc(ref).id}
+function v18ConfigURL(raw){
+ try{let u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&u.pathname==="/"&&!u.search&&!u.hash&&/^[a-z0-9-]+(?:\.[a-z0-9-]+)?\.(?:firebaseio\.com|firebasedatabase\.app)$/.test(u.hostname)?u.origin:null}catch(_){return null}
+}
+function v18LoadConfig(force=false){
+ if(force){v18Config=null;v18ConfigTask=null}
+ if(v18ConfigTask)return v18ConfigTask;
+ if(v18Config)return Promise.resolve(v18Config);
+ const task=getDocFromServer(v18ConfigRef()).then(s=>{
+   const d=s.exists()?s.data():{};return {socialEnabled:d.socialEnabled!==false,presenceEnabled:d.presenceEnabled===true,presenceUrl:v18ConfigURL(d.presenceUrl||"")};
+ }).catch(()=>({socialEnabled:true,presenceEnabled:false,presenceUrl:null,unavailable:true})).then(c=>{
+   if(v18ConfigTask===task){v18Config=c;v18ConfigTask=null;v18SyncSocial();v18SyncPresence();v18RenderOnline()}
+   return c;
+ });
+ v18ConfigTask=task;return task;
+}
+function v18StopSocialListeners(){
+ if(v18LinksStop)v18LinksStop();if(v18OwnStop)v18OwnStop();v18LinksStop=v18OwnStop=null;v18LinksReady=false;v18OwnReady=false;v18Baseline=null;
+}
+function v18StopPrivate(){
+ v18Epoch++;v18Uid=null;v18StopSocialListeners();v18Own=null;v18Links=[];v18SocialError="";v18SearchRows=[];v18SearchEpoch++;v18CloseChat();v18CloseSocial();v18CloseOnline();v18StopPresence();v18RenderBadge();
+}
+function v18SyncSocial(){
+ const uid=v18Account(),allowed=v18SocialOn();
+ if(v18Uid!==uid){v18Epoch++;v18StopSocialListeners();v18CloseChat();v18Uid=uid;v18Own=null;v18Links=[];v18SearchRows=[];v18SearchEpoch++;v18SocialError=""}
+ if(!uid||!allowed||document.hidden){if(v18LinksStop||v18OwnStop)v18StopSocialListeners();if(!allowed)v18SocialError="친구·쪽지 기능을 잠시 운영 중지했습니다.";v18RenderBadge();v18RenderSocial();return}
+ if(v18LinksStop&&v18OwnStop)return;
+ if(v18LinksStop||v18OwnStop)v18StopSocialListeners();
+ v18SocialError="";
+ const epoch=v18Epoch;
+ v18OwnStop=onSnapshot(v18ProfileRef(uid),s=>{
+   if(!v18Safe(epoch,uid)||document.hidden)return;const before=v18Own?.onlineVisible===true,wasReady=v18OwnReady;v18Own=s.exists()?s.data():null;v18OwnReady=true;v18SyncProfileForm();v18RenderSocial();
+   if(wasReady&&before!==(v18Own?.onlineVisible===true)){v18StopPresence();void v18SyncPresence()}
+ },e=>{if(v18Safe(epoch,uid)){v18OwnReady=false;v18SocialError="공개 프로필 연결 오류 · V18 규칙 게시 여부를 확인해 주세요.";v18RenderSocial()}});
+ // One bounded metadata listener for friends + requests + unread threads.
+ // No message contents are subscribed until a thread is opened.
+ v18LinksStop=onSnapshot(query(collection(db,"friendLinks"),where("activeMembers","array-contains",uid),limit(V18_LINK_MAX)),{includeMetadataChanges:true},s=>{
+   if(!v18Safe(epoch,uid)||document.hidden)return;
+   v18Links=rowsFrom(s).filter(l=>Array.isArray(l.members)&&l.members.includes(uid)&&["pending","accepted"].includes(l.status));
+   v18LinksReady=true;
+   if(!s.metadata?.fromCache&&!s.metadata?.hasPendingWrites){
+     const keyMap=new Map(v18Links.map(l=>[l.id,stampKey(l.updatedAt)]));
+     if(v18Baseline&&v18Links.some(l=>!blocked(v18Other(l))&&(v18Unread(l)||v18Incoming(l))&&v18Baseline.get(l.id)!==keyMap.get(l.id)))playBell();
+     v18Baseline=keyMap;
+   }
+   if(v18Chat){let l=v18CurrentLink(v18Chat.id);if(!l||l.status!=="accepted"||blocked(v18Other(l))||l.threadId!==v18Chat.thread)v18CloseChat();else if(!document.hidden&&v18ChatLive.length)v18MarkChatRead(l)}
+   v18RenderBadge();v18RenderSocial();
+ },e=>{if(v18Safe(epoch,uid)){v18LinksReady=false;v18SocialError="친구 목록을 불러오지 못했습니다. V18 규칙 게시 후 새로고침해 주세요.";v18RenderBadge();v18RenderSocial()}});
+}
+function v18RenderBadge(){
+ const links=v18Account()&&v18SocialOn()?v18Links.filter(l=>!blocked(v18Other(l))):[];
+ const n=links.filter(l=>v18Incoming(l)||v18Unread(l)).length;
+ $("v18-social-badge").textContent=n>99?"99+":String(n);$("v18-social-badge").hidden=!n;
+ $("v18-mine-social-badge").textContent=n?String(n):"";$("v18-mine-social-badge").hidden=!n;
+ $("v18-friends-count").textContent=links.filter(l=>l.status==="accepted").length?"("+links.filter(l=>l.status==="accepted").length+")":"";
+ $("v18-requests-count").textContent=links.filter(v18Incoming).length?"("+links.filter(v18Incoming).length+")":"";
+ $("v18-notes-count").textContent=links.filter(v18Unread).length?"("+links.filter(v18Unread).length+")":"";
+}
+function v18SyncProfileForm(){
+ if(!$("v18-profile-form"))return;
+ $("v18-public").checked=!!v18Own;$("v18-public-online").checked=!!v18Own?.onlineVisible;
+ $("v18-public-online").disabled=!v18OwnReady||!$("v18-public").checked;
+ $("v18-profile-note").textContent=!v18OwnReady?"설정을 확인 중입니다.":v18Own?"공개 중 · 현재 내 정보의 닉네임·소속으로 다시 저장할 수 있습니다.":"비공개 · 공개 설정을 저장해야 친구 신청을 주고받을 수 있습니다.";
+}
+function v18OpenGuide(){
+ v18CloseSocial();v18CloseOnline();$("v18-guide").hidden=false;$("v18-guide").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function v18CloseGuide(){$("v18-guide").hidden=true}
+function v18OpenSocial(tab="friends"){
+ v18CloseGuide();v18CloseOnline();$("v18-social").hidden=false;v18SyncSocial();v18Tab=tab;v18CloseChat();v18SyncProfileForm();
+ if(v18Account()&&v18OwnReady&&!v18Own)$("v18-profile-box").open=true;
+ v18RenderSocial();$("v18-social").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function v18CloseSocial(){if($("v18-social").hidden)return;$("v18-social").hidden=true;v18SearchEpoch++;v18SearchRows=[];v18CloseChat()}
+function v18ClosePanels(){v18CloseGuide();v18CloseSocial();v18CloseOnline()}
+function v18ProfileButton(uid){
+ return v18Account()&&uid&&uid!==viewer()&&!blocked(uid)?'<button type="button" class="text-btn v18-member-btn" data-v18-member="'+esc(uid)+'">회원</button>':"";
+}
+function v18Person(name,subtitle,actions,unread=false){
+ return '<div class="v18-person"><div class="v18-avatar" aria-hidden="true">'+esc(Array.from(name||"회")[0])+'</div><div class="v18-person-info"><strong>'+esc(name||"회원")+'</strong>'+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+(unread?'<span class="v18-unread">새 쪽지</span>':'')+'</div><div class="v18-person-actions">'+actions+'</div></div>';
+}
+function v18Btn(label,act,id,cls="secondary"){return '<button type="button" class="'+cls+'" data-v18-act="'+act+'" data-v18-id="'+esc(id)+'">'+esc(label)+'</button>'}
+function v18ProfileCard(p){
+ if(!p||p.id===v18Uid||blocked(p.id))return "";
+ const link=v18CurrentLink(v18Pair(v18Uid,p.id)),sub=[p.homeCenter,p.club].filter(Boolean).join(" · ")||"공개 프로필";
+ let controls=link?(link.status==="accepted"?v18Btn("쪽지","chat",link.id):'<span class="v18-status">신청 '+(link.requester===v18Uid?"보냄":"받음")+'</span>'):v18Btn("친구 신청","request",p.id);
+ return v18Person(p.name,sub,controls,link&&v18Unread(link));
+}
+function v18RenderSocial(){
+ v18RenderBadge();
+ if($("v18-social").hidden)return;
+ const uid=v18Account(),enabled=v18SocialOn();
+ $("v18-social-guest").hidden=!!uid;$("v18-social-content").hidden=!uid;
+ if(!uid)return;
+ for(const tab of $("v18-social").querySelectorAll("[data-v18-tab]"))tab.setAttribute("aria-selected",String(tab.dataset.v18Tab===v18Tab));
+ $("v18-member").hidden=v18Tab!=="search";
+ $("v18-friend-list").hidden=v18Tab==="search";
+ const links=v18Links.filter(l=>!blocked(v18Other(l)));
+ let displayed=[];
+ if(v18Tab==="friends")displayed=links.filter(l=>l.status==="accepted").sort((a,b)=>v18OtherName(a).localeCompare(v18OtherName(b),"ko"));
+ else if(v18Tab==="notes")displayed=links.filter(l=>l.status==="accepted").sort((a,b)=>(finiteMillis(b.lastMessageAt)||0)-(finiteMillis(a.lastMessageAt)||0)||Number(v18Unread(b))-Number(v18Unread(a)));
+ else if(v18Tab==="requests")displayed=links.filter(l=>l.status==="pending").sort((a,b)=>Number(v18Incoming(b))-Number(v18Incoming(a)));
+ const empty=v18Tab==="requests"?"받거나 보낸 친구 신청이 없습니다.":v18Tab==="notes"?"친구를 추가하면 쪽지를 보낼 수 있어요.":"친구를 추가해 보세요.";
+ $("v18-friend-list").innerHTML=!enabled?'<p class="v18-status">현재 친구·쪽지 기능이 중지되었습니다.</p>':!v18LinksReady?'<p class="v18-status">친구 목록 확인 중…</p>':displayed.length?displayed.map(l=>{
+  let controls="",sub="";
+  if(l.status==="pending"){sub=v18Incoming(l)?"받은 친구 신청":"보낸 친구 신청";controls=v18Incoming(l)?v18Btn("수락","accept",l.id,"primary")+v18Btn("거절","close-link",l.id):v18Btn("신청 취소","close-link",l.id)}
+  else{sub=l.lastMessageAt?"최근 쪽지 "+ago(l.lastMessageAt):"친구";controls=v18Btn("쪽지","chat",l.id)+v18Btn("삭제","close-link",l.id,"text-btn danger")+v18Btn("차단","block",l.id,"text-btn")}
+  return v18Person(v18OtherName(l),sub,controls,v18Unread(l));
+ }).join(""):'<div class="empty">'+esc(empty)+'</div>';
+ $("v18-search-results").innerHTML=v18SearchRows.map(v18ProfileCard).join("");
+ v18Status(v18SocialError||(v18LinksReady&&v18Links.length>=V18_LINK_MAX?"친구·신청은 최근 목록 최대 100건까지 표시됩니다.":(!v18OwnReady?"공개 설정 확인 중…":!v18Own?"새 친구를 추가하려면 공개 프로필을 등록해 주세요.":"친구 관계와 쪽지는 당사자에게만 표시됩니다.")));
+ if(v18Chat&&blocked(v18Other(v18CurrentLink(v18Chat.id)||{})))v18CloseChat();
+}
+async function v18SaveProfile(){
+ const uid=v18PrivateReady(),epoch=v18Epoch;
+ if(!v18OwnReady)fail("설정을 확인 중입니다. 잠시 후 다시 시도해 주세요.");
+ if(!$("v18-public").checked){if(v18Own&&!confirm("공개 프로필을 내릴까요? 기존 친구 관계와 쪽지는 유지됩니다."))return; if(v18Own)await deleteDoc(v18ProfileRef(uid))}
+ else{
+   const p=pfData(profile().name,profile().homeCenter,profile().club);
+   await setDoc(v18ProfileRef(uid),{...p,onlineVisible:$("v18-public-online").checked,updatedAt:serverTimestamp()});
+ }
+ if(v18Safe(epoch,uid))flash("공개 설정을 저장했습니다.");
+}
+async function v18SearchProfile(target=null){
+ const uid=v18PrivateReady(),epoch=v18Epoch,seq=++v18SearchEpoch;
+ const text=$("v18-search").value.trim();
+ v18SearchRows=[];$("v18-search-state").textContent="회원 확인 중…";v18RenderSocial();
+ try{
+   let rows=[];
+   if(target){if(target===uid||blocked(target))return;let s=await getDocFromServer(v18ProfileRef(target));if(s.exists())rows=[{...s.data(),id:s.id}]}
+   else {if(!text)fail("닉네임을 입력해 주세요.");rows=rowsFrom(await getDocsFromServer(query(collection(db,"communityProfiles"),where("name","==",text),limit(10))))}
+   if(!v18Safe(epoch,uid)||seq!==v18SearchEpoch||$("v18-social").hidden)return;
+   v18SearchRows=rows.filter(p=>p.id!==uid&&!blocked(p.id));
+   $("v18-search-state").textContent=v18SearchRows.length?"검색 결과 "+v18SearchRows.length+"명 · 최대 10명":"공개 프로필이 없거나 검색 결과가 없습니다.";
+   v18RenderSocial();
+ }catch(e){if(v18Safe(epoch,uid)&&seq===v18SearchEpoch)$("v18-search-state").textContent=errorText(e)}
+}
+async function v18RequestFriend(other){
+ const uid=v18PrivateReady();if(!v18OwnReady||!v18Own)fail("먼저 공개 프로필을 등록해 주세요.");if(!other||uid===other||blocked(other))return;
+ const id=v18Pair(uid,other),members=[uid,other].sort(),ref=v18LinkRef(id);
+ const [mine,theirs,prev]=await Promise.all([getDocFromServer(v18ProfileRef(uid)),getDocFromServer(v18ProfileRef(other)),getDocFromServer(ref)]);
+ assertUser(uid);if(!mine.exists()||!theirs.exists())fail("공개 프로필을 확인할 수 없습니다.");
+ if(prev.exists()&&prev.data().status!=="closed"){flash("이미 친구 관계 또는 신청이 있습니다.");v18Tab="requests";v18RenderSocial();return}
+ if(!confirm(theirs.data().name+"님에게 친구 신청을 보낼까요?"))return;
+ const names=members.map(m=>m===uid?mine.data().name:theirs.data().name);
+ await setDoc(ref,{members,activeMembers:members,names,requester:uid,status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),threadId:v18NewId(collection(db,"friendLinks",id,"threads")),lastMessageAt:null,lastMessageId:"",lastSender:"",readA:null,readB:null});
+ v18Tab="requests";v18RenderSocial();flash("친구 신청을 보냈습니다.");
+}
+async function v18ChangeLink(id,type){
+ const uid=v18PrivateReady(),l=v18CurrentLink(id);
+ if(!l)fail("친구 목록을 새로고침해 주세요.");
+ if(type==="block"){await addBlock({other:v18Other(l),name:v18OtherName(l)});v18CloseChat();v18RenderSocial();return}
+ if(type==="accept"){if(!v18Incoming(l))return;await updateDoc(v18LinkRef(id),{status:"accepted",updatedAt:serverTimestamp()});flash("친구가 되었습니다.");v18Tab="friends"}
+ else if(type==="close-link"){
+  if(!confirm(l.status==="accepted"?"친구를 삭제할까요? 이 쪽지 대화는 다시 볼 수 없습니다. 상대가 이미 복사한 내용은 회수할 수 없습니다.":"친구 신청을 취소하거나 거절할까요?"))return;
+  await updateDoc(v18LinkRef(id),{status:"closed",activeMembers:[],updatedAt:serverTimestamp()});if(v18Chat?.id===id)v18CloseChat();flash("친구 관계를 변경했습니다.");
+ }
+ assertUser(uid);v18RenderSocial();
+}
+function v18CloseChat(){
+ v18ChatEpoch++;if(v18ChatStop)v18ChatStop();v18ChatStop=null;v18Chat=null;v18ChatLive=[];v18ChatOlder=[];v18ChatCursor=null;v18ChatHasMore=false;v18ChatLoading=false;v18ReadPending=null;v18ReadDone=null;
+ $("v18-chat").hidden=true;$("v18-chat-text").value="";$("v18-chat-log").textContent="";$("v18-chat-more").hidden=true;
+}
+function v18OpenChat(id){
+ const uid=v18PrivateReady(),l=v18CurrentLink(id);
+ if(!l||l.status!=="accepted"||blocked(v18Other(l)))fail("서로 수락한 친구만 쪽지를 보낼 수 있습니다.");
+ v18CloseChat();v18Tab="notes";v18RenderSocial();v18Chat={id,thread:l.threadId,uid};$("v18-chat").hidden=false;$("v18-chat-title").textContent=v18OtherName(l)+"님과 쪽지";$("v18-chat-log").textContent="쪽지 확인 중…";
+ $("v18-chat-text").disabled=true;$("v18-send").disabled=true;
+ v18ListenChat();$("v18-chat").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function v18ListenChat(){
+ if(!v18Chat||document.hidden||v18ChatStop)return;
+ const c=v18Chat,seq=++v18ChatEpoch;
+ v18ChatStop=onSnapshot(query(v18MessagesRef(c.id,c.thread),orderBy("createdAt","desc"),limit(V18_CHAT_PAGE)),{includeMetadataChanges:true},s=>{
+  if(seq!==v18ChatEpoch||v18Chat!==c||v18Account()!==c.uid||$("v18-social").hidden)return;
+  const initial=v18ChatLive.length===0,oldScroll=$("v18-chat-log"),nearBottom=oldScroll.scrollHeight-oldScroll.scrollTop-oldScroll.clientHeight<70;
+  // Keep already loaded messages when new ones push the oldest out of the live window.
+  if(v18ChatLive.length){const ids=new Set(s.docs.map(x=>x.id));const old=v18ChatLive.filter(x=>!ids.has(x.id));v18ChatOlder.push(...old)}
+  v18ChatLive=s.docs.map(x=>({...x.data({serverTimestamps:"estimate"}),id:x.id}));
+  if(!v18ChatCursor){v18ChatCursor=s.docs.at(-1)||null;v18ChatHasMore=s.docs.length===V18_CHAT_PAGE}
+  $("v18-chat-text").disabled=false;$("v18-send").disabled=false;
+  v18RenderChat(initial||nearBottom);
+  if(!s.metadata?.fromCache&&!s.metadata?.hasPendingWrites)v18MarkChatRead(v18CurrentLink(c.id));
+ },e=>{
+  if(seq!==v18ChatEpoch||v18Chat!==c)return;
+  $("v18-chat-log").textContent="쪽지를 불러오지 못했습니다. 친구 관계나 보안 규칙을 확인해 주세요.";$("v18-chat-text").disabled=true;$("v18-send").disabled=true;
+ });
+}
+function v18RenderChat(bottom=false){
+ const el=$("v18-chat-log"),rows=[...new Map([...v18ChatOlder,...v18ChatLive].map(m=>[m.id,m])).values()].sort((a,b)=>millis(a.createdAt)-millis(b.createdAt)||a.id.localeCompare(b.id));
+ el.innerHTML=rows.length?rows.map(m=>'<div class="v18-message'+(m.senderId===v18Account()?' mine':'')+'">'+esc(m.text)+'<small>'+esc(ago(m.createdAt))+'</small></div>').join(""):'<p class="v18-status">첫 쪽지를 보내 보세요.</p>';
+ $("v18-chat-more").hidden=!v18ChatHasMore;if(bottom)el.scrollTop=el.scrollHeight;
+}
+async function v18LoadOlder(){
+ if(!v18Chat||!v18ChatCursor||!v18ChatHasMore||v18ChatLoading)return;
+ const c=v18Chat,seq=v18ChatEpoch;v18ChatLoading=true;
+ const el=$("v18-chat-log"),h=el.scrollHeight,top=el.scrollTop;
+ try{const s=await getDocsFromServer(query(v18MessagesRef(c.id,c.thread),orderBy("createdAt","desc"),startAfter(v18ChatCursor),limit(V18_CHAT_PAGE)));
+ if(seq!==v18ChatEpoch||c!==v18Chat)return;
+ v18ChatOlder.push(...rowsFrom(s));v18ChatHasMore=s.docs.length===V18_CHAT_PAGE;v18ChatCursor=s.docs.at(-1)||v18ChatCursor;v18RenderChat();el.scrollTop=top+(el.scrollHeight-h);
+ }catch(e){flash(errorText(e),true)}finally{if(seq===v18ChatEpoch)v18ChatLoading=false}
+}
+function v18MarkChatRead(l){
+ if(!v18Chat||!l||l.id!==v18Chat.id||l.threadId!==v18Chat.thread||document.hidden||!v18Unread(l)||v18ReadPending||v18ReadDone===l.lastMessageId||!v18ChatLive.some(m=>m.id===l.lastMessageId))return;
+ const c=v18Chat,msg=l.lastMessageId,k=l.members[0]===c.uid?"readA":"readB";v18ReadPending=msg;
+ updateDoc(v18LinkRef(l.id),{[k]:l.lastMessageAt}).then(()=>{if(v18Chat===c)v18ReadDone=msg}).catch(()=>{}).finally(()=>{if(v18Chat===c){v18ReadPending=null;const next=v18CurrentLink(l.id);if(next&&next.lastMessageId!==msg)v18MarkChatRead(next)}});
+}
+async function v18SendNote(){
+ const uid=v18PrivateReady(),c=v18Chat,l=c&&v18CurrentLink(c.id);
+ if(!l||l.status!=="accepted"||l.threadId!==c.thread||blocked(v18Other(l)))fail("친구 관계를 확인해 주세요.");
+ const input=$("v18-chat-text"),value=input.value.trim();
+ if(!value||value.length>500)fail("1~500자로 입력해 주세요.");
+ if(Number.isFinite(finiteMillis(l.lastMessageAt))&&Date.now()-finiteMillis(l.lastMessageAt)<2000)fail("쪽지는 2초 간격으로 보낼 수 있어요.");
+ const mref=doc(v18MessagesRef(c.id,c.thread)),batch=writeBatch(db);
+ batch.set(mref,{senderId:uid,text:value,createdAt:serverTimestamp()});
+ batch.update(v18LinkRef(c.id),{lastMessageId:mref.id,lastMessageAt:serverTimestamp(),lastSender:uid,updatedAt:serverTimestamp()});
+ await batch.commit();if(c===v18Chat&&input.value.trim()===value)input.value="";
+}
+// Optional RTDB connection. Configuration is an operator-only Firestore document.
+// Never start a second Firestore mirror/Cloud Function; full presence list is watched only on demand.
+function v18StopPresence(){
+ v18PresenceEpoch++;clearTimeout(v18PresenceRefreshTimer);v18PresenceRefreshTimer=null;const p=v18Presence;v18Presence=null;v18PresenceRows=null;v18PublicOnline=[];v18PresenceListEpoch++;
+ if(p){try{p.listStop?.();p.connectedStop?.();if(p.sdk&&p.db)p.sdk.goOffline(p.db)}catch(_){}}
+}
+function v18PresenceMessage(msg){v18PresenceState=msg;v18RenderOnline()}
+async function v18SyncPresence(){
+ const uid=viewer(),cfg=v18Config;
+ if(!cfg){if(uid)void v18LoadConfig();return}
+ const can=!!uid&&auth.currentUser?.uid===uid&&!document.hidden&&v18CountOpt&&cfg.presenceEnabled&&cfg.presenceUrl;
+ if(!can){if(v18Presence)v18StopPresence();v18PresenceMessage(!v18CountOpt?"내 접속 집계 꺼짐":!cfg.presenceEnabled||!cfg.presenceUrl?"실시간 접속 기능 미설정 또는 중지":!uid?"이용자 권한 확인 중":document.hidden?"화면을 열면 다시 연결됩니다.":"연결 대기");return}
+ if(v18Presence?.uid===uid&&v18Presence.url===cfg.presenceUrl){v18AttachPresenceList();return}
+ v18StopPresence();const epoch=v18PresenceEpoch;
+ // In-flight sentinel prevents duplicate imports when auth/profile events fire together.
+ v18Presence={uid,url:cfg.presenceUrl,sdk:null,db:null,connecting:true};v18PresenceMessage("실시간 연결 중…");
+ try{
+  const sdk=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js");
+  if(epoch!==v18PresenceEpoch||auth.currentUser?.uid!==uid||document.hidden||!v18CountOpt)return;
+  const rtdb=sdk.getDatabase(app,cfg.presenceUrl);const p={uid,url:cfg.presenceUrl,sdk,db:rtdb,listStop:null,connectedStop:null,connected:false};v18Presence=p;sdk.goOnline(rtdb);
+  p.connectedStop=sdk.onValue(sdk.ref(rtdb,".info/connected"),async snap=>{
+   if(epoch!==v18PresenceEpoch||p!==v18Presence)return;
+   if(!snap.val()){p.connected=false;if(p.listStop){p.listStop();p.listStop=null}v18PresenceRows=null;v18PresenceMessage("실시간 연결 대기 · 한도 또는 네트워크 확인");return}
+   try{
+    const mark=sdk.push(sdk.ref(rtdb,"presence/"+uid));
+    await sdk.onDisconnect(mark).remove();
+    if(epoch!==v18PresenceEpoch||p!==v18Presence||document.hidden||auth.currentUser?.uid!==uid){return}
+    await sdk.set(mark,true);if(epoch!==v18PresenceEpoch||p!==v18Presence)return;
+    p.connected=true;v18PresenceMessage("연결됨");v18AttachPresenceList();
+   }catch(_){if(epoch===v18PresenceEpoch){p.connected=false;v18PresenceRows=null;v18PresenceMessage("접속 집계에 연결하지 못했습니다. RTDB 설정 또는 무료 한도를 확인해 주세요.")}}
+  },()=>{if(epoch===v18PresenceEpoch)v18PresenceMessage("실시간 연결을 확인할 수 없습니다.")});
+ }catch(_){if(epoch===v18PresenceEpoch){v18StopPresence();v18PresenceMessage("실시간 접속 기능 연결 실패 · 모집글은 계속 이용 가능")}}
+}
+function v18AttachPresenceList(){
+ const p=v18Presence;if(!p?.sdk||!p.connected||$("v18-online").hidden||p.listStop||document.hidden)return;
+ p.listStop=p.sdk.onValue(p.sdk.ref(p.db,"presence"),snap=>{
+  if(p!==v18Presence||$("v18-online").hidden||!p.connected)return;
+  v18PresenceRows=Object.keys(snap.val()||{}).filter(uid=>Object.values(snap.val()[uid]||{}).some(v=>v===true));
+  // UI displays a distinct account count; never prints the raw RTDB UIDs.
+  v18RenderOnline();v18ScheduleOnlineLookup();
+ },()=>{if(p===v18Presence){v18PresenceRows=null;v18PresenceMessage("접속자 목록을 불러오지 못했습니다.")}});
+}
+function v18ScheduleOnlineLookup(force=false){
+ if($("v18-online").hidden)return;
+ v18PresenceListEpoch++;const seq=v18PresenceListEpoch;clearTimeout(v18PresenceRefreshTimer);
+ const uid=v18Account(),ids=v18PresenceRows;
+ v18PublicOnline=[];v18RenderOnline();
+ if(!uid||!ids){v18PublicOnline=[];v18OnlineLookupState="Google 연결 회원에게만 공개 닉네임이 표시됩니다.";v18RenderOnline();return}
+ v18OnlineLookupState="공개 회원 확인 중…";
+ v18PresenceRefreshTimer=setTimeout(async()=>{
+   const current=[...ids].filter(x=>!blocked(x)).slice(0,V18_ONLINE_MAX);
+   // No periodic Firestore polling: refresh on a presence change or explicit click.
+   const rows=await Promise.all(current.map(async id=>{try{let s=await getDocFromServer(v18ProfileRef(id));return s.exists()&&s.data().onlineVisible===true?{...s.data(),id}:null}catch(_){return null}}));
+   if(seq!==v18PresenceListEpoch||uid!==v18Account()||$("v18-online").hidden)return;
+   v18PublicOnline=rows.filter(Boolean).filter(p=>v18PresenceRows?.includes(p.id)&&!blocked(p.id));
+   v18OnlineLookupState=ids.length>V18_ONLINE_MAX?"공개 회원은 접속 목록 앞 30명까지 확인합니다.":v18PublicOnline.length?"공개에 동의한 회원":"공개에 동의한 접속 회원이 없습니다.";
+   v18RenderOnline();
+ },force?0:1500);
+}
+function v18RenderOnline(){
+ if($("v18-online").hidden)return;
+ const known=!!v18PresenceRows&&v18Presence?.connected;
+ $("v18-online-number").textContent=known?v18PresenceRows.length+"명":"—";
+ $("v18-online-dot").classList.toggle("live",known);
+ $("v18-online-state").textContent=known?"현재 연결된 이용자 · 참여자 기준":v18PresenceState;
+ $("v18-presence-opt").textContent=v18CountOpt?"내 접속 집계 끄기":"내 접속 집계 켜기";
+ $("v18-online-list").innerHTML=known&&v18Account()?v18PublicOnline.map(p=>p.id===v18Account()?v18Person(p.name+" · 나",[p.homeCenter,p.club].filter(Boolean).join(" · "),''):v18ProfileCard(p)).join(""):"";
+ $("v18-online-empty").hidden=!known;$("v18-online-empty").textContent=known?(v18OnlineLookupState||"공개 닉네임 확인 중…"):"";
+}
+function v18OpenOnline(){
+ v18CloseGuide();v18CloseSocial();$("v18-online").hidden=false;v18RenderOnline();v18SyncPresence();v18AttachPresenceList();$("v18-online").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function v18CloseOnline(){
+ if($("v18-online").hidden)return;$("v18-online").hidden=true;clearTimeout(v18PresenceRefreshTimer);v18PresenceListEpoch++;
+ if(v18Presence?.listStop){v18Presence.listStop();v18Presence.listStop=null}
+ v18PresenceRows=null;v18PublicOnline=[];
+}
+function v18RenderActivity(){
+ if(mode!=="mine")return;
+ renderPassport();
+ $("v18-activity-name").textContent=viewer()?profile().name||"내 활동":"내 활동";
+ $("v18-activity-affiliation").textContent=[profile().homeCenter,profile().club].filter(Boolean).join(" · ")||(v18Account()?"Google 계정 연결됨":"익명 이용 권한");
+ const list=passportKnown()?CENTER_GOALS.filter(c=>passportVisited.has(c.id)):[];
+ $("v18-visited-list").innerHTML=list.slice(0,40).map(c=>'<button type="button" class="v18-visited-item" data-v18-center="'+esc(c.id)+'">'+esc(c.name)+'<small>'+esc(COUNTRY_LABEL[centerCountry(c)]+" · "+c.region)+'</small></button>').join("");
+ $("v18-visited-note").textContent=passportKnown()?(list.length?list.length+"곳 방문 · 최대 40곳 표시":"아직 방문 기록이 없습니다. 지도에서 첫 센터를 체크해 보세요."):"";
+}
+function v18ShowMap(country=null,centerId=null){
+ setMode("centers");if(country&&country!==selectedCountry)changeCenterCountry(country);
+ if(centerId){const c=CENTER_BY_ID.get(centerId);if(c)centerAction("details",c)}
+ $("centers-panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function v18Init(){
+ $("v18-guide-toggle").addEventListener("click",()=>{$("v18-guide").hidden?v18OpenGuide():v18CloseGuide()});$("v18-guide-close").addEventListener("click",v18CloseGuide);
+ for(const id of ["v18-social-toggle","v18-mine-social"])$(id).addEventListener("click",()=>v18OpenSocial());$("v18-social-close").addEventListener("click",v18CloseSocial);
+ $("v18-social-login").addEventListener("click",()=>{v18CloseSocial();promptPassportLogin()});
+ $("v18-public").addEventListener("change",()=>{$("v18-public-online").disabled=!$("v18-public").checked;if(!$("v18-public").checked)$("v18-public-online").checked=false});
+ $("v18-profile-form").addEventListener("submit",ev=>{ev.preventDefault();action(ev.target.querySelector("button[type=submit]"),v18SaveProfile)});
+ $("v18-search-form").addEventListener("submit",ev=>{ev.preventDefault();action(ev.target.querySelector("button"),()=>v18SearchProfile())});
+ $("v18-social").addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-v18-tab]");if(t){v18Tab=t.dataset.v18Tab;v18CloseChat();v18RenderSocial();return}
+  const b=ev.target.closest("[data-v18-act]");if(!b)return;const type=b.dataset.v18Act,id=b.dataset.v18Id;
+  action(b,async()=>{if(type==="request")await v18RequestFriend(id);else if(type==="chat")v18OpenChat(id);else await v18ChangeLink(id,type)});
+ });
+ $("feed").addEventListener("click",ev=>{const b=ev.target.closest("[data-v18-member]");if(!b)return;ev.stopImmediatePropagation();v18OpenSocial("search");$("v18-search").value="";void v18SearchProfile(b.dataset.v18Member).catch(e=>flash(errorText(e),true))},{capture:true});
+ $("v18-chat-close").addEventListener("click",v18CloseChat);$("v18-chat-more").addEventListener("click",()=>action($("v18-chat-more"),v18LoadOlder));$("v18-chat-form").addEventListener("submit",ev=>{ev.preventDefault();action($("v18-send"),v18SendNote)});
+ $("v18-online-toggle").addEventListener("click",v18OpenOnline);$("v18-online-close").addEventListener("click",v18CloseOnline);
+ $("v18-online-refresh").addEventListener("click",()=>{if(!v18Config?.presenceEnabled||!v18Presence){void v18LoadConfig(true)}else v18ScheduleOnlineLookup(true)});
+ $("v18-online-settings").addEventListener("click",()=>{v18OpenSocial("friends");$("v18-profile-box").open=true});
+ $("v18-presence-opt").addEventListener("click",()=>{v18CountOpt=!v18CountOpt;v18LocalSet("squash.presence.disabled",v18CountOpt?"0":"1");v18SyncPresence();v18RenderOnline()});
+ $("v18-online-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-v18-act]");if(!b)return;const type=b.dataset.v18Act,id=b.dataset.v18Id;v18OpenSocial(type==="chat"?"notes":"search");action(null,async()=>{if(type==="chat")v18OpenChat(id);else await v18SearchProfile(id)})});
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(v18ChatStop){v18ChatStop();v18ChatStop=null;v18ChatEpoch++}v18StopSocialListeners();v18StopPresence()}
+  else{v18SyncSocial();v18SyncPresence();v18ListenChat()}
+ });
+ window.addEventListener("pagehide",()=>{v18StopPresence();v18StopSocialListeners()});
+ window.addEventListener("pageshow",ev=>{if(ev.persisted){v18SyncSocial();v18SyncPresence();v18ListenChat()}});
+ $("v18-passport-map-kr").addEventListener("click",()=>v18ShowMap("KR"));$("v18-passport-map-jp").addEventListener("click",()=>v18ShowMap("JP"));
+ $("v18-passport-link").addEventListener("click",()=>setMode("mine"));
+ $("v18-visited-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-v18-center]");if(b){const c=CENTER_BY_ID.get(b.dataset.v18Center);if(c)v18ShowMap(centerCountry(c),c.id)}});
+}
+
+v18Init();
 onAuthStateChanged(auth,user=>{
  const previous=state.user?.uid||null,next=user?.uid||null;
  const changed=previous!==next,stayCenters=mode==="centers";
@@ -2411,7 +2907,8 @@ function renderAccount(){
  $("google-link").hidden=!u?.isAnonymous;
  $("google-restore").hidden=!!u&&!u.isAnonymous;
  $("disconnect").hidden=!u;
- syncPassport();if(mode==="centers")renderCenters();
+ syncPassport();if(mode==="centers")renderCenters();else if(mode==="mine")v18RenderActivity();
+ if(state.authReady){v18SyncSocial();v18SyncPresence();}
 }
 function showAccount(){setAlertsOpen(false);const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
 function hideAccount(){$("account-panel").hidden=true;$("account-toggle").setAttribute("aria-expanded","false")}
@@ -2441,7 +2938,7 @@ function commentMarkup(p,c){
  const canDelete=!!viewer()&&c.userId===viewer()&&!isSelected;
  if(hidden)return isSelected?'<div class="comment"><p class="selection-muted">'+(isRedacted(c)?"운영자가 숨긴 댓글":"차단한 이용자의 댓글")+'</p>'+privateMatchMarkup(p,match)+'</div>':isRedacted(c)?'<div class="comment selection-muted">운영자가 숨긴 댓글입니다.</div>':"";
  const mark=isSelected?'<span class="match-mark">매칭 확정</span>':match?'<span class="match-mark">매칭됨</span>':canConfirm?'<button type="button" class="match-btn" data-action="confirm-match" data-id="'+id+'" data-comment="'+cid+'">매칭 확정</button>':'';
- return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'</div><div class="comment-side"><span>'+esc(ago(c.createdAt))+'</span>'+mark+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+safetyActions(p,"comment",c)+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
+ return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+v18ProfileButton(c.userId)+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'</div><div class="comment-side"><span>'+esc(ago(c.createdAt))+'</span>'+mark+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+safetyActions(p,"comment",c)+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
 }
 function replyMarkup(p){
  if(blocked(p.authorId))return '<div class="reply-reminder">차단한 이용자의 글입니다. 새 댓글을 남길 수 없습니다.</div>';
@@ -2474,6 +2971,7 @@ function cardInfoMarkup(p){
  return '<div class="focus-band"><div class="focus-item"><div class="focus-label">희망 지역</div><div class="focus-value">'+esc(p.area==="무관"||!p.area?"지역 무관":p.area)+'</div></div><div class="focus-item"><div class="focus-label">희망 시간대</div><div class="focus-value">'+esc(p.time==="무관"||!p.time?"시간 무관":p.time)+'</div><div class="focus-day">'+esc(dayText)+'</div></div></div><div class="details">'+field(["게스트 모집","센터 초대"].includes(p.kind)?"모집 인원":"참여 인원",p.count+"명",true)+field("희망 월",monthText(p.month))+field("희망 운동 센터",p.center||"무관")+'</div>';
 }
 function render(keep=true){
+ if(mode==="mine")v18RenderActivity();
  if(mode==="centers"){shownIds=new Set();syncV10Subs();renderCenters();renderAlerts();renderAdminStats();return}
  const feed=$("feed"),drafts=keep?captureDrafts():new Map();
  const all=[...state.posts.values()].map(p=>currentPost(p.id)).sort((a,b)=>Number(closed(a))-Number(closed(b))||sortStamp(b)-sortStamp(a));
@@ -2496,7 +2994,7 @@ function render(keep=true){
    const isClosed=closed(p),expired=deadlineExpired(p),bumpOK=canBump(p);
    const actions=owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(isClosed?(expired?'마감일 변경':'모집 재개'):'모집 완료')+'</button><button type="button" class="text-btn" data-action="bump" data-id="'+id+'" '+(bumpOK?'':'disabled title="등록 또는 마지막 끌어올리기 후 24시간부터 가능"')+'>끌어올리기</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'">삭제</button></div>':'';
    const count=p.matches.length;
-   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span><span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+(specialKind(p.kind)&&!p.note?"":'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>')+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</article>' ;
+   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span>'+v18ProfileButton(p.authorId)+'<span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+(specialKind(p.kind)&&!p.note?"":'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>')+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</article>' ;
  }).join("");
  if(keep)restoreDrafts(drafts);syncV10Subs();finishJump();renderAlerts();renderAdminStats();
 }
