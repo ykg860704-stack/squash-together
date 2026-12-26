@@ -1329,7 +1329,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* V28 comment actions: full-width independent row on both desktop and phone. */
 .comment{grid-template-columns:minmax(0,1fr);gap:4px}
 .comment-main{min-width:0}
-.v28-comment-time{font-size:11px;color:#718276;margin-top:3px}
+.v29-comment-time{display:inline;font-size:11px;color:#718276;white-space:nowrap;margin-left:6px;font-weight:400}
+.comment{padding:7px 0;gap:2px}.comment-text{line-height:1.4}.comment-affiliation{margin-top:1px;line-height:1.4}
+.v23-replies .comment{padding:7px;margin:3px 0}
+.v29-skill{display:inline-block;font-size:11px;font-weight:750;color:#395b4a;background:#e8f1e9;border:1px solid #d1e1d4;border-radius:5px;line-height:1.3;padding:1px 4px;margin-right:5px;vertical-align:baseline;white-space:nowrap}
+.account-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.account-fields{grid-template-columns:1fr}}
 .comment-side{max-width:none;min-width:0;width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px}
 .comment-side .safety-actions{display:inline-flex;flex-wrap:nowrap;gap:6px;margin:0}
 .comment-side button,.comment-side .match-mark{white-space:nowrap;flex-shrink:0}
@@ -1374,7 +1379,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="v18-social-bar"><span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span><div><button type="button" class="secondary" id="v18-online-toggle"><span class="v18-dot"></span> 접속자</button><button type="button" class="secondary" id="v18-social-toggle">친구 · 쪽지 <span class="v18-count" id="v18-social-badge" hidden>0</span></button></div></div>
   </section>
-  <section class="v23-stats" aria-label="교류 통계"><div class="v23-stat"><strong id="v23-open">—</strong><span>모집 중 글</span></div><div class="v23-stat"><strong id="v23-matched">—</strong><span>매칭 확정 쌍</span></div><div class="v23-stat"><strong id="v23-completed">—</strong><span>교류 완료 쌍</span></div><div class="v23-stat-note">V23 확인 기록 기준 · 취소·삭제 제외</div></section>
+  <section class="v23-stats" aria-label="교류 통계"><div class="v23-stat"><strong id="v23-open">—</strong><span>모집 중 글</span></div><div class="v23-stat"><strong id="v23-matched">—</strong><span>매칭 확정 쌍</span></div><div class="v23-stat"><strong id="v23-completed">—</strong><span>교류 완료 쌍</span></div><div class="v23-stat-note">교류 완료 기록 기준 · 취소·삭제 제외</div></section>
   <nav class="board-nav" aria-label="게시판 메뉴">
     <div role="tablist" class="board-tabs" aria-label="모집글 보기">
       <button type="button" id="tab-all" role="tab" aria-selected="true" class="board-tab" aria-controls="feed">전체 모집글</button>
@@ -1429,7 +1434,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <details><summary>휴대폰 홈 화면에 추가</summary><p><strong>아이폰 Safari</strong> · 공유 → 홈 화면에 추가 → 추가. Safari와 같은 접속 권한을 유지하려면 '웹 앱으로 열기'가 보일 때 끄고, 추가 후 접속 상태를 확인하세요.</p><p><strong>안드로이드 Chrome</strong> · 오른쪽 상단 ⋮ → 홈 화면에 추가/설치 및 바로가기 만들기 → 추가. 별도 앱스토어 설치가 필요 없습니다.</p><p>기존 익명 권한을 잃지 않도록 먼저 Google 계정에 연결하는 것을 권장합니다.</p></details>
     <details><summary>모집글 공유</summary><p>모집글의 공유 버튼에서 전체 문구 복사, 카카오톡 등 공유, 카드 이미지 공유·저장, 글 링크만 복사를 선택할 수 있습니다. 앱별 미리보기 형식은 다를 수 있으며, 이미지와 글 링크를 함께 보내면 원문으로 이동할 수 있습니다.</p></details>
     <details><summary>모집 마감과 알림</summary><p>마감되거나 종료된 글은 기본 모집 목록에서 자동으로 숨겨집니다. 삭제하지 않으므로 내 활동이나 기존 공유 링크에서 확인하고 필요하면 마감일을 연장할 수 있습니다. 일반 모집은 마감일 미입력 시 직접 완료 처리하세요. 대회·카풀 일정은 마감 상한입니다. 끌어올리기는 등록 또는 마지막 끌어올림 후 24시간부터 가능합니다. 알림 및 쪽지 알림음은 사이트가 열린 상태에서만 지원하며 브라우저의 소리 허용이 필요합니다.</p></details>
-    <details><summary>대댓글과 교류 완료·후기</summary><p>모집 중 댓글에 답글을 한 단계 남길 수 있고 작성자에게 알림이 갑니다. 답글은 매칭 신청이 아닙니다. 운동·교류 후 매칭 당사자가 각각 교류 완료를 확인하면 후기를 작성할 수 있습니다. 후기는 공개에 동의한 경우 교류 후기 탭에 표시됩니다. 추적된 매칭이 모두 완료되면 모집 목록에서는 숨겨지고 내 활동에 기록됩니다. 기존 매칭도 각각 완료 확인할 수 있습니다. 완료된 매칭은 취소할 수 없지만 내 연락 수단 공유와 내 후기는 삭제할 수 있습니다. 통계는 V23에서 확인된 공개 기록 기준이며 인원수가 아닌 매칭 쌍 수입니다.</p></details>
+    <details><summary>대댓글과 교류 완료·후기</summary><p>모집 중 댓글에 답글을 한 단계 남길 수 있고 작성자에게 알림이 갑니다. 답글은 매칭 신청이 아닙니다. 운동·교류가 실제로 끝나면 모집글 작성자가 교류 완료를 확정합니다. 상대의 추가 확인 없이 교류 후기 탭에 완료 기록이 표시되고 양 당사자는 각자 후기를 작성할 수 있습니다. 아직 작성된 후기가 없어도 완료 기록이 남습니다. 추적된 매칭이 모두 완료되면 기본 모집 목록에서 숨겨지고 내 활동에 기록됩니다. 기존에 한쪽만 확인한 매칭은 작성자가 다시 확정할 수 있습니다. 완료된 매칭은 취소할 수 없지만 내 연락 수단 공유와 내 후기는 삭제할 수 있습니다. 통계는 V23에서 확인된 공개 기록 기준이며 인원수가 아닌 매칭 쌍 수입니다.</p></details>
     <details><summary>친구·쪽지·실시간 접속</summary><p>Google 연결 회원이 공개 프로필을 직접 등록하면 친구 신청을 주고받을 수 있습니다. 상대가 수락한 친구끼리만 쪽지를 보냅니다. 접속 닉네임은 별도로 공개에 동의한 회원만 표시하고, 익명 방문자는 숫자로만 표시합니다. 접속 수는 열린 연결 기준으로 지연 또는 오차가 있을 수 있습니다. 접속 기록 수집을 끌 수 있습니다.</p></details>
     <details><summary>개인정보와 안전</summary><p>공개 글에는 연락처·상세 주소·차량 번호를 남기지 마세요. Google 실명·이메일은 공개 프로필에 자동 표시하지 않습니다. 매칭 연락처 및 쪽지는 당사자만 조회하도록 권한을 제한하지만, 상대가 복사한 내용은 회수할 수 없습니다. 운영자는 서비스 안전을 위해 신고된 공개 내용을 확인합니다. 불편한 이용자는 차단하세요. 낯선 사람과의 만남은 안전한 공개 장소에서 진행하고 거래·탑승 조건은 직접 확인하세요.</p></details>
     <details><summary>센터 정보와 스쿼시 발자국</summary><p>센터의 방문 체크는 Google 계정 연결 후 사용할 수 있습니다. 내 활동에서 국가별 방문 달성률을 확인하세요. 일본 핀은 주소 주변 대표점, 중국 본토·마카오 핀은 도시 대표점입니다. 홍콩은 정부 시설 좌표를 사용합니다. 정확한 위치, 영업 여부와 외부 이용 조건은 방문 전 시설에 확인하세요.</p></details>
@@ -1441,7 +1446,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div id="v18-social-content" hidden>
     <details class="v18-profile-box" id="v18-profile-box">
       <summary>공개 프로필 및 접속 설정</summary>
-      <p class="v18-small-note">공개에 동의할 때만 등록한 닉네임·소속 센터·클럽이 Google 연결 회원에게 표시됩니다. Google 실명·이메일은 자동으로 가져오지 않습니다.</p>
+      <p class="v18-small-note">공개에 동의할 때만 등록한 닉네임·소속 센터·클럽·선택한 실력이 Google 연결 회원에게 표시됩니다. Google 실명·이메일은 자동으로 가져오지 않습니다.</p>
       <form id="v18-profile-form">
         <label><input id="v18-public" type="checkbox">친구 검색 및 신청을 위한 공개 프로필 등록</label>
         <label><input id="v18-public-online" type="checkbox">실시간 접속 목록에 내 닉네임 공개 (선택)</label>
@@ -1496,6 +1501,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="field"><label for="profile-name">닉네임</label><input id="profile-name" maxlength="40" placeholder="닉네임 또는 클럽명" required></div>
         <div class="field"><label for="profile-center">소속 센터 (선택)</label><input id="profile-center" list="center-options" maxlength="80" placeholder="자유 입력"></div>
         <div class="field"><label for="profile-club">소속 클럽 (선택)</label><input id="profile-club" maxlength="80" placeholder="자유 입력"></div>
+        <div class="field"><label for="profile-skill">내 실력 (선택)</label><select id="profile-skill"><option value="">미선택</option><option>S4</option><option>S3</option><option>S2</option><option>S1</option><option>마스터</option></select><small class="local-note">자기 평가 기준이며 새 글·댓글에 표시됩니다. 공개 프로필은 공개 설정 저장 시 반영됩니다.</small></div>
       </div>
       <div class="account-actions"><button class="primary" type="submit">내 정보 저장</button></div>
     </form>
@@ -1639,7 +1645,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V28<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V29<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
 </main>
 <script>
 /*
@@ -1765,7 +1771,9 @@ const finiteMillis=v=>typeof v?.toMillis==="function"?v.toMillis():typeof v==="n
 const deadlineMillis=p=>finiteMillis(p?.deadlineAt);
 const deadlineExpired=(p,now=Date.now())=>Number.isFinite(effectiveDeadline(p))&&now>=effectiveDeadline(p);
 const v23Stats=p=>({matched:Number(p?.exchange?.matched)||0,completed:Number(p?.exchange?.completed)||0,reviews:Number(p?.exchange?.reviews)||0});
-const v23Complete=m=>m?.v23===true&&!!m.ownerCompletedAt&&!!m.guestCompletedAt;
+// V29: preserve legacy two-party completions; newly finalized matches carry a separate timestamp.
+// An old owner-only confirmation is NOT counted until the owner finalizes it under V29.
+const v23Complete=m=>m?.v23===true&&Number.isFinite(finiteMillis(m.ownerCompletedAt))&&(Number.isFinite(finiteMillis(m.guestCompletedAt))||Number.isFinite(finiteMillis(m.ownerFinalizedAt)));
 const v23AllDone=p=>{const x=v23Stats(p);return x.matched>0&&x.completed===x.matched};
 const closed=(p,now=Date.now())=>!!p.done||deadlineExpired(p,now)||v23AllDone(p);
 const v23ReplyForms=new Set(),v23ReplyEdits=new Set();
@@ -1802,7 +1810,17 @@ const commentSubs=new Map(),matchSubs=new Map();
 let profileUnsub=null,authEpoch=0,pendingAuth=null,editingId=null,noticeTimer,busy=false,renderQueued=false,dropDrafts=false;
 let readyResolve;const authReady=new Promise(resolve=>{readyResolve=resolve});
 const viewer=()=>state.user?.uid||null;
-const profile=()=>state.profile||{name:"",homeCenter:"",club:""};
+const V29_SKILLS=["","S4","S3","S2","S1","마스터"];
+const v29Skill=v=>V29_SKILLS.includes(v)?v:"";
+const profile=()=>state.profile||{name:"",homeCenter:"",club:"",skill:""};
+const v29SkillBadge=v=>v29Skill(v)?'<span class="v29-skill" title="자가 선택한 실력">'+esc(v29Skill(v))+'</span>':"";
+const v29SkillLabel=v=>v29Skill(v)?"실력 "+v29Skill(v):"";
+function v29Time(c){return '<span class="v29-comment-time">· '+esc(ago(c.createdAt))+(c.editedAt?' · 수정됨':'')+'</span>'}
+function v29CommentInfo(c,affiliation=false){
+ const lines=[c.homeCenter?"소속 센터: "+c.homeCenter:"",c.club?"소속 클럽: "+c.club:""].filter(Boolean);
+ if(affiliation)return lines.length?'<div class="comment-affiliation">'+esc(lines.join(" · "))+v29Time(c)+'</div>':"";
+ return lines.length?"":v29Time(c);
+}
 const owns=p=>!!viewer()&&p.authorId===viewer();
 const participating=(p,m)=>!!viewer()&&(m.ownerId===viewer()||m.guestId===viewer())&&m.ownerId===p.authorId;
 const postRef=id=>doc(db,"posts",id);
@@ -1949,8 +1967,9 @@ function syncV10Subs(){
    else if(!mineSubs.has(id))queryActivityComment(id,uid,epoch);
  }
  const matchWanted=new Set();
- if(uid&&mode!=="reviews")for(const [id,p] of state.posts){
+ if(uid)for(const [id,p] of state.posts){
    if(!inMine&&!shownIds.has(id))continue;
+   if(mode==="reviews"&&p.authorId!==uid)continue;
    const related=p.authorId===uid||(state.comments.get(id)||mineComments.get(id)||[]).some(c=>c.userId===uid&&!c.parentId);
    if(related)matchWanted.add(id);
  }
@@ -1990,15 +2009,15 @@ function reviewMarkup(p){
  if(!reviewRows.has(p.id))return '<section class="review-section">'+toggle+'<p class="local-note">후기 불러오는 중…</p></section>';
  const rows=reviewRows.get(p.id),visible=rows.filter(r=>!isRedacted(r)&&!blocked(r.reviewerId)&&(!history||r.publishedV23===true));
  const avg=visible.length?(visible.reduce((sum,r)=>sum+r.rating,0)/visible.length).toFixed(1):"";
- let body=visible.length?'<div class="review-summary">별점 '+esc(avg)+' / 5 · 후기 '+visible.length+'건</div>':'<p class="local-note">아직 표시할 교류 후기가 없습니다.</p>';
+ let body=visible.length?'<div class="review-summary">별점 '+esc(avg)+' / 5 · 후기 '+visible.length+'건</div>':'<p class="local-note">아직 작성된 후기가 없습니다.</p>';
  body+=visible.map(r=>'<div class="review-row"><div class="review-meta"><strong>'+esc(r.author)+'</strong><span>'+esc("★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0))))+' '+esc(r.rating)+'/5</span></div><p>'+esc(r.text||"별점만 남겼어요.")+'</p><div class="review-meta"><small>'+esc(ago(r.createdAt))+'</small>'+(r.reviewerId===viewer()?'<button type="button" class="text-btn danger" data-action="delete-review" data-id="'+id+'" data-target="'+esc(r.id)+'">삭제</button>':safetyActions(p,"review",r))+'</div></div>').join("");
- const matches=history?[]:p.matches.filter(m=>participating(p,m));
+ const matches=p.matches.filter(m=>participating(p,m)&&(!history||v23Complete(m)));
  for(const m of matches){
   const other=owns(p)?m.guestId:m.ownerId;
   if(blocked(other))continue;
   const rid=revId(viewer(),m.guestId),saved=rows.find(r=>r.id===rid);
   if(saved){if(isRedacted(saved))body+='<p class="local-note">내 후기가 운영자에 의해 숨겨졌습니다.</p>';else if(!saved.publishedV23&&v23Complete(m))body+='<button type="button" class="secondary" data-action="publish-review" data-id="'+id+'" data-target="'+esc(saved.id)+'">기존 후기 공개 후기 탭에 추가</button>';continue}
-  if(!v23Complete(m)){body+='<p class="local-note">양쪽 모두 실제 교류를 확인하면 후기를 작성할 수 있어요.</p>';continue}
+  if(!v23Complete(m)){body+='<p class="local-note">모집글 작성자가 교류 완료를 확정하면 후기를 작성할 수 있어요.</p>';continue}
   const name=profile().name||(owns(p)?p.author:m.commentAuthor);
   body+='<form class="review-form" data-id="'+id+'" data-match="'+esc(m.guestId)+'"><strong>'+esc(owns(p)?m.commentAuthor:p.author)+'님과 교류 후기</strong><label>작성자 닉네임<input name="reviewName" maxlength="40" required value="'+esc(name||"")+'"></label><label>만족도<select name="reviewRating" required><option value="5">5 · 매우 만족</option><option value="4">4 · 만족</option><option value="3">3 · 보통</option><option value="2">2 · 아쉬움</option><option value="1">1 · 매우 아쉬움</option></select></label><label>후기 (선택)<textarea name="reviewText" maxlength="300" rows="2" placeholder="실제로 함께 운동하거나 교류한 소감을 남겨 주세요."></textarea></label><label class="review-check"><input type="checkbox" name="reviewConfirm" required> 실제 교류 후 작성하며 공개 후기임을 확인합니다.</label><button type="submit" class="secondary">후기 등록</button></form>';
  }
@@ -2050,7 +2069,7 @@ $("admin-detail").addEventListener("click",ev=>{
    if(!confirm(type==="hide"?"원문을 공개 게시판에서 숨기고 신고를 처리할까요? 모집글을 숨기면 기존 매칭과 후기 역시 웹에서 조회할 수 없습니다.":"선택한 상태로 신고를 종결할까요?"))return;
    if(type==="hide"&&r.targetType==="review"&&adminTarget.publishedV23===true){await v23Event({id:r.postId},"hideReview",adminTarget.guestId,r.targetId,null,r.id);flash("신고를 처리했습니다.");await loadAdminReports();return}
    const batch=writeBatch(db);
-   if(type==="hide")batch.update(targetDoc(r),r.targetType==="post"?{done:true,deleted:true,updatedAt:serverTimestamp()}:{text:"[운영자 숨김]",author:"[운영자 숨김]",adminHidden:true,...(r.targetType==="comment"?{homeCenter:"",club:""}:{})});
+   if(type==="hide")batch.update(targetDoc(r),r.targetType==="post"?{done:true,deleted:true,updatedAt:serverTimestamp()}:{text:"[운영자 숨김]",author:"[운영자 숨김]",adminHidden:true,...(r.targetType==="comment"?{homeCenter:"",club:"",skill:""}:{})});
    batch.update(reportRef(r.id),{status:type==="dismissed"?"dismissed":"handled",updatedAt:serverTimestamp()});assertUser(uid);await batch.commit();flash("신고를 처리했습니다.");await loadAdminReports();
  });
 });
@@ -2063,7 +2082,7 @@ $("admin-refresh").addEventListener("click",()=>{renderAdminStats();void loadAdm
 // V6: Private inbox. No Cloud Functions, notification service, or paid APIs.
 const ALERT_LIMIT=60;
 const ALERT_LABELS={comment:"새 댓글",reply:"새 대댓글",complete:"교류 완료 확인",match:"매칭 확정",contact:"연락 수단 공유",cancel:"매칭 취소"};
-const ALERT_MESSAGES={comment:"내 모집글에 새로운 댓글이 등록되었습니다.",reply:"내 댓글에 답글이 등록되었습니다.",complete:"매칭 상대가 실제 교류 완료를 확인했습니다.",match:"내 교류 신청이 수락되었습니다.",contact:"매칭 상대가 연락 수단을 공유했습니다.",cancel:"매칭이 취소되었습니다."};
+const ALERT_MESSAGES={comment:"내 모집글에 새로운 댓글이 등록되었습니다.",reply:"내 댓글에 답글이 등록되었습니다.",complete:"모집글 작성자가 교류 완료를 확정했습니다. 후기를 작성할 수 있습니다.",match:"내 교류 신청이 수락되었습니다.",contact:"매칭 상대가 연락 수단을 공유했습니다.",cancel:"매칭이 취소되었습니다."};
 const alertRef=(uid,id)=>doc(db,"users",uid,"alerts",id);
 const alertId=(type,pid,subject)=>type+"_"+pid+"_"+subject;
 function queueAlert(batch,recipient,type,pid,subject,actor){
@@ -2741,7 +2760,7 @@ function v18SyncProfileForm(){
  if(!$("v18-profile-form"))return;
  $("v18-public").checked=!!v18Own;$("v18-public-online").checked=!!v18Own?.onlineVisible;
  $("v18-public-online").disabled=!v18OwnReady||!$("v18-public").checked;
- $("v18-profile-note").textContent=!v18OwnReady?"설정을 확인 중입니다.":v18Own?"공개 중 · 현재 내 정보의 닉네임·소속으로 다시 저장할 수 있습니다.":"비공개 · 공개 설정을 저장해야 친구 신청을 주고받을 수 있습니다.";
+ $("v18-profile-note").textContent=!v18OwnReady?"설정을 확인 중입니다.":v18Own?"공개 중 · 현재 내 정보의 닉네임·소속·실력으로 다시 저장할 수 있습니다.":"비공개 · 공개 설정을 저장해야 친구 신청을 주고받을 수 있습니다.";
 }
 function v18OpenGuide(){
  v18CloseSocial();v18CloseOnline();$("v18-guide").hidden=false;$("v18-guide").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2763,7 +2782,7 @@ function v18Person(name,subtitle,actions,unread=false){
 function v18Btn(label,act,id,cls="secondary"){return '<button type="button" class="'+cls+'" data-v18-act="'+act+'" data-v18-id="'+esc(id)+'">'+esc(label)+'</button>'}
 function v18ProfileCard(p){
  if(!p||p.id===v18Uid||blocked(p.id))return "";
- const link=v18CurrentLink(v18Pair(v18Uid,p.id)),sub=[p.homeCenter,p.club].filter(Boolean).join(" · ")||"공개 프로필";
+ const link=v18CurrentLink(v18Pair(v18Uid,p.id)),sub=[p.homeCenter,p.club,v29SkillLabel(p.skill)].filter(Boolean).join(" · ")||"공개 프로필";
  let controls=link?(link.status==="accepted"?v18Btn("쪽지","chat",link.id):'<span class="v18-status">신청 '+(link.requester===v18Uid?"보냄":"받음")+'</span>'):v18Btn("친구 신청","request",p.id);
  return v18Person(p.name,sub,controls,link&&v18Unread(link));
 }
@@ -2963,7 +2982,7 @@ function v18RenderOnline(){
  $("v18-online-dot").classList.toggle("live",known);
  $("v18-online-state").textContent=known?"현재 연결된 이용자 · 참여자 기준":v18PresenceState;
  $("v18-presence-opt").textContent=v18CountOpt?"내 접속 집계 끄기":"내 접속 집계 켜기";
- $("v18-online-list").innerHTML=known&&v18Account()?v18PublicOnline.map(p=>p.id===v18Account()?v18Person(p.name+" · 나",[p.homeCenter,p.club].filter(Boolean).join(" · "),''):v18ProfileCard(p)).join(""):"";
+ $("v18-online-list").innerHTML=known&&v18Account()?v18PublicOnline.map(p=>p.id===v18Account()?v18Person(p.name+" · 나",[p.homeCenter,p.club,v29SkillLabel(p.skill)].filter(Boolean).join(" · "),''):v18ProfileCard(p)).join(""):"";
  $("v18-online-empty").hidden=!known;$("v18-online-empty").textContent=known?(v18OnlineLookupState||"공개 닉네임 확인 중…"):"";
 }
 function v18OpenOnline(){
@@ -2978,7 +2997,7 @@ function v18RenderActivity(){
  if(mode!=="mine")return;
  renderPassport();
  $("v18-activity-name").textContent=viewer()?profile().name||"내 활동":"내 활동";
- $("v18-activity-affiliation").textContent=[profile().homeCenter,profile().club].filter(Boolean).join(" · ")||(v18Account()?"Google 계정 연결됨":"익명 이용 권한");
+ $("v18-activity-affiliation").textContent=[profile().homeCenter,profile().club,v29SkillLabel(profile().skill)].filter(Boolean).join(" · ")||(v18Account()?"Google 계정 연결됨":"익명 이용 권한");
  const list=passportKnown()?CENTER_GOALS.filter(c=>passportVisited.has(c.id)):[];
  $("v18-visited-list").innerHTML=list.slice(0,40).map(c=>'<button type="button" class="v18-visited-item" data-v18-center="'+esc(c.id)+'">'+esc(c.name)+'<small>'+esc(COUNTRY_LABEL[centerCountry(c)]+" · "+c.region)+'</small></button>').join("");
  $("v18-visited-note").textContent=passportKnown()?(list.length?list.length+"곳 방문 · 최대 40곳 표시":"아직 방문 기록이 없습니다. 지도에서 첫 센터를 체크해 보세요."):"";
@@ -3052,8 +3071,8 @@ async function action(button,fn){if(busy)return;busy=true;if(button)button.disab
 function clean(v,max){return String(v??"").trim().slice(0,max)}
 function publicSafe(values){const str=values.join(" ");return !/(?:https?:\/\/|open\.kakao\.com|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|01[016789][\s.\-]?\d{3,4}[\s.\-]?\d{4})/i.test(str)}
 function checkPublic(...v){if(!publicSafe(v))fail("공개 게시물에는 전화번호·이메일·연락 링크를 올릴 수 없습니다. 매칭 후 교환해 주세요.")}
-function pfData(name,homeCenter,club){const result={name:clean(name,40),homeCenter:clean(homeCenter,80),club:clean(club,80)};if(!result.name)fail("닉네임을 입력해 주세요.");checkPublic(result.name,result.homeCenter,result.club);return result}
-function writeProfile(batch,uid,pf){batch.set(userRef(uid),{...pf,updatedAt:serverTimestamp()})}
+function pfData(name,homeCenter,club,skill=profile().skill){const result={name:clean(name,40),homeCenter:clean(homeCenter,80),club:clean(club,80),skill:v29Skill(skill)};if(!result.name)fail("닉네임을 입력해 주세요.");checkPublic(result.name,result.homeCenter,result.club);return result}
+function writeProfile(batch,uid,pf){const {skill,...base}=pf;batch.set(userRef(uid),{...base,updatedAt:serverTimestamp()},{merge:true})}
 function renderAccount(){
  const u=state.user,pf=profile();
  $("account-status").textContent=u?(pf.name||"내 이용자")+(u.isAnonymous?" · 익명":" · 계정 연결됨"):"방문자";
@@ -3064,11 +3083,11 @@ function renderAccount(){
  syncPassport();if(mode==="centers")renderCenters();else if(mode==="mine")v18RenderActivity();
  if(state.authReady){v18SyncSocial();v18SyncPresence();}
 }
-function showAccount(){setAlertsOpen(false);const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
+function showAccount(){setAlertsOpen(false);const pf=profile();$("profile-name").value=pf.name||"";$("profile-center").value=pf.homeCenter||"";$("profile-club").value=pf.club||"";$("profile-skill").value=v29Skill(pf.skill);$("account-panel").hidden=false;$("account-toggle").setAttribute("aria-expanded","true")}
 function hideAccount(){$("account-panel").hidden=true;$("account-toggle").setAttribute("aria-expanded","false")}
 $("account-toggle").addEventListener("click",()=>$("account-panel").hidden?showAccount():hideAccount());
 $("account-close").addEventListener("click",hideAccount);
-$("profile-form").addEventListener("submit",ev=>{ev.preventDefault();const button=ev.target.querySelector("button[type=submit]");action(button,async()=>{const pf=pfData($("profile-name").value,$("profile-center").value,$("profile-club").value);const uid=await ensureAuth();assertUser(uid);await setDoc(userRef(uid),{...pf,updatedAt:serverTimestamp()});flash("내 정보를 저장했습니다.");hideAccount()})});
+$("profile-form").addEventListener("submit",ev=>{ev.preventDefault();const button=ev.target.querySelector("button[type=submit]");action(button,async()=>{const pf=pfData($("profile-name").value,$("profile-center").value,$("profile-club").value,$("profile-skill").value);const uid=await ensureAuth();assertUser(uid);await setDoc(userRef(uid),{...pf,updatedAt:serverTimestamp()});flash("내 정보를 저장했습니다.");hideAccount()})});
 $("google-link").addEventListener("click",()=>action($("google-link"),async()=>{if(!auth.currentUser?.isAnonymous)return;const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await linkWithPopup(auth.currentUser,provider);state.user=result.user;try{await result.user.getIdToken(true)}catch(_){}if(mode==="centers"){stopPassport()}renderAccount();void checkAdmin(result.user.uid,authEpoch);flash("Google 계정을 연결했습니다. 기존 작성자 권한은 유지됩니다.")}));
 $("google-restore").addEventListener("click",()=>action($("google-restore"),async()=>{if(auth.currentUser&&!auth.currentUser.isAnonymous)return;if(auth.currentUser?.isAnonymous&&!confirm("현재 익명 권한을 기존 Google 계정으로 바꿉니다. 이 브라우저에서 작성한 익명 글의 관리 권한을 잃을 수 있습니다. 기존 계정으로 접속할까요?"))return;await setPersistence(auth,browserLocalPersistence);const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider);hideAccount();flash("Google 계정으로 접속했습니다.")}));
 $("disconnect").addEventListener("click",()=>action($("disconnect"),async()=>{const message=auth.currentUser?.isAnonymous?"익명 이용자의 연결을 해제하면 작성글과 매칭 권한을 다시 찾지 못할 수 있습니다. 이 기기 연결을 해제할까요?":"이 기기에서 연결을 해제할까요?";if(!confirm(message))return;await signOut(auth);hideAccount();flash("이 기기의 이용자 연결을 해제했습니다.")}));
@@ -3076,10 +3095,10 @@ function field(label,value,important=false){return '<div class="detail"><div cla
 function affiliationMarkup(center,club,cls="affiliation"){let a=[];if(center)a.push("소속 센터: "+center);if(club)a.push("소속 클럽: "+club);return a.length?'<div class="'+cls+'">'+esc(a.join(" · "))+'</div>':''}
 function visibleContact(p,m,userId){if(!participating(p,m))return null;if(userId===m.ownerId)return m.ownerContact||null;if(userId===m.guestId)return m.guestContact||null;return null}
 function v23CompletionMarkup(p,m){
- const id=esc(p.id),mid=esc(m.id),mine=owns(p)?m.ownerCompletedAt:m.guestCompletedAt,other=owns(p)?m.guestCompletedAt:m.ownerCompletedAt;
- if(v23Complete(m))return '<div class="v23-completion"><strong>✓ 교류 완료 · 양쪽 확인</strong><span>교류 후기를 남길 수 있습니다. 아래 교류 후기에서 작성하세요.</span></div>';
- if(mine)return '<div class="v23-completion"><strong>내 확인 완료 · 상대 확인 대기</strong><span>상대가 완료를 확인하면 기록됩니다.</span></div>';
- return '<div class="v23-completion"><strong>'+(other?'상대가 실제 교류를 확인했습니다.':'운동 또는 교류가 끝났나요?')+'</strong><span>양쪽의 확인 후 교류 기록과 후기가 활성화됩니다.</span>'+(!blocked(owns(p)?m.guestId:m.ownerId)?'<button type="button" class="secondary" data-action="complete-exchange" data-id="'+id+'" data-match="'+mid+'">교류 완료 확인</button>':'')+'</div>';
+ const id=esc(p.id),mid=esc(m.id);
+ if(v23Complete(m))return '<div class="v23-completion"><strong>✓ 교류 완료 · '+(m.ownerFinalizedAt?"작성자 확정":"양쪽 확인")+'</strong><span>교류 후기를 각자 남길 수 있습니다.</span></div>';
+ if(!owns(p))return '<div class="v23-completion"><strong>작성자의 교류 완료 확정 대기</strong><span>작성자가 완료를 확정하면 후기를 작성할 수 있습니다.</span></div>';
+ return '<div class="v23-completion"><strong>'+(m.ownerCompletedAt?"이전에 완료 확인한 매칭":m.guestCompletedAt?"상대가 실제 교류를 확인했습니다.":"운동 또는 교류가 끝났나요?")+'</strong><span>작성자가 실제 교류 완료를 확정하면 상대 확인 없이 후기 목록으로 이동합니다.</span>'+(!blocked(m.guestId)?'<button type="button" class="secondary" data-action="complete-exchange" data-id="'+id+'" data-match="'+mid+'">교류 완료 확정</button>':'')+'</div>';
 }
 function privateMatchMarkup(p,m){
  if(!participating(p,m))return "";
@@ -3114,7 +3133,7 @@ function commentMarkup(p,c){
  const canDelete=!!viewer()&&c.userId===viewer()&&!isSelected;
  if(hidden)return isSelected?'<div class="comment"><p class="selection-muted">'+(isRedacted(c)?"운영자가 숨긴 댓글":"차단한 이용자의 댓글")+'</p>'+privateMatchMarkup(p,match)+'</div>':isRedacted(c)?'<div class="comment selection-muted">운영자가 숨긴 댓글입니다.</div>':"";
  const mark=isSelected?'<span class="match-mark">'+(v23Complete(match)?"교류 완료":"매칭 확정")+'</span>':match?'<span class="match-mark">매칭됨</span>':canConfirm?'<button type="button" class="match-btn" data-action="confirm-match" data-id="'+id+'" data-comment="'+cid+'">매칭 확정</button>':'';
- return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+v18ProfileButton(c.userId)+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'<div class="v28-comment-time">'+esc(ago(c.createdAt))+'</div></div><div class="comment-side">'+v28LikeMarkup(p,c)+(!closed(p)&&!blocked(p.authorId)?'<button type="button" class="text-btn" data-action="reply-comment" data-id="'+id+'" data-comment="'+cid+'">답글</button>':'')+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+safetyActions(p,"comment",c)+mark+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
+ return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(c.userId===viewer()?' · 나':'')+'</span>'+v29SkillBadge(c.skill)+v18ProfileButton(c.userId)+esc(c.text)+v29CommentInfo(c)+'</div>'+v29CommentInfo(c,true)+'</div><div class="comment-side">'+v28LikeMarkup(p,c)+(!closed(p)&&!blocked(p.authorId)?'<button type="button" class="text-btn" data-action="reply-comment" data-id="'+id+'" data-comment="'+cid+'">답글</button>':'')+(canDelete?'<button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'" aria-label="내 댓글 삭제">삭제</button>':'')+safetyActions(p,"comment",c)+mark+'</div>'+(isSelected?privateMatchMarkup(p,match):'')+'</div>';
 }
 function v23ReplyKey(pid,cid){return pid+":"+cid}
 function v23ThreadMarkup(p,comments){
@@ -3123,7 +3142,7 @@ function v23ThreadMarkup(p,comments){
  function replyRow(c){
   if(blocked(c.userId))return "";if(isRedacted(c))return '<div class="comment selection-muted">운영자가 숨긴 답글입니다.</div>';
   const cid=esc(c.id),own=c.userId===viewer(),editing=v23ReplyEdits.has(v23ReplyKey(p.id,c.id));
-  return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(own?' · 나':'')+'</span>'+v18ProfileButton(c.userId)+esc(c.text)+'</div>'+affiliationMarkup(c.homeCenter,c.club,"comment-affiliation")+'<div class="v28-comment-time">'+esc(ago(c.createdAt))+(c.editedAt?' · 수정됨':'')+'</div></div><div class="comment-side">'+v28LikeMarkup(p,c)+(own?'<button type="button" class="text-btn" data-action="edit-reply" data-id="'+id+'" data-comment="'+cid+'">수정</button><button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'">삭제</button>':safetyActions(p,"comment",c))+'</div>'+(own&&editing?'<form class="v23-edit-reply" data-id="'+id+'" data-comment="'+cid+'"><textarea name="replyText" aria-label="답글 수정" maxlength="400" required rows="2">'+esc(c.text)+'</textarea><div class="v23-reply-controls"><button type="button" class="text-btn" data-action="edit-reply" data-id="'+id+'" data-comment="'+cid+'">취소</button><button type="submit" class="secondary">저장</button></div></form>':'')+'</div>';
+  return '<div class="comment"><div class="comment-main"><div class="comment-text"><span class="comment-name">'+esc(c.author)+(own?' · 나':'')+'</span>'+v29SkillBadge(c.skill)+v18ProfileButton(c.userId)+esc(c.text)+v29CommentInfo(c)+'</div>'+v29CommentInfo(c,true)+'</div><div class="comment-side">'+v28LikeMarkup(p,c)+(own?'<button type="button" class="text-btn" data-action="edit-reply" data-id="'+id+'" data-comment="'+cid+'">수정</button><button type="button" class="text-btn danger" data-action="delete-comment" data-id="'+id+'" data-comment="'+cid+'">삭제</button>':safetyActions(p,"comment",c))+'</div>'+(own&&editing?'<form class="v23-edit-reply" data-id="'+id+'" data-comment="'+cid+'"><textarea name="replyText" aria-label="답글 수정" maxlength="400" required rows="2">'+esc(c.text)+'</textarea><div class="v23-reply-controls"><button type="button" class="text-btn" data-action="edit-reply" data-id="'+id+'" data-comment="'+cid+'">취소</button><button type="submit" class="secondary">저장</button></div></form>':'')+'</div>';
  }
  function form(c){const pf=profile(),cid=esc(c.id);return '<form class="v23-reply-form" data-id="'+id+'" data-parent="'+cid+'"><input name="commentAuthor" aria-label="답글 닉네임" maxlength="40" required placeholder="닉네임" value="'+esc(pf.name||"")+'"><textarea name="commentText" aria-label="답글 내용" maxlength="400" rows="2" required placeholder="'+esc(c.author)+'님에게 답글을 남겨 주세요."></textarea><div class="v23-reply-controls"><button type="button" class="text-btn" data-action="reply-comment" data-id="'+id+'" data-comment="'+cid+'">취소</button><button type="submit" class="primary">답글 등록</button></div></form>'}
  let body=roots.map(c=>{const root=commentMarkup(p,c);if(!root)return "";const rows=replies.filter(x=>x.parentId===c.id).map(replyRow).join("");const show=!closed(p)&&!blocked(p.authorId)&&!blocked(c.userId)&&!isRedacted(c)&&v23ReplyForms.has(v23ReplyKey(p.id,c.id));return '<div class="v23-thread">'+root+(rows||show?'<div class="v23-replies">'+rows+(show?form(c):'')+'</div>':'')+'</div>'}).join("");
@@ -3161,7 +3180,7 @@ function cardInfoMarkup(p){
 }
 function v23HistoryCard(p){
  const id=esc(p.id),kind=esc(p.kind),x=v23Stats(p);
- return '<article class="post v23-history post-'+(KINDS[p.kind]||"together")+'" id="post-'+id+'"><header class="post-header"><span class="badge '+(KINDS[p.kind]||"together")+'">'+kind+'</span><span class="status done">교류 완료 '+x.completed+'쌍</span></header><div class="post-content"><div class="post-byline"><span class="author">'+esc(p.author)+'</span></div>'+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2><div class="v23-history-context">'+esc((p.area||"지역 협의")+" · "+(p.center||"센터 협의")+" · "+(specialKind(p.kind)?humanDate(eventIso(p.competition)):monthText(p.month)))+'</div><div class="post-utility"><button type="button" class="text-btn" data-action="view-original" data-id="'+id+'">원래 모집글 보기</button>'+safetyActions(p,"post",p)+'</div></div>'+reviewMarkup(p)+'</article>';
+ return '<article class="post v23-history post-'+(KINDS[p.kind]||"together")+'" id="post-'+id+'"><header class="post-header"><span class="badge '+(KINDS[p.kind]||"together")+'">'+kind+'</span><span class="status done">교류 완료 '+x.completed+'쌍</span></header><div class="post-content"><div class="post-byline"><span class="author">'+esc(p.author)+'</span>'+v29SkillBadge(p.skill)+'</div>'+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2><div class="v23-history-context">'+esc((p.area||"지역 협의")+" · "+(p.center||"센터 협의")+" · "+(specialKind(p.kind)?humanDate(eventIso(p.competition)):monthText(p.month)))+'</div><div class="post-utility"><button type="button" class="text-btn" data-action="view-original" data-id="'+id+'">원래 모집글 보기·후기 작성</button>'+safetyActions(p,"post",p)+'</div></div>'+reviewMarkup(p)+'</article>';
 }
 function render(keep=true){
  renderV23Stats();v27Sync();
@@ -3175,13 +3194,13 @@ function render(keep=true){
    results=results.filter(p=>!blocked(p.authorId)&&(p.id===pinId||!closed(p))&&searchMatches(p,$("search-input").value,$("search-kind").value,$("search-status").value));
    if(pinId&&results.some(p=>p.id===pinId))results=[results.find(p=>p.id===pinId),...results.filter(p=>p.id!==pinId)];
  }
- if(mode==="reviews")results=all.filter(p=>!blocked(p.authorId)&&v23Stats(p).reviews>0).sort((a,b)=>finiteMillis(b.updatedAt)-finiteMillis(a.updatedAt));
+ if(mode==="reviews"){results=all.filter(p=>!blocked(p.authorId)&&(v23Stats(p).completed>0||v23Stats(p).reviews>0)).sort((a,b)=>finiteMillis(b.updatedAt)-finiteMillis(a.updatedAt));if(pinId&&results.some(p=>p.id===pinId))results=[results.find(p=>p.id===pinId),...results.filter(p=>p.id!==pinId)]}
  const posts=results.slice(0,pageSize);shownIds=new Set(posts.map(p=>p.id));
  $("more-wrap").hidden=state.loading||!!state.feedError||results.length<=posts.length;
  $("more-posts").textContent=(mode==="reviews"?"후기 더 보기 (":"모집글 더 보기 (")+posts.length+"/"+results.length+")";
  const filtering=!!($("search-input").value.trim()||$("search-kind").value||$("search-status").value);
- $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":mode==="mine"?"내 활동 "+results.length+"건":mode==="reviews"?"후기 게시글 "+results.length+"건":filtering?"검색 결과 "+results.length+"건":"모집 중 "+results.filter(p=>!closed(p)).length+" · 전체 "+results.length+"건";
- if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":mode==="mine"?(scanPending()?"내 활동을 불러오는 중입니다.":"해당 활동이 아직 없습니다."):mode==="reviews"?"아직 공개 교류 후기가 없습니다. 실제 교류 완료 후 후기를 등록해 보세요.":filtering?"검색 조건에 맞는 모집글이 없습니다.":"표시할 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';syncV10Subs();finishJump();renderAlerts();renderAdminStats();return}
+ $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":mode==="mine"?"내 활동 "+results.length+"건":mode==="reviews"?"완료 교류 게시글 "+results.length+"건":filtering?"검색 결과 "+results.length+"건":"모집 중 "+results.filter(p=>!closed(p)).length+" · 전체 "+results.length+"건";
+ if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":mode==="mine"?(scanPending()?"내 활동을 불러오는 중입니다.":"해당 활동이 아직 없습니다."):mode==="reviews"?"아직 완료된 교류 기록이 없습니다. 모집글 작성자가 교류 완료를 확정하면 이곳에 표시됩니다.":filtering?"검색 조건에 맞는 모집글이 없습니다.":"표시할 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';syncV10Subs();finishJump();renderAlerts();renderAdminStats();return}
  feed.innerHTML=posts.map(p=>{
    if(mode==="reviews")return v23HistoryCard(p);
    const id=esc(p.id),kind=esc(p.kind),author=esc(p.author),kindClass=KINDS[p.kind]||"together";
@@ -3191,7 +3210,7 @@ function render(keep=true){
    const isClosed=closed(p),expired=deadlineExpired(p),bumpOK=canBump(p);
    const actions=owns(p)&&v23AllDone(p)?'<p class="local-note">교류 완료 기록은 보존됩니다. 내 후기는 직접 삭제할 수 있어요.</p>':owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(isClosed?(expired?'마감일 변경':'모집 재개'):'모집 완료')+'</button><button type="button" class="text-btn" data-action="bump" data-id="'+id+'" '+(bumpOK?'':'disabled title="등록 또는 마지막 끌어올리기 후 24시간부터 가능"')+'>끌어올리기</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'" '+(v23Stats(p).matched>0?'disabled title="확정 매칭이 있는 글은 보존됩니다."':'')+'>삭제</button></div>':'';
    const count=p.matches.length;
-   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span>'+v18ProfileButton(p.authorId)+'<span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+(specialKind(p.kind)&&!p.note?"":'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>')+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</article>' ;
+   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span>'+v29SkillBadge(p.skill)+v18ProfileButton(p.authorId)+'<span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+(specialKind(p.kind)&&!p.note?"":'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>')+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</article>' ;
  }).join("");
  if(keep)restoreDrafts(drafts);syncV10Subs();finishJump();renderAlerts();renderAdminStats();
 }
@@ -3236,7 +3255,7 @@ function buildPostData(editId,pf){
  const capCount=kind===CARPOOL?20:999;
  if(!Object.hasOwn(KINDS,kind))fail("모집 목적을 확인해 주세요.");
  if(!Number.isInteger(count)||count<1||count>capCount)fail("인원은 1~"+capCount+"으로 입력해 주세요.");
- const data={author:pf.name,homeCenter:pf.homeCenter,club:pf.club,kind,count,month:$("month").value,days:currentDays(),time:clean($("time").value,40)||"무관",area:clean($("area").value,60)||"무관",center:clean($("center").value,80)||"무관",note:clean($("note").value,240)};
+ const data={author:pf.name,homeCenter:pf.homeCenter,club:pf.club,skill:pf.skill,kind,count,month:$("month").value,days:currentDays(),time:clean($("time").value,40)||"무관",area:clean($("area").value,60)||"무관",center:clean($("center").value,80)||"무관",note:clean($("note").value,240)};
  let deadline=parseDeadline($("deadline").value),cap=null;
  if(specialKind(kind)){
    const name=clean($("event-name").value,80),iso=$("event-date").value,eventDate=parseDeadline(iso);
@@ -3287,7 +3306,7 @@ $("feed").addEventListener("submit",ev=>{
     if(closed(p)||blocked(p.authorId))fail("모집이 종료되었거나 차단한 글입니다.");
     const parent=p.comments.find(c=>c.id===form.dataset.parent&&!c.parentId&&!isRedacted(c)&&!blocked(c.userId));if(!parent)fail("원래 댓글을 확인할 수 없습니다.");
     const pf=pfData(form.elements.namedItem("commentAuthor").value,profile().homeCenter,profile().club),text=clean(form.elements.namedItem("commentText").value,400);if(!text)fail("답글을 입력해 주세요.");checkPublic(text);
-    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db),ref=doc(commentsRef(p.id));batch.set(ref,{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,text,parentId:parent.id,createdAt:serverTimestamp()});queueAlert(batch,parent.userId,"reply",p.id,ref.id,uid);writeProfile(batch,uid,pf);await batch.commit();v23ReplyForms.delete(v23ReplyKey(p.id,parent.id));flash("답글을 등록했습니다.");scheduleRender();return;
+    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db),ref=doc(commentsRef(p.id));batch.set(ref,{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,skill:pf.skill,text,parentId:parent.id,createdAt:serverTimestamp()});queueAlert(batch,parent.userId,"reply",p.id,ref.id,uid);writeProfile(batch,uid,pf);await batch.commit();v23ReplyForms.delete(v23ReplyKey(p.id,parent.id));flash("답글을 등록했습니다.");scheduleRender();return;
   }
   if(form.classList.contains("v23-edit-reply")){
     const uid=requireUid(),c=p.comments.find(c=>c.id===form.dataset.comment&&c.parentId&&c.userId===uid&&!isRedacted(c));if(!c)return;
@@ -3297,12 +3316,12 @@ $("feed").addEventListener("submit",ev=>{
     if(closed(p))fail("모집이 종료된 글입니다.");if(blocked(p.authorId))fail("차단한 이용자에게 댓글을 남길 수 없습니다.");
     const val=name=>form.elements.namedItem(name).value;
     const pf=pfData(val("commentAuthor"),val("commentCenter"),val("commentClub")),text=clean(val("commentText"),400);if(!text)fail("댓글을 입력해 주세요.");checkPublic(text);
-    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db),commentDoc=doc(commentsRef(p.id));batch.set(commentDoc,{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,text,createdAt:serverTimestamp()});queueAlert(batch,p.authorId,"comment",p.id,commentDoc.id,uid);writeProfile(batch,uid,pf);
+    const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db),commentDoc=doc(commentsRef(p.id));batch.set(commentDoc,{userId:uid,author:pf.name,homeCenter:pf.homeCenter,club:pf.club,skill:pf.skill,text,createdAt:serverTimestamp()});queueAlert(batch,p.authorId,"comment",p.id,commentDoc.id,uid);writeProfile(batch,uid,pf);
     cleanDraft(form,"commentText");try{await batch.commit()}catch(e){const now=[...$("feed").querySelectorAll("form.reply-wrap")].find(f=>f.dataset.id===p.id);const el=now?.elements.namedItem("commentText");if(el){el.value=text;el.dataset.dirty="1"}throw e}
     flash("댓글을 등록했습니다.");scheduleRender();return;
   }
   if(form.classList.contains("review-form")){
-    const uid=requireUid(),m=p.matches.find(m=>m.guestId===form.dataset.match&&participating(p,m));if(!m||!v23Complete(m))fail("양쪽 모두 교류 완료를 확인해야 후기를 작성할 수 있습니다.");
+    const uid=requireUid(),m=p.matches.find(m=>m.guestId===form.dataset.match&&participating(p,m));if(!m||!v23Complete(m))fail("모집글 작성자가 교류 완료를 확정해야 후기를 작성할 수 있습니다.");
     if(blocked(owns(p)?m.guestId:m.ownerId))fail("차단한 이용자의 교류 후기는 작성할 수 없습니다.");
     const val=n=>form.elements.namedItem(n),name=clean(val("reviewName").value,40),rating=Number(val("reviewRating").value),text=clean(val("reviewText").value,300);
     if(!name||!Number.isInteger(rating)||rating<1||rating>5||!val("reviewConfirm").checked)fail("닉네임, 별점과 실제 교류 확인을 입력해 주세요.");
@@ -3342,12 +3361,10 @@ async function v23Event(p,op,guest,rid="",data=null,reportId=null){
    tx.delete(mref);if(m.v23)stats.matched--;else paired=false;
    queueAlert(tx,m.ownerId,"cancel",p.id,guest,uid);queueAlert(tx,m.guestId,"cancel",p.id,guest,uid);
   }else if(op==="confirm"){
-   if(!participant||v23Complete(m))fail("이미 완료되었거나 매칭이 없습니다.");
-   const field=m.ownerId===uid?"ownerCompletedAt":"guestCompletedAt",other=field==="ownerCompletedAt"?"guestCompletedAt":"ownerCompletedAt";
-   if(m[field])fail("이미 교류 완료를 확인했습니다.");
-   tx.update(mref,{v23:true,ownerCompletedAt:m.ownerCompletedAt||null,guestCompletedAt:m.guestCompletedAt||null,[field]:serverTimestamp(),updatedAt:serverTimestamp()});
-   if(!m.v23)stats.matched++;if(m[other])stats.completed++;
-   queueAlert(tx,m.ownerId===uid?m.guestId:m.ownerId,"complete",p.id,guest,uid);
+   if(!participant||m.ownerId!==uid||post.authorId!==uid||v23Complete(m))fail("모집글 작성자만 아직 완료되지 않은 교류를 확정할 수 있습니다.");
+   tx.update(mref,{v23:true,ownerCompletedAt:m.ownerCompletedAt||serverTimestamp(),guestCompletedAt:m.guestCompletedAt||null,ownerFinalizedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   if(!m.v23)stats.matched++;stats.completed++;
+   queueAlert(tx,m.guestId,"complete",p.id,guest,uid);
   }else if(op==="review"||op==="publish"){
    if(!participant||!v23Complete(m))fail("교류 완료 확인이 필요합니다.");
    if(op==="review"){if(r)fail("이미 후기를 등록했습니다.");tx.set(rref,{...data,publishedV23:true})}
@@ -3483,7 +3500,7 @@ $("feed").addEventListener("click",ev=>{
  const p=currentPost(button.dataset.id);if(!p)return;const type=button.dataset.action;
  if(type==="like-comment"){action(button,()=>v28ToggleLike(p,button.dataset.comment));return}
  if(type==="share"){void sharePost(p);return}
- if(type==="view-original"){showPost(p.id);return}
+ if(type==="view-original"){reviewOpen.add(p.id);showPost(p.id);return}
  if(type==="reply-comment"||type==="edit-reply"){
    const c=p.comments.find(c=>c.id===button.dataset.comment);if(!c||isRedacted(c))return;
    if(type==="reply-comment"&&(closed(p)||c.parentId||blocked(c.userId)||blocked(p.authorId)))return;
@@ -3497,9 +3514,9 @@ $("feed").addEventListener("click",ev=>{
  action(button,async()=>{
   const uid=requireUid();
   if(type==="complete-exchange"){
-    const m=p.matches.find(m=>m.id===button.dataset.match&&participating(p,m));if(!m||v23Complete(m))return;
-    if(!confirm("실제로 운동·교류를 마쳤나요? 양쪽이 확인한 교류 기록은 취소할 수 없습니다."))return;
-    await v23Event(p,"confirm",m.guestId);reviewOpen.add(p.id);showPost(p.id);flash("교류 완료를 확인했습니다. 양쪽 확인 후 후기 작성이 가능합니다.");return;
+    const m=p.matches.find(m=>m.id===button.dataset.match&&participating(p,m));if(!m||!owns(p)||v23Complete(m))return;
+    if(!confirm("실제로 운동·교류를 마쳤나요? 작성자의 확정으로 교류 완료 기록이 공개되며 취소할 수 없습니다."))return;
+    await v23Event(p,"confirm",m.guestId);reviewOpen.add(p.id);setMode("reviews");pinId=p.id;pendingPostTarget=p.id;scheduleRender();flash("교류 완료가 확정되었습니다. 교류 후기를 작성할 수 있습니다.");return;
   }
   if(type==="publish-review"){
     const r=(reviewRows.get(p.id)||[]).find(r=>r.id===button.dataset.target&&r.reviewerId===uid&&!r.publishedV23&&!isRedacted(r));if(!r)return;
@@ -3833,52 +3850,4 @@ function attachDailyStats(){
   if(stopDaily)stopDaily();
   statsDay=day;$("visit-today").textContent="—";
   stopDaily=onSnapshot(statRef(day),s=>{if(statsDay===day)showVisitStat("visit-today",s)},e=>{
-    if(statsDay===day){visitStatsReadError=true;statsStatus();$("visit-today").textContent="—"}
-  });
-  return true;
-}
-async function registerVisit(uid,day){
-  const keys=["total",day],markerRefs=keys.map(k=>visitMarkerRef(uid,k));
-  await runTransaction(db,async tx=>{
-    const marks=await Promise.all(markerRefs.map(ref=>tx.get(ref)));
-    const missing=keys.filter((k,i)=>!marks[i].exists());
-    if(!missing.length)return;
-    const refs=missing.map(statRef);
-    const snapshots=await Promise.all(refs.map(ref=>tx.get(ref)));
-    assertUser(uid);
-    for(let i=0;i<missing.length;i++){
-      const prev=snapshots[i].exists()?snapshots[i].data().count:0;
-      if(!Number.isSafeInteger(prev)||prev<0||prev>=Number.MAX_SAFE_INTEGER)throw new Error("Invalid visit counter");
-      tx.set(refs[i],{count:prev+1,updatedAt:serverTimestamp()});
-      tx.set(visitMarkerRef(uid,missing[i]),{createdAt:serverTimestamp()});
-    }
-  });
-}
-async function collectVisit(allowAutoAuth=false){
-  if(visitInFlight)return;
-  const day=koreaDayKey();
-  if(visitAttemptedDay===day)return;
-  visitInFlight=true;
-  try{
-    await authReady;
-    // Only the first page load may create an anonymous session. Never undo an explicit sign-out.
-    const uid=auth.currentUser?.uid||(allowAutoAuth?await ensureAuth():null);
-    if(!uid)return;
-    if(koreaDayKey()!==day)return; // Midnight changed while authentication was starting.
-    await registerVisit(uid,day);
-    visitAttemptedDay=day;visitStatsWriteError=false;statsStatus();
-  }catch(e){
-    visitStatsWriteError=true;statsStatus();
-    console.warn("Visit count temporarily unavailable",e?.code||e?.name);
-  }finally{visitInFlight=false}
-}
-attachDailyStats();
-void collectVisit(true);
-// While the page stays open, switch the public day counter and register a visit once a new KST day begins.
-setInterval(()=>{const changed=attachDailyStats();if(changed||visitAttemptedDay!==koreaDayKey())void collectVisit(false)},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){attachDailyStats();void collectVisit(false)}});
-
-
-</script>
-</body>
-</html>
+    if(statsDay===day){visitStatsReadEr
