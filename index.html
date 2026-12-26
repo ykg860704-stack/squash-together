@@ -3850,4 +3850,52 @@ function attachDailyStats(){
   if(stopDaily)stopDaily();
   statsDay=day;$("visit-today").textContent="—";
   stopDaily=onSnapshot(statRef(day),s=>{if(statsDay===day)showVisitStat("visit-today",s)},e=>{
-    if(statsDay===day){visitStatsReadEr
+    if(statsDay===day){visitStatsReadError=true;statsStatus();$("visit-today").textContent="—"}
+  });
+  return true;
+}
+async function registerVisit(uid,day){
+  const keys=["total",day],markerRefs=keys.map(k=>visitMarkerRef(uid,k));
+  await runTransaction(db,async tx=>{
+    const marks=await Promise.all(markerRefs.map(ref=>tx.get(ref)));
+    const missing=keys.filter((k,i)=>!marks[i].exists());
+    if(!missing.length)return;
+    const refs=missing.map(statRef);
+    const snapshots=await Promise.all(refs.map(ref=>tx.get(ref)));
+    assertUser(uid);
+    for(let i=0;i<missing.length;i++){
+      const prev=snapshots[i].exists()?snapshots[i].data().count:0;
+      if(!Number.isSafeInteger(prev)||prev<0||prev>=Number.MAX_SAFE_INTEGER)throw new Error("Invalid visit counter");
+      tx.set(refs[i],{count:prev+1,updatedAt:serverTimestamp()});
+      tx.set(visitMarkerRef(uid,missing[i]),{createdAt:serverTimestamp()});
+    }
+  });
+}
+async function collectVisit(allowAutoAuth=false){
+  if(visitInFlight)return;
+  const day=koreaDayKey();
+  if(visitAttemptedDay===day)return;
+  visitInFlight=true;
+  try{
+    await authReady;
+    // Only the first page load may create an anonymous session. Never undo an explicit sign-out.
+    const uid=auth.currentUser?.uid||(allowAutoAuth?await ensureAuth():null);
+    if(!uid)return;
+    if(koreaDayKey()!==day)return; // Midnight changed while authentication was starting.
+    await registerVisit(uid,day);
+    visitAttemptedDay=day;visitStatsWriteError=false;statsStatus();
+  }catch(e){
+    visitStatsWriteError=true;statsStatus();
+    console.warn("Visit count temporarily unavailable",e?.code||e?.name);
+  }finally{visitInFlight=false}
+}
+attachDailyStats();
+void collectVisit(true);
+// While the page stays open, switch the public day counter and register a visit once a new KST day begins.
+setInterval(()=>{const changed=attachDailyStats();if(changed||visitAttemptedDay!==koreaDayKey())void collectVisit(false)},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){attachDailyStats();void collectVisit(false)}});
+
+
+</script>
+</body>
+</html>
