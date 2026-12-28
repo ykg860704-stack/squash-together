@@ -1477,6 +1477,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .v34-bank-form{display:grid;gap:7px}.v34-note-form button{min-height:40px}
 @media(max-width:380px){.v34-summary-field strong{font-size:14px}.v34-summary-field.v34-time strong{font-size:15px}.v34-summary-fields{gap:6px}.v34-summary{gap:7px;padding:8px}.v34-stat-card{padding:9px}.v34-stat-value strong{font-size:30px}}
 
+ .v35-controls{display:flex;align-items:center;gap:8px;margin:0 0 10px}.v35-controls .local-note{margin:0;flex:1;min-width:0;line-height:1.45}.v35-controls button{flex:none;font-size:12px;padding:7px 9px;min-height:34px;white-space:nowrap}.v35-controls[hidden]{display:none!important}#v35-global-stats{font-size:11px;padding:3px 5px}.v35-stat-refresh{font-size:11px;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -1498,7 +1499,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="v18-social-bar"><span class="visit-caption" id="visit-status">한국 시간 · 익명 ID 기준</span><div><button type="button" class="secondary" id="v18-online-toggle"><span class="v18-dot"></span> 접속자</button><button type="button" class="secondary" id="v18-social-toggle">친구 · 쪽지 <span class="v18-count" id="v18-social-badge" hidden>0</span></button></div></div>
   </section>
-  <section class="v23-stats" aria-label="교류 통계"><div class="v23-stat"><strong id="v23-open">—</strong><span>모집 중 글</span></div><div class="v23-stat"><strong id="v23-matched">—</strong><span>매칭 확정 쌍</span></div><div class="v23-stat"><strong id="v23-completed">—</strong><span>교류 완료 쌍</span></div><div class="v23-stat-note">교류 완료 기록 기준 · 취소·삭제 제외</div></section>
+  <section class="v23-stats" aria-label="교류 통계"><div class="v23-stat"><strong id="v23-open">—</strong><span>모집 중 글</span></div><div class="v23-stat"><strong id="v23-matched">—</strong><span>매칭 확정 쌍</span></div><div class="v23-stat"><strong id="v23-completed">—</strong><span>교류 완료 쌍</span></div><div class="v23-stat-note">불러온 글 기준 · 전체 통계는 버튼으로 조회 <button type="button" id="v35-global-stats" class="text-btn">전체 통계</button></div></section>
   <nav class="board-nav" aria-label="게시판 메뉴">
     <div role="tablist" class="board-tabs" aria-label="모집글 보기">
       <button type="button" id="tab-all" role="tab" aria-selected="true" class="board-tab v33-main-tab" aria-controls="feed">교류 모집</button>
@@ -1674,7 +1675,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </section>
   <section id="admin-panel" class="panel" hidden aria-label="관리자">
     <div class="panel-header"><h2>관리자 · 운영 현황</h2><button id="admin-close" type="button" class="text-btn">닫기 ×</button></div>
-    <div id="admin-stats" class="admin-stats"></div><p class="local-note" id="admin-kinds"></p>
+    <div id="admin-stats" class="admin-stats"></div><p class="local-note" id="admin-kinds"></p><div class="v35-admin-load"><button type="button" id="v35-admin-scan" class="secondary">운영 통계 100건 조회</button> <button type="button" id="v35-admin-reset" class="text-btn">초기화</button><p class="local-note" id="v35-admin-scope">현재 화면에서 확인한 모집글 기준</p></div>
     <section class="v30-admin-members" aria-label="회원 관리">
       <div class="v30-member-title"><h3>회원 관리</h3><button id="v30-members-toggle" class="secondary" type="button" aria-expanded="false">회원 목록 열기</button></div>
       <div id="v30-members-body" hidden>
@@ -1824,11 +1825,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
   <section id="activity-summary" class="activity-summary" aria-label="내 활동 필터" hidden><div id="activity-filters" class="activity-filters"></div><p id="activity-hint" class="activity-hint"></p></section>
   <div class="feed-heading" id="feed-heading"><h1 id="feed-title">전체 모집글</h1><span class="feed-count" id="feed-count"></span></div>
-  <p class="local-note" id="storage-note">서비스에 연결 중입니다.</p>
+  <div id="v35-controls" class="v35-controls"><p class="local-note" id="storage-note">서비스에 연결 중입니다.</p><button id="v35-refresh" type="button" class="secondary">↻ 새로고침</button></div>
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V34<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V35<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
 </main>
 <script>
 /*
@@ -1912,7 +1913,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, query, where, onSnapshot, getDocsFromServer, getCountFromServer, getDocFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction, orderBy, limit, Timestamp, deleteField, arrayUnion, arrayRemove, startAfter } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, collectionGroup, doc, query, where, onSnapshot, getDocsFromServer, getCountFromServer, getAggregateFromServer, sum, getDocFromServer, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, runTransaction, orderBy, limit, Timestamp, deleteField, arrayUnion, arrayRemove, startAfter } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5JLMO5ynwmkyEwc1EcsT8xdF9yM86cPE",
@@ -1961,8 +1962,10 @@ const v23AllDone=p=>{const x=v23Stats(p);return x.matched>0&&x.completed===x.mat
 const closed=(p,now=Date.now())=>!!p.done||deadlineExpired(p,now)||v23AllDone(p);
 const v23ReplyForms=new Set(),v23ReplyEdits=new Set();
 function renderV23Stats(){
- const rows=[...state.posts.values()],sum=rows.reduce((a,p)=>{const x=v23Stats(p);a.matched+=x.matched;a.completed+=x.completed;return a},{matched:0,completed:0});
- for(const [id,n] of [["v23-open",rows.filter(p=>!closed(p)).length],["v23-matched",sum.matched],["v23-completed",sum.completed]])$(id).textContent=state.loading||state.feedError?"—":n.toLocaleString("ko-KR");
+ const rows=!v35PageMode()&&v35Memory?.rows?v35Memory.rows:[...state.posts.values()],totals=rows.reduce((a,p)=>{const x=v23Stats(p);a.matched+=x.matched;a.completed+=x.completed;return a},{matched:0,completed:0});
+ for(const [id,n] of [["v23-open",v35Global?.open??rows.filter(p=>!closed(p)).length],["v23-matched",v35Global?.matched??totals.matched],["v23-completed",v35Global?.completed??totals.completed]])$(id).textContent=state.loading||state.feedError?"—":n.toLocaleString("ko-KR");
+ $("v23-open").nextElementSibling.textContent=v35Global?"모집 미종료 글":"조회한 모집 중 글";
+ const note=document.querySelector(".v23-stat-note");if(note?.firstChild)note.firstChild.textContent=v35Global?"전체 통계 · 모집 중 후보(기한 마감 포함) · "+new Date(v35Global.at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 조회 · ":"불러온 글 기준 · ";
 }
 const bumpAnchor=p=>Number.isFinite(finiteMillis(p.bumpedAt))?finiteMillis(p.bumpedAt):finiteMillis(p.createdAt);
 const canBump=(p,now=Date.now())=>!closed(p,now)&&Number.isFinite(bumpAnchor(p))&&now>=bumpAnchor(p)+DAY_MS;
@@ -2037,6 +2040,7 @@ const isRedacted=c=>c?.adminHidden===true;
 const safeView=(epoch,uid)=>epoch===authEpoch&&viewer()===uid&&auth.currentUser?.uid===uid;
 function stopSubscriptions(map){for(const stop of map.values())stop();map.clear()}
 function stopV10Private(){
+ v35AdminEpoch++;v35AdminScan=null;
  if(blockUnsub)blockUnsub();blockUnsub=null;blocks.clear();
  if(adminUnsub)adminUnsub();adminUnsub=null;adminAllowed=false;
  stopSubscriptions(mineSubs);mineComments.clear();activityFailures.clear();matchFailures.clear();shownIds.clear();
@@ -2059,7 +2063,7 @@ async function checkAdmin(uid,epoch){
   adminUnsub=onSnapshot(doc(db,"admins",uid),s=>{
     if(!safeView(epoch,uid))return;adminAllowed=s.exists()&&s.data().enabled===true;
     $("admin-toggle").hidden=!adminAllowed;
-    if(!adminAllowed){v30HideMembers();$("admin-panel").hidden=true;adminVersion++;adminRows=[];adminSelected=null;adminTarget=null;$("admin-list").innerHTML="";$("admin-detail").textContent=""}
+    if(!adminAllowed){v35AdminEpoch++;v35AdminScan=null;v30HideMembers();$("admin-panel").hidden=true;adminVersion++;adminRows=[];adminSelected=null;adminTarget=null;$("admin-list").innerHTML="";$("admin-detail").textContent=""}
   },()=>{if(!safeView(epoch,uid))return;adminAllowed=false;v30HideMembers();$("admin-toggle").hidden=true;$("admin-panel").hidden=true;adminVersion++;adminRows=[];adminSelected=null;adminTarget=null;$("admin-list").innerHTML="";$("admin-detail").textContent=""});
  }catch(_){/* ordinary users do not need admin status */}
 }
@@ -2115,9 +2119,9 @@ function searchMatches(p,q,kind,status){
  return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
 function clearSearch(){ $("search-input").value="";$("search-kind").value="";$("search-status").value=""; }
-for(const id of ["search-input","search-kind","search-status"])$(id).addEventListener(id==="search-input"?"input":"change",()=>{pageSize=PAGE_SIZE;pinId=null;scheduleRender()});
-$("search-reset").addEventListener("click",()=>{clearSearch();pageSize=PAGE_SIZE;pinId=null;scheduleRender()});
-$("more-posts").addEventListener("click",()=>{pageSize+=PAGE_SIZE;scheduleRender()});
+for(const id of ["search-input","search-kind","search-status"])$(id).addEventListener(id==="search-input"?"input":"change",()=>{pageSize=PAGE_SIZE;pinId=null;if(id==="search-status")v35Switch();scheduleRender()});
+$("search-reset").addEventListener("click",()=>{clearSearch();pageSize=PAGE_SIZE;pinId=null;v35Switch();scheduleRender()});
+$("more-posts").addEventListener("click",()=>{pageSize+=PAGE_SIZE;if(v35HasMore())void v35Load(false);scheduleRender()});
 function queryActivityComment(id,uid,epoch){
  const stop=onSnapshot(query(commentsRef(id),where("userId","==",uid)),s=>{
    if(!safeView(epoch,uid)||mineSubs.get(id)!==stop||!state.posts.has(id))return;
@@ -2127,14 +2131,17 @@ function queryActivityComment(id,uid,epoch){
 }
 function syncV10Subs(){
  const uid=viewer(),epoch=authEpoch,inMine=mode==="mine"&&!!uid;
+ if(document.hidden){v35ReleaseDetail();return}
+ const wanted=new Set((document.hidden?[]:[...shownIds]).filter(id=>mode!=="reviews"&&state.posts.has(id)&&v35Expanded(state.posts.get(id))));
+ v35PostDetailSync(wanted);
  // Full comment/feedback streams are capped to displayed cards; the lightweight full post list
  // stays intact for search, legacy data and bump ordering.
- for(const [id,stop] of commentSubs)if(mode==="reviews"||!shownIds.has(id)||!state.posts.has(id)){stop();commentSubs.delete(id);state.comments.delete(id);commentFailures.delete(id)}
+ for(const [id,stop] of commentSubs)if(!wanted.has(id)){stop();commentSubs.delete(id);state.comments.delete(id);commentFailures.delete(id)}
  for(const [id,stop] of mineSubs)if(!inMine||!state.posts.has(id)||state.comments.has(id)){stop();mineSubs.delete(id)}
  if(!inMine){mineComments.clear();activityFailures.clear()}
  else for(const id of mineComments.keys())if(!state.posts.has(id)){mineComments.delete(id);activityFailures.delete(id)}
- for(const id of shownIds){
-  if(mode==="reviews"||!state.posts.has(id)||commentSubs.has(id))continue;
+ for(const id of wanted){
+  if(!state.posts.has(id)||commentSubs.has(id))continue;
   const stop=onSnapshot(commentsRef(id),s=>{
    if(commentSubs.get(id)!==stop||!state.posts.has(id))return;
    const rows=rowsFrom(s).sort((a,b)=>millis(a.createdAt)-millis(b.createdAt));
@@ -2147,13 +2154,12 @@ function syncV10Subs(){
  if(inMine)for(const [id,p] of state.posts){
    if(p.authorId===uid)continue;
    if(state.comments.has(id)){mineComments.set(id,state.comments.get(id).filter(c=>c.userId===uid));activityFailures.delete(id)}
-   else if(!mineSubs.has(id))queryActivityComment(id,uid,epoch);
+   else if(!mineSubs.has(id)&&!mineComments.has(id))queryActivityComment(id,uid,epoch);
  }
  const matchWanted=new Set();
  if(uid)for(const [id,p] of state.posts){
-   if(!inMine&&!shownIds.has(id))continue;
-   if(mode==="reviews"&&p.authorId!==uid)continue;
-   const related=p.authorId===uid||(state.comments.get(id)||mineComments.get(id)||[]).some(c=>c.userId===uid&&!c.parentId);
+   if(!inMine&&!wanted.has(id)&&!(mode==="reviews"&&shownIds.has(id)))continue;
+   const related=p.authorId===uid||wanted.has(id)||mode==="reviews"||(state.comments.get(id)||mineComments.get(id)||[]).some(c=>c.userId===uid)||cancellationInfo(currentPost(id)).length>0;
    if(related)matchWanted.add(id);
  }
  for(const [id,stop] of matchSubs)if(!matchWanted.has(id)){stop();matchSubs.delete(id);state.matches.delete(id);matchFailures.delete(id)}
@@ -2167,10 +2173,10 @@ function syncV10Subs(){
    },e=>{if(!safeView(epoch,uid)||matchSubs.get(id)!==stop)return;state.matches.delete(id);matchFailures.add(id);scheduleRender();});
    matchSubs.set(id,stop);
  }
- for(const [id,stop] of reviewSubs)if(!shownIds.has(id)||(mode!=="reviews"&&!reviewOpen.has(id))||!state.posts.has(id)){stop();reviewSubs.delete(id);reviewRows.delete(id);reviewErrors.delete(id)}
+ for(const [id,stop] of reviewSubs)if(!shownIds.has(id)||(mode!=="reviews"&&(!reviewOpen.has(id)||!wanted.has(id)))||!state.posts.has(id)){stop();reviewSubs.delete(id);reviewRows.delete(id);reviewErrors.delete(id)}
  for(const id of new Set([...reviewOpen,...(mode==="reviews"?shownIds:[])])){
    if(!state.posts.has(id)){reviewOpen.delete(id);continue}
-   if(!shownIds.has(id)||reviewSubs.has(id))continue;
+   if(!shownIds.has(id)||(mode!=="reviews"&&!wanted.has(id))||reviewSubs.has(id))continue;
    const stop=onSnapshot(reviewsRef(id),s=>{if(reviewSubs.get(id)!==stop)return;reviewRows.set(id,rowsFrom(s).sort((a,b)=>millis(b.createdAt)-millis(a.createdAt)));reviewErrors.delete(id);scheduleRender()},e=>{if(reviewSubs.get(id)!==stop)return;reviewErrors.add(id);scheduleRender()});
    reviewSubs.set(id,stop);
  }
@@ -2209,9 +2215,10 @@ function reviewMarkup(p){
 function renderAdminStats(){
  if(!adminAllowed||$("admin-panel").hidden)return;
  v30RenderMembers();
- const all=[...state.posts.values()],active=all.filter(p=>!closed(p)).length,today=koreaDayKey();
+ const all=v35AdminScan?[...v35AdminScan.rows.values()]:[...state.posts.values()],active=all.filter(p=>!closed(p)).length,today=koreaDayKey();
+ $("v35-admin-scope").textContent=v35AdminScan?(v35AdminScan.rows.size+"건 조회 · "+(v35AdminScan.done?"전체 확인 완료":"추가 조회 가능")):"현재 화면에서 확인한 모집글 기준";$("v35-admin-scan").disabled=!!v35AdminScan?.busy||!!v35AdminScan?.done;
  const fmt=n=>String(n);
- const entries=[["오늘 방문",$("visit-today").textContent],["누적 방문",$("visit-total").textContent],["공개 모집글",fmt(all.length)],["모집 중",fmt(active)],["모집 종료",fmt(all.length-active)],["오늘 등록",fmt(all.filter(p=>Number.isFinite(finiteMillis(p.createdAt))&&koreaDayKey(new Date(finiteMillis(p.createdAt)))===today).length)]];
+ const entries=[["오늘 방문",$("visit-today").textContent],["누적 방문",$("visit-total").textContent],["조회한 공개 글",fmt(all.length)],["모집 중",fmt(active)],["모집 종료",fmt(all.length-active)],["오늘 등록",fmt(all.filter(p=>Number.isFinite(finiteMillis(p.createdAt))&&koreaDayKey(new Date(finiteMillis(p.createdAt)))===today).length)]];
  $("admin-stats").innerHTML=entries.map(([label,value])=>'<div class="admin-stat"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></div>').join("");
  $("admin-kinds").textContent=Object.keys(KINDS).map(k=>k+" "+all.filter(p=>p.kind===k).length+"건").join(" · ");
 }
@@ -2265,6 +2272,7 @@ $("admin-refresh").addEventListener("click",()=>{renderAdminStats();void loadAdm
 
 // V6: Private inbox. No Cloud Functions, notification service, or paid APIs.
 const ALERT_LIMIT=60;
+let v35InboxLimit=0;
 const ALERT_LABELS={comment:"새 댓글",reply:"새 대댓글",complete:"교류 완료 확인",match:"매칭 확정",contact:"연락 수단 공유",cancel:"매칭 취소"};
 const ALERT_MESSAGES={comment:"내 모집글에 새로운 댓글이 등록되었습니다.",reply:"내 댓글 또는 답글에 새로운 답글이 등록되었습니다.",complete:"모집글 작성자가 교류 완료를 확정했습니다. 후기를 작성할 수 있습니다.",match:"내 교류 신청이 수락되었습니다.",contact:"매칭 상대가 연락 수단을 공유했습니다.",cancel:"매칭이 취소되었습니다."};
 const alertRef=(uid,id)=>doc(db,"users",uid,"alerts",id);
@@ -2735,13 +2743,15 @@ $("sound-toggle").addEventListener("click",()=>soundPreference(!soundEnabled));
 $("sound-test").addEventListener("click",()=>{soundPreference(true)});
 updateSoundButton();updateSoundHint();
 function clearInbox(){
-  if(inboxUnsub)inboxUnsub();inboxUnsub=null;alerts=[];alertsLoading=false;alertsError="";inboxBaseline=null;openAlertPanel=false;$("alerts-panel").hidden=true;$("alerts-toggle").setAttribute("aria-expanded","false");renderAlerts();
+  if(inboxUnsub)inboxUnsub();inboxUnsub=null;v35InboxLimit=0;alerts=[];alertsLoading=false;alertsError="";inboxBaseline=null;openAlertPanel=false;$("alerts-panel").hidden=true;$("alerts-toggle").setAttribute("aria-expanded","false");renderAlerts();
 }
 function startInbox(uid,epoch){
-  if(inboxUnsub)return;
+  const cap=openAlertPanel||mode==="mine"?ALERT_LIMIT:10;
+  if(inboxUnsub&&v35InboxLimit===cap)return;
+  if(inboxUnsub)inboxUnsub();inboxUnsub=null;v35InboxLimit=cap;inboxBaseline=null;
   alertsLoading=true;alertsError="";renderAlerts();
-  inboxUnsub=onSnapshot(query(collection(db,"users",uid,"alerts"),orderBy("createdAt","desc"),limit(ALERT_LIMIT)),{includeMetadataChanges:true},s=>{
-    if(epoch!==authEpoch||viewer()!==uid)return;
+  inboxUnsub=onSnapshot(query(collection(db,"users",uid,"alerts"),orderBy("createdAt","desc"),limit(cap)),{includeMetadataChanges:true},s=>{
+    if(epoch!==authEpoch||viewer()!==uid||v35InboxLimit!==cap)return;
     // Wait for server confirmation. Read-receipt changes do not trigger sound.
     const next=rowsFrom(s).filter(a=>ALERT_LABELS[a.type]);
     alerts=next;alertsLoading=false;alertsError="";
@@ -2752,7 +2762,7 @@ function startInbox(uid,epoch){
       }
       inboxBaseline=fresh;
     }
-    renderAlerts();scheduleRender();
+    renderAlerts();if(mode==="mine"&&v35Session?.key===v35Key()){const x=v35Session;const ids=new Set(next.filter(a=>["cancel","match","complete","reply"].includes(a.type)).map(a=>a.postId).filter(id=>!x.alertIds?.has(id)));x.alertIds??=new Set();for(const id of ids)x.alertIds.add(id);if(ids.size)void v35FetchRelated(x,ids).then(()=>scheduleRender())}scheduleRender();
   },e=>{if(epoch!==authEpoch)return;alertsLoading=false;alertsError="알림을 불러오지 못했습니다. 새 규칙 게시 후 새로고침해 주세요.";renderAlerts();console.warn("Inbox unavailable",e?.code)});
 }
 function renderAlerts(){
@@ -2771,8 +2781,9 @@ function renderAlerts(){
   }).join("");
   $("alert-list").innerHTML=html;
 }
+function v35SyncInbox(){if(viewer())startInbox(viewer(),authEpoch)}
 function setAlertsOpen(value){
-  openAlertPanel=value;$("alerts-panel").hidden=!value;$("alerts-toggle").setAttribute("aria-expanded",String(value));
+  openAlertPanel=value;v35SyncInbox();$("alerts-panel").hidden=!value;$("alerts-toggle").setAttribute("aria-expanded",String(value));
   if(value){hideAccount();renderAlerts();$("alerts-panel").scrollIntoView({behavior:"smooth",block:"nearest"})}
 }
 $("alerts-toggle").addEventListener("click",()=>setAlertsOpen(!openAlertPanel));
@@ -2832,7 +2843,7 @@ function setMode(value,filter="all"){
  syncPassport();if(mode==="mine")v18RenderActivity();
  $("tab-all").setAttribute("aria-selected",String(mode==="all"));$("tab-mine").setAttribute("aria-selected",String(mode==="mine"));$("tab-reviews").setAttribute("aria-selected",String(mode==="reviews"));
  $("feed-title").textContent=mode==="mine"?"내 활동":mode==="reviews"?"교류 후기":"전체 모집글";
- scheduleRender();
+ v35Switch();v18SyncSocial();v35SyncInbox();scheduleRender();
 }
 $("tab-all").addEventListener("click",()=>{pinId=null;setMode("all")});
 $("tab-mine").addEventListener("click",()=>setMode("mine"));
@@ -2844,16 +2855,16 @@ function renderActivity(all){
   for(const p of all){const a=activityInfo(p);for(const k of ["my","applied","pending","matched","canceled","replied","completed","archived"])if(a[k])counts[k]++;if(a.related)counts.all++;}
   if(mode!=="mine")return all;
   $("activity-filters").innerHTML=[["all","전체 활동"],["my","내 모집글"],["applied","내 신청"],["pending","매칭 대기"],["matched","확정"],["completed","교류 완료"],["archived","마감·종료"],["replied","답글"],["canceled","취소"]].map(([key,name])=>'<button type="button" data-filter="'+key+'" aria-pressed="'+(activityFilter===key)+'" class="activity-filter'+(activityFilter===key?' active':'')+'">'+name+' <strong>'+counts[key]+'</strong></button>').join("");
-  $("activity-hint").textContent=!viewer()?"현재 이용자 권한을 연결하면 내 활동을 확인할 수 있어요.":scanPending()?"내 활동을 확인 중입니다. 잠시 기다려 주세요.":activityFailures.size||matchFailures.size?"일부 활동 조회 실패 · 새로고침 후 다시 확인해 주세요.":"마감된 글도 내 활동에서 확인할 수 있어요 · 취소 이력은 최근 알림 기준";
+  $("activity-hint").textContent=!viewer()?"현재 이용자 권한을 연결하면 내 활동을 확인할 수 있어요.":scanPending()?"내 활동을 확인 중입니다. 잠시 기다려 주세요.":activityFailures.size||matchFailures.size?"일부 활동 조회 실패 · 새로고침 후 다시 확인해 주세요.":"조회한 활동 기준 · 이전 활동 더 보기로 추가 · 취소 이력은 최근 알림 기준";
   return all.filter(p=>{const a=activityInfo(p);return activityFilter==="all"?a.related:a[activityFilter]});
 }
 let pendingPostTarget=null;
 const v33PostOpen=new Set(),v33PostClosed=new Set();
 function initialSharedTarget(){try{const h=new URL(location.href).hash;return /^#post-([A-Za-z0-9]{20})$/.exec(h)?.[1]||null}catch(_){return null}}
 pendingPostTarget=initialSharedTarget();pinId=pendingPostTarget;if(pinId)v33PostOpen.add(pinId);
-function showPost(id){if(!state.posts.has(id)&&!state.loading){flash("모집글이 삭제되었거나 현재 확인할 수 없습니다.",true);return}pendingPostTarget=id;v33PostClosed.delete(id);v33PostOpen.add(id);setMode("all");clearSearch();pinId=id;scheduleRender()}
+function showPost(id){void v35OpenTarget(id)}
 function finishJump(){
- if(!pendingPostTarget||state.loading||state.feedError)return;
+ if(!pendingPostTarget||state.loading||state.feedError||v35PinLoading)return;
  const id=pendingPostTarget,el=document.getElementById("post-"+id);
  if(el){pendingPostTarget=null;requestAnimationFrame(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("post-highlight");setTimeout(()=>el.classList.remove("post-highlight"),2500)})}
  else if(!state.posts.has(id)||blocked(state.posts.get(id)?.authorId)){pendingPostTarget=null;flash("공유된 모집글이 삭제되었거나 차단한 이용자의 글입니다.",true)}
@@ -2910,7 +2921,7 @@ function v18StopPrivate(){
 function v18SyncSocial(){
  const uid=v18Account(),allowed=v18SocialOn();
  if(v18Uid!==uid){v18Epoch++;v18StopSocialListeners();v18CloseChat();v18Uid=uid;v18Own=null;v18Links=[];v18SearchRows=[];v18SearchEpoch++;v18SocialError=""}
- if(!uid||!allowed||document.hidden){if(v18LinksStop||v18OwnStop)v18StopSocialListeners();if(!allowed)v18SocialError="친구·쪽지 기능을 잠시 운영 중지했습니다.";v18RenderBadge();v18RenderSocial();return}
+ if(!uid||!allowed||document.hidden||($("v18-social").hidden&&!(mode==="regular"&&v31RosterOpen))){if(v18LinksStop||v18OwnStop)v18StopSocialListeners();if(!allowed)v18SocialError="친구·쪽지 기능을 잠시 운영 중지했습니다.";v18RenderBadge();v18RenderSocial();return}
  if(v18LinksStop&&v18OwnStop)return;
  if(v18LinksStop||v18OwnStop)v18StopSocialListeners();
  v18SocialError="";
@@ -2931,7 +2942,7 @@ function v18SyncSocial(){
      v18Baseline=keyMap;
    }
    if(v18Chat){let l=v18CurrentLink(v18Chat.id);if(!l||l.status!=="accepted"||blocked(v18Other(l))||l.threadId!==v18Chat.thread)v18CloseChat();else if(!document.hidden&&v18ChatLive.length)v18MarkChatRead(l)}
-   v18RenderBadge();v18RenderSocial();
+   v18RenderBadge();v18RenderSocial();if(mode==="regular"&&v31RosterOpen&&v31Group())v31RenderRoster(v31Group());
  },e=>{if(v18Safe(epoch,uid)){v18LinksReady=false;v18SocialError="친구 목록을 불러오지 못했습니다. V18 규칙 게시 후 새로고침해 주세요.";v18RenderBadge();v18RenderSocial()}});
 }
 function v18RenderBadge(){
@@ -2958,7 +2969,7 @@ function v18OpenSocial(tab="friends"){
  if(v18Account()&&v18OwnReady&&!v18Own)$("v18-profile-box").open=true;
  v18RenderSocial();$("v18-social").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function v18CloseSocial(){if($("v18-social").hidden)return;$("v18-social").hidden=true;v18SearchEpoch++;v18SearchRows=[];v18CloseChat()}
+function v18CloseSocial(){if($("v18-social").hidden)return;$("v18-social").hidden=true;v18SearchEpoch++;v18SearchRows=[];v18CloseChat();v18SyncSocial()}
 function v18ClosePanels(){v18CloseGuide();v18CloseSocial();v18CloseOnline()}
 function v18ProfileButton(uid){
  return v18Account()&&uid&&uid!==viewer()&&!blocked(uid)?'<button type="button" class="text-btn v18-member-btn" data-v18-member="'+esc(uid)+'">회원</button>':"";
@@ -3275,13 +3286,13 @@ function v30RenderMembers(){
  $("v30-members-loaded").textContent=v30MemberRows.length.toLocaleString("ko-KR");
  const search=$("v30-members-search").value.trim().toLocaleLowerCase("ko-KR"),skill=$("v30-members-skill").value;
  const matches=v30MemberRows.filter(m=>(!skill||(skill==="none"?!v29Skill(m.skill):m.skill===skill))&&[m.name,m.homeCenter,m.club,m.id].join(" ").toLocaleLowerCase("ko-KR").includes(search));
- const byOwner=new Map();for(const p of state.posts.values()){const a=byOwner.get(p.authorId)||[0,0];a[0]++;a[1]+=v23Stats(p).completed;byOwner.set(p.authorId,a)}
+ const byOwner=new Map();for(const p of (v35AdminScan?.rows||state.posts).values()){const a=byOwner.get(p.authorId)||[0,0];a[0]++;a[1]+=v23Stats(p).completed;byOwner.set(p.authorId,a)}
  $("v30-members-hint").textContent=(v30MemberBusy?"회원 조회 중…":v30MemberError||"검색 결과 "+matches.length+"명"+(v30MemberDone?"":" · 더 불러올 수 있음"))+(v30MemberCountError?" · 전체 집계 조회 실패":"");
  $("v30-members-refresh").disabled=v30MemberBusy;
  $("v30-members-more").hidden=v30MemberDone||!v30MemberCursor;$("v30-members-more").disabled=v30MemberBusy;
  $("v30-members-list").innerHTML=matches.map(m=>{
   const a=byOwner.get(m.id)||[0,0],lc=v30MemberLeagueCounts.get(m.id);
-  return '<article class="v30-member-card"><h4>'+esc(m.name||"닉네임 미등록")+' '+v29SkillBadge(m.skill)+'</h4><p>'+esc([m.homeCenter,m.club].filter(Boolean).join(" · ")||"소속 미등록")+'</p><small>UID · '+esc(m.id)+'</small><p>최초 확인 '+esc(v30MemberDate(m.firstSeenAt))+' · 최근 '+esc(v30MemberDate(m.lastSeenAt))+'</p><div class="v30-member-activity"><p>공개 모집글 '+(state.loading||state.feedError?'—':a[0])+'건 · 주최 교류 완료 '+(state.loading||state.feedError?'—':a[1])+'쌍</p><p>미니 리그 참가 '+(typeof lc==="number"?esc(lc===60?"60+":lc)+"건":lc==="loading"?"조회 중…":lc==="error"?"조회 실패":"미조회")+(typeof lc!=="number"&&lc!=="loading"?'<button type="button" class="text-btn" data-v30-leagues="'+esc(m.id)+'">조회</button>':'')+'</p></div></article>';
+  return '<article class="v30-member-card"><h4>'+esc(m.name||"닉네임 미등록")+' '+v29SkillBadge(m.skill)+'</h4><p>'+esc([m.homeCenter,m.club].filter(Boolean).join(" · ")||"소속 미등록")+'</p><small>UID · '+esc(m.id)+'</small><p>최초 확인 '+esc(v30MemberDate(m.firstSeenAt))+' · 최근 '+esc(v30MemberDate(m.lastSeenAt))+'</p><div class="v30-member-activity"><p>조회한 모집글 '+(state.loading||state.feedError?'—':a[0])+'건 · 주최 교류 완료 '+(state.loading||state.feedError?'—':a[1])+'쌍</p><p>미니 리그 참가 '+(typeof lc==="number"?esc(lc===60?"60+":lc)+"건":lc==="loading"?"조회 중…":lc==="error"?"조회 실패":"미조회")+(typeof lc!=="number"&&lc!=="loading"?'<button type="button" class="text-btn" data-v30-leagues="'+esc(m.id)+'">조회</button>':'')+'</p></div></article>';
  }).join("")||(!v30MemberBusy?'<p class="local-note">표시할 회원이 없습니다.</p>':"");
 }
 async function v30LoadMembers(reset=false){
@@ -3507,7 +3518,7 @@ function v31SyncDates(){
  },()=>{if(epoch===v31DateEpoch){v31DayRows.clear();v31DatesReady=false;v31DatesError="일정을 불러오지 못했습니다. 규칙을 확인하거나 다시 열어 주세요.";v31RenderDays()}})
  v34ObserveNotes(g,uid,epoch,key,a,b);
 }
-function v31Pick(id){if(v31Selected!==id){v31Selected=id;v31Month="";v33ShowPast=false;v31StopDates();v31SearchRows=[];v31SearchEpoch++;v31RosterOpen=false;v31CloseForm();$("v31-invite-name").value=""}v31SyncDates();v31Render()}
+function v31Pick(id){if(v31Selected!==id){v31Selected=id;v31Month="";v33ShowPast=false;v31StopDates();v31SearchRows=[];v31SearchEpoch++;v31RosterOpen=false;v31CloseForm();$("v31-invite-name").value="";v18SyncSocial()}v31SyncDates();v31Render()}
 function v31DaysLabel(g){const slots=new Map();for(const i of V31_ORDER){const slot=g.week[i];if(!slot)continue;const time=v31Clock(slot[0])+"~"+v31Clock(slot[1]);if(!slots.has(time))slots.set(time,[]);slots.get(time).push(V31_LABELS[i])}return [...slots].map(([time,days])=>days.join("·")+" "+time).join(" / ")}
 function v31Button(op,label,extra="",cls="secondary"){return '<button type="button" class="'+cls+'" data-v31-op="'+op+'" '+extra+'>'+esc(label)+'</button>'}
 function v31Render(){
@@ -3677,7 +3688,7 @@ function v31Init(){
   if(op==="v34-note-edit"){const day=Number(b.dataset.v31Date);v34NoteEdit=v34NoteEdit===day?null:day;v34NoteDraft=null;v31RenderDays();return}
   if(op==="v34-note-delete"){action(b,()=>v34DeleteNote(Number(b.dataset.v31Date)));return}
   if(op==="v34-copy-account"){const n=v34Notes.get(Number(b.dataset.v31Date));if(n?.account&&v31Member(g))void copyText(n.account,"계좌번호");return}
-  if(op==="roster"){v31RosterOpen=!v31RosterOpen;v31Render();return}
+  if(op==="roster"){v31RosterOpen=!v31RosterOpen;v18SyncSocial();v31Render();return}
   if(op==="edit"){v31OpenForm(g);return}
   if(op==="day-edit"){const day=Number(b.dataset.v31Date);v31DayEditing=v31DayEditing===day?null:day;v31RenderDays();return}
   if(op==="day-cancel"){if(confirm("해당 날짜를 휴회 처리할까요? 기존 응답은 보존됩니다."))action(b,()=>v31SetDate(Number(b.dataset.v31Date),null,true));return}
@@ -3705,13 +3716,147 @@ onAuthStateChanged(auth,user=>{
    },e=>{if(epoch===authEpoch)flash("내 정보를 불러오지 못했습니다. "+errorText(e),true)});
  }
  if(user){startInbox(user.uid,authEpoch);startV10Private(user.uid,authEpoch)}
+ if(mode==="mine"&&changed)v35Switch();
  readyResolve();
  renderAccount();scheduleRender(changed&&!!previous);
 },e=>{state.authReady=true;readyResolve();flash("인증 초기화 실패: "+errorText(e),true);renderAccount()});
-onSnapshot(query(collection(db,"posts"),where("deleted","==",false)),s=>{
- state.loading=false;state.feedError="";state.posts=new Map(rowsFrom(s).map(p=>[p.id,p]));$("storage-note").textContent="실시간 모집글 · 공개 게시판에는 개인 연락처를 입력하지 마세요.";
- $("new-post").disabled=false;scheduleRender();
-},e=>{state.loading=false;state.feedError=errorText(e);state.posts.clear();$("new-post").disabled=true; $("storage-note").textContent="데이터베이스 연결 오류 · 규칙 게시 후 새로고침해 주세요.";scheduleRender(true)});
+// V35: public pages are fetched on demand; private activity is never saved in browser storage.
+const V35_TTL=120_000,V35_PAGE=12,V35_CACHE="squash.v35.public.first",V35_COMMENT_PAGE=30;
+let v35Epoch=0,v35Session=null,v35PinLoading=false,v35PinSeq=0,v35PostSubs=new Map(),v35Global=null,v35GlobalBusy=false;
+let v35ModeKey="",v35Memory=null,v35AdminScan=null,v35AdminEpoch=0;
+const v35Safe=(x)=>v35Session===x&&x.key===v35ModeKey&&x.epoch===v35Epoch;
+const v35Get=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch(_){return null}};
+const v35Set=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data,(k,v)=>v&&typeof v==="object"&&typeof v.seconds==="number"&&typeof v.nanoseconds==="number"?v.seconds*1000+Math.floor(v.nanoseconds/1e6):v))}catch(_){}};
+const v35ClearPublic=()=>{v35Memory=null;try{localStorage.removeItem(V35_CACHE)}catch(_){}v35Global=null};
+const v35Key=()=>["all","mine","reviews"].includes(mode)?mode+(mode==="mine"?":"+String(viewer()||""):mode==="all"&&$("search-status").value==="closed"?":closed":""):"";
+const v35PageMode=()=>!!v35Key();
+const v35Expanded=p=>v33PostOpen.has(p.id)||(!v33PostClosed.has(p.id)&&(mode==="mine"||p.id===pinId));
+function v35ReleaseDetail(clear=true){
+ for(const stop of v35PostSubs.values())stop();v35PostSubs.clear();
+ if(clear){stopSubscriptions(commentSubs);stopSubscriptions(matchSubs);stopSubscriptions(mineSubs);stopSubscriptions(reviewSubs);state.comments.clear();state.matches.clear();mineComments.clear();reviewRows.clear();commentFailures.clear();matchFailures.clear();activityFailures.clear();reviewErrors.clear()}
+}
+function v35Message(x){
+ if(!v35Safe(x))return;
+ const n=new Date(x.at||Date.now()).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
+ const info=x.error?"조회 실패 · 새로고침 또는 더 보기로 재시도":x.legacy?"이전 활동 검색 중 · 더 보기로 과거 글도 확인":x.indexFallback?"임시 정렬 · 인덱스 설정 후 최근 글 우선":x.cached?"최근 저장된 목록 · 새로고침 가능":x.busy?"목록을 불러오는 중…":"최근 조회 "+n+" · 더 보기로 이전 기록 확인";
+ $("storage-note").textContent=info+" · 공개 연락처 입력 금지";
+ $("v35-refresh").disabled=!!x.busy;
+}
+function v35Query(x, fallback, cursorOverride){
+ const col=collection(db,"posts"),base=[where("deleted","==",false)];
+ if(x.key==="all")base.push(where("done","==",false));
+ if(x.key.startsWith("mine:")&&!x.legacy)base.push(where("authorId","==",viewer()));
+ if(x.key==="reviews"&&!fallback)base.push(where("exchange.completed",">",0),orderBy("exchange.completed","desc"));
+ else if(!fallback)base.push(orderBy("updatedAt","desc"));
+ const cur=cursorOverride===undefined?x.cursor:cursorOverride;
+ if(cur)base.push(startAfter(cur));base.push(limit(V35_PAGE));
+ return query(col,...base);
+}
+function v35IndexError(e){return String(e?.code||"").includes("failed-precondition")||String(e?.message||"").includes("index")}
+async function v35Page(x){
+ let snap;
+ try{snap=await getDocsFromServer(v35Query(x,x.indexFallback))}
+ catch(e){if(!v35IndexError(e)||x.cursor||x.indexFallback)throw e;x.indexFallback=true;snap=await getDocsFromServer(v35Query(x,true))}
+ if(!v35Safe(x))return;
+ x.cursor=snap.docs.at(-1)||x.cursor;x.morePosts=snap.docs.length===V35_PAGE;
+ const rows=rowsFrom(snap);x.pageRows=rows;
+ for(const p of rows)if(!p.deleted)state.posts.set(p.id,p);
+ return rows;
+}
+async function v35OwnComments(x){
+ if(!viewer()||!x.moreComments)return;
+ const q=[where("userId","==",viewer()),limit(V35_COMMENT_PAGE)];if(x.commentCursor)q.splice(1,0,startAfter(x.commentCursor));
+ let snap;
+ try{snap=await getDocsFromServer(query(collectionGroup(db,"comments"),...q))}
+ catch(e){if(!v35Safe(x))return;if(!v35IndexError(e)&&!String(e?.code||"").includes("permission-denied"))throw e;x.legacy=true;x.moreComments=false;x.cursor=null;x.morePosts=true;x.indexFallback=false;return}
+ if(!v35Safe(x))return;x.commentCursor=snap.docs.at(-1)||x.commentCursor;x.moreComments=snap.docs.length===V35_COMMENT_PAGE;
+ const ids=new Set();
+ for(const c of snap.docs){const path=c.ref.path.split("/");if(path.length===4&&path[0]==="posts"&&path[2]==="comments"){const id=path[1];ids.add(id);const row={...c.data(),id:c.id};const prev=mineComments.get(id)||[];if(!prev.some(a=>a.id===row.id))mineComments.set(id,[...prev,row]);}}
+ await v35FetchRelated(x,ids);
+}
+async function v35FetchRelated(x,ids){
+ await Promise.all([...ids].filter(id=>!state.posts.has(id)).map(async id=>{
+  try{const sn=await getDocFromServer(postRef(id));if(v35Safe(x)&&sn.exists()&&!sn.data().deleted)state.posts.set(id,{...sn.data({serverTimestamps:"estimate"}),id})}catch(_){/* removed or unavailable original */ }
+ }));
+}
+function v35HasMore(){return !!v35Session&&(v35Session.morePosts||v35Session.moreComments||v35Session.cached)}
+async function v35Load(reset=false,force=false){
+ const key=v35Key();if(!key)return;
+ if(reset||!v35Session||v35Session.key!==key){
+  v35Epoch++;v35ReleaseDetail();state.posts=new Map();state.loading=true;state.feedError="";v35ModeKey=key;
+  v35Session={key,epoch:v35Epoch,cursor:null,commentCursor:null,morePosts:true,moreComments:key.startsWith("mine:")&&!!viewer(),legacy:false,indexFallback:false,cached:false,busy:false,error:"",at:0};
+ }
+ const x=v35Session;if(x.busy)return;
+ if(key==="all"&&reset&&!force){
+  const hit=v35Memory||v35Get(V35_CACHE);
+  if(hit&&Number.isFinite(hit.at)&&Date.now()-hit.at>=0&&Date.now()-hit.at<V35_TTL&&Array.isArray(hit.rows)){
+   for(const p of hit.rows.slice(0,V35_PAGE))if(p?.id&&!p.deleted)state.posts.set(p.id,p);
+   x.cached=true;x.at=hit.at;x.indexFallback=!!hit.indexFallback;state.loading=false;$("new-post").disabled=false;v35Message(x);scheduleRender();return;
+  }
+ }
+ const wasCached=x.cached;
+ if(x.cached){x.cached=false;x.cursor=null;x.morePosts=true;x.indexFallback=false;const pinned=pinId&&state.posts.get(pinId);state.posts.clear();if(pinned)state.posts.set(pinId,pinned);v35ReleaseDetail();}
+ x.busy=true;x.error="";v35Message(x);scheduleRender();
+ try{
+  const mine=key.startsWith("mine:");
+  if(mine&&!viewer()){x.morePosts=false;x.moreComments=false}
+  else{
+   if(x.morePosts)await v35Page(x);
+   if(v35Safe(x)&&wasCached&&x.morePosts)await v35Page(x);
+   if(v35Safe(x)&&mine&&x.moreComments)await v35OwnComments(x);
+   if(v35Safe(x)&&mine)await v35FetchRelated(x,new Set(alerts.filter(a=>a.type==="cancel"||a.type==="match"||a.type==="complete"||a.type==="reply").map(a=>a.postId)));
+  }
+  if(!v35Safe(x))return;
+  x.at=Date.now();state.loading=false;state.feedError="";$("new-post").disabled=false;
+  if(key==="all"&&reset){const data={at:x.at,rows:(x.pageRows||[]).slice(0,V35_PAGE),indexFallback:x.indexFallback};v35Memory=data;v35Set(V35_CACHE,data)}
+ }catch(e){if(v35Safe(x)){x.error=errorText(e);if(!state.posts.size)state.feedError=x.error;state.loading=false;$("new-post").disabled=false}}
+ finally{if(v35Safe(x)){x.busy=false;v35Message(x);scheduleRender()}}
+}
+function v35Switch(force=false){
+ const key=v35Key();$("v35-controls").hidden=!key;
+ if(!key){v35Epoch++;v35ModeKey="";v35Session=null;v35ReleaseDetail();state.posts.clear();state.loading=false;state.feedError="";return}
+ if(force||key!==v35ModeKey||!v35Session){void v35Load(true,force)}
+}
+async function v35OpenTarget(id){
+ const seq=++v35PinSeq;v35PinLoading=true;pendingPostTarget=id;v33PostClosed.delete(id);v33PostOpen.add(id);
+ if(mode!=="all")setMode("all");clearSearch();if(v35Key()!==v35ModeKey)v35Switch();
+ pinId=id;pendingPostTarget=id;
+ try{const snap=await getDocFromServer(postRef(id));if(seq!==v35PinSeq||mode!=="all")return;
+  if(!snap.exists()||snap.data().deleted)throw Error("deleted");
+  state.posts.set(id,{...snap.data({serverTimestamps:"estimate"}),id});state.loading=false;state.feedError="";scheduleRender();
+ }catch(e){if(seq===v35PinSeq){pendingPostTarget=null;pinId=null;state.posts.delete(id);flash("모집글이 삭제되었거나 현재 확인할 수 없습니다.",true);scheduleRender()}}
+ finally{if(seq===v35PinSeq){v35PinLoading=false;scheduleRender()}}
+}
+function v35PostDetailSync(wanted){
+ for(const [id,stop] of v35PostSubs)if(!wanted.has(id)){stop();v35PostSubs.delete(id)}
+ for(const id of wanted)if(!v35PostSubs.has(id)){
+  const stop=onSnapshot(postRef(id),snap=>{
+   if(v35PostSubs.get(id)!==stop)return;
+   if(!snap.exists()||snap.data().deleted){state.posts.delete(id);v35ClearPublic()}else state.posts.set(id,{...snap.data({serverTimestamps:"estimate"}),id});
+   scheduleRender();
+  },()=>{if(v35PostSubs.get(id)===stop){state.posts.delete(id);v35ClearPublic();scheduleRender()}});
+  v35PostSubs.set(id,stop);
+ }
+}
+async function v35RefreshOne(id){
+ v35ClearPublic();try{const snap=await getDocFromServer(postRef(id));if(snap.exists()&&!snap.data().deleted)state.posts.set(id,{...snap.data({serverTimestamps:"estimate"}),id});else state.posts.delete(id)}catch(_){state.posts.delete(id)}scheduleRender()
+}
+$("v35-refresh").addEventListener("click",()=>{v35ClearPublic();v35Switch(true)});
+$("v35-admin-reset").addEventListener("click",()=>{v35AdminEpoch++;v35AdminScan=null;renderAdminStats()});
+$("v35-admin-scan").addEventListener("click",async()=>{
+ if(!adminAllowed||$("admin-panel").hidden)return;
+ const epoch=v35AdminEpoch,uid=viewer(),x=v35AdminScan||={rows:new Map(),cursor:null,busy:false,done:false};if(x.busy||x.done)return;
+ x.busy=true;renderAdminStats();
+ try{const cs=[where("deleted","==",false)];if(x.cursor)cs.push(startAfter(x.cursor));cs.push(limit(100));const snap=await getDocsFromServer(query(collection(db,"posts"),...cs));
+ if(epoch!==v35AdminEpoch||!adminAllowed||uid!==viewer()||x!==v35AdminScan)return;for(const p of rowsFrom(snap))x.rows.set(p.id,p);x.cursor=snap.docs.at(-1)||x.cursor;x.done=snap.docs.length<100}
+ catch(e){if(epoch===v35AdminEpoch)flash(errorText(e),true)}
+ finally{if(epoch===v35AdminEpoch){x.busy=false;renderAdminStats()}}
+});
+$("v35-global-stats").addEventListener("click",async()=>{
+ if(v35GlobalBusy)return;v35GlobalBusy=true;$("v35-global-stats").disabled=true;
+ try{const col=collection(db,"posts"),live=query(col,where("deleted","==",false));const [open,totals]=await Promise.all([getCountFromServer(query(col,where("deleted","==",false),where("done","==",false))),getAggregateFromServer(live,{matched:sum("exchange.matched"),completed:sum("exchange.completed")})]);v35Global={open:open.data().count,matched:totals.data().matched||0,completed:totals.data().completed||0,at:Date.now()};renderV23Stats();renderAdminStats()}catch(e){flash("전체 통계 조회 실패: "+errorText(e),true)}
+ finally{v35GlobalBusy=false;$("v35-global-stats").disabled=false}
+});
 async function ensureAuth(){
  await authReady;
  if(auth.currentUser)return auth.currentUser.uid;
@@ -3925,16 +4070,17 @@ function render(keep=true){
  const all=[...state.posts.values()].map(p=>currentPost(p.id)).sort((a,b)=>Number(closed(a))-Number(closed(b))||sortStamp(b)-sortStamp(a));
  let results=renderActivity(all);
  if(mode==="all"){
-   results=results.filter(p=>!blocked(p.authorId)&&(p.id===pinId||!closed(p))&&searchMatches(p,$("search-input").value,$("search-kind").value,$("search-status").value));
+   results=results.filter(p=>!blocked(p.authorId)&&(p.id===pinId||($("search-status").value==="closed"?closed(p):!closed(p)))&&searchMatches(p,$("search-input").value,$("search-kind").value,$("search-status").value));
    if(pinId&&results.some(p=>p.id===pinId))results=[results.find(p=>p.id===pinId),...results.filter(p=>p.id!==pinId)];
  }
  if(mode==="reviews"){results=all.filter(p=>!blocked(p.authorId)&&(v23Stats(p).completed>0||v23Stats(p).reviews>0)).sort((a,b)=>finiteMillis(b.updatedAt)-finiteMillis(a.updatedAt));if(pinId&&results.some(p=>p.id===pinId))results=[results.find(p=>p.id===pinId),...results.filter(p=>p.id!==pinId)]}
  const posts=results.slice(0,pageSize);shownIds=new Set(posts.map(p=>p.id));
- $("more-wrap").hidden=state.loading||!!state.feedError||results.length<=posts.length;
- $("more-posts").textContent=(mode==="reviews"?"후기 더 보기 (":"모집글 더 보기 (")+posts.length+"/"+results.length+")";
+ $("more-wrap").hidden=state.loading||(!v35HasMore()&&results.length<=posts.length);
+ $("more-posts").disabled=!!v35Session?.busy;
+ $("more-posts").textContent=v35Session?.busy?"불러오는 중…":v35HasMore()?(mode==="reviews"?"이전 후기 더 보기":mode==="mine"?"이전 활동 더 보기":"이전 모집글 더 보기"):"불러온 글 더 보기";
  const filtering=!!($("search-input").value.trim()||$("search-kind").value||$("search-status").value);
- $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":mode==="mine"?"내 활동 "+results.length+"건":mode==="reviews"?"완료 교류 게시글 "+results.length+"건":filtering?"검색 결과 "+results.length+"건":"모집 중 "+results.filter(p=>!closed(p)).length+" · 전체 "+results.length+"건";
- if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":mode==="mine"?(scanPending()?"내 활동을 불러오는 중입니다.":"해당 활동이 아직 없습니다."):mode==="reviews"?"아직 완료된 교류 기록이 없습니다. 모집글 작성자가 교류 완료를 확정하면 이곳에 표시됩니다.":filtering?"검색 조건에 맞는 모집글이 없습니다.":"표시할 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';syncV10Subs();finishJump();renderAlerts();renderAdminStats();return}
+ $("feed-count").textContent=state.loading?"불러오는 중":state.feedError?"연결 오류":mode==="mine"?"내 활동 "+results.length+"건":mode==="reviews"?"완료 교류 게시글 "+results.length+"건":filtering?"검색 결과 "+results.length+"건":"불러온 모집 "+results.filter(p=>!closed(p)).length+"건";
+ if(state.loading||state.feedError||!posts.length){const text=state.loading?"모집글을 불러오는 중입니다.":state.feedError?state.feedError+" 설정이 완료되면 새로고침해 주세요.":mode==="mine"?(scanPending()?"내 활동을 불러오는 중입니다.":v35HasMore()?"현재 페이지에 해당 활동이 없습니다. 이전 활동 더 보기를 눌러 주세요.":"해당 활동이 아직 없습니다."):mode==="reviews"?(v35HasMore()?"현재 페이지에 교류 후기가 없습니다. 이전 후기 더 보기를 눌러 주세요.":"아직 완료된 교류 기록이 없습니다. 모집글 작성자가 교류 완료를 확정하면 이곳에 표시됩니다."):filtering?"불러온 글에서 맞는 모집글이 없습니다. 더 보기로 이전 글도 검색할 수 있어요.":v35HasMore()?"현재 페이지에 모집 중 글이 없습니다. 이전 모집글 더 보기를 눌러 주세요.":"표시할 모집글이 없습니다. 첫 번째 운동 약속을 등록해 보세요.";feed.innerHTML='<div class="empty">'+esc(text)+'</div>';syncV10Subs();finishJump();renderAlerts();renderAdminStats();return}
  feed.innerHTML=posts.map(p=>{
    if(mode==="reviews")return v23HistoryCard(p);
    const id=esc(p.id),kind=esc(p.kind),author=esc(p.author),kindClass=KINDS[p.kind]||"together";
@@ -3945,9 +4091,9 @@ function render(keep=true){
    const actions=owns(p)&&v23AllDone(p)?'<p class="local-note">교류 완료 기록은 보존됩니다. 내 후기는 직접 삭제할 수 있어요.</p>':owns(p)?'<div class="own-actions"><button type="button" class="text-btn" data-action="edit" data-id="'+id+'">수정</button><button type="button" class="text-btn" data-action="toggle" data-id="'+id+'">'+(isClosed?(expired?'마감일 변경':'모집 재개'):'모집 완료')+'</button><button type="button" class="text-btn" data-action="bump" data-id="'+id+'" '+(bumpOK?'':'disabled title="등록 또는 마지막 끌어올리기 후 24시간부터 가능"')+'>끌어올리기</button><button type="button" class="text-btn danger" data-action="delete" data-id="'+id+'" '+(v23Stats(p).matched>0?'disabled title="확정 매칭이 있는 글은 보존됩니다."':'')+'>삭제</button></div>':'';
    const count=p.matches.length;
    const expanded=v33PostOpen.has(p.id)||(!v33PostClosed.has(p.id)&&(mode==="mine"||p.id===pinId));
-   const visibleComments=state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…";
+   const visibleComments=state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:null;
    const cardSummary=v34SummaryMarkup(p);
-   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+(expanded?' v33-open':' v33-folded')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span>'+v29SkillBadge(p.skill)+v18ProfileButton(p.authorId)+'<span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>'+cardSummary+'<button type="button" class="v33-fold-btn" data-action="v33-fold" data-id="'+id+'" aria-controls="v33-detail-'+id+'" aria-expanded="'+expanded+'">'+(expanded?"상세 접기 ↑":"상세 · 댓글 "+visibleComments+"개 보기 ↓")+'</button></div><div class="v33-post-detail" id="v33-detail-'+id+'" '+(expanded?"":"hidden")+'><div class="post-content v33-expanded-content">'+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</div></article>' ;
+   return '<article class="post post-'+kindClass+(isClosed?' complete':'')+(expanded?' v33-open':' v33-folded')+'" id="post-'+id+'" data-post="'+id+'"><header class="post-header"><div class="post-meta-left"><span class="badge '+kindClass+'"><span class="kind-icon" aria-hidden="true">'+esc(KIND_ICONS[p.kind]||"●")+'</span>'+kind+'</span></div><span class="status'+(isClosed?' done':'')+'">'+esc(deadlineStatus(p))+'</span></header><div class="post-content"><div class="post-byline"><span class="author">'+author+(owns(p)?' · 내 글':'')+'</span>'+v29SkillBadge(p.skill)+v18ProfileButton(p.authorId)+'<span class="date">'+esc(ago(p.createdAt))+(Number.isFinite(finiteMillis(p.bumpedAt))?' · 끌어올림':'')+'</span></div>'+(mode==="mine"?'<div class="activity-tag">'+esc(activityLabel(p))+(blocked(p.authorId)?" · 차단한 이용자 (기존 활동 관리)":"")+'</div>':'')+affiliationMarkup(p.homeCenter,p.club)+'<h2 class="post-headline">'+esc(postHeadline(p))+'</h2>'+cardSummary+'<button type="button" class="v33-fold-btn" data-action="v33-fold" data-id="'+id+'" aria-controls="v33-detail-'+id+'" aria-expanded="'+expanded+'">'+(expanded?"상세 접기 ↑":visibleComments===null?"상세 · 댓글 보기 ↓":"상세 · 댓글 "+visibleComments+"개 보기 ↓")+'</button></div><div class="v33-post-detail" id="v33-detail-'+id+'" '+(expanded?"":"hidden")+'><div class="post-content v33-expanded-content">'+cardInfoMarkup(p)+'<div class="post-utility">'+deadlineMarkup(p)+'<button type="button" class="text-btn" data-action="share" data-id="'+id+'">공유 ↗</button>'+safetyActions(p,"post",p)+'</div>'+actions+'</div><section class="comments" aria-label="댓글"><div class="comments-head">댓글 '+(state.comments.has(p.id)?comments.filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…")+(count?' <span class="match-count">· '+(owns(p)?"매칭 ":"내 매칭 ")+count+'건 확정</span>':'')+'</div>'+rows+remaining+(matchFailures.has(p.id)?'<p class="selection-muted">매칭 정보 조회 실패 · 새로고침해 주세요.</p>':"")+replyMarkup(p)+'</section>'+reviewMarkup(p)+'</div></article>' ;
  }).join("");
  if(keep)restoreDrafts(drafts);syncV10Subs();finishJump();renderAlerts();renderAdminStats();
 }
@@ -4028,10 +4174,10 @@ function buildPostData(editId,pf){
 $("post-form").addEventListener("submit",ev=>{
  ev.preventDefault();action($("submit-post"),async()=>{
    const editId=editingId,pf=pfData($("author").value,$("home-center").value,$("club").value),data=buildPostData(editId,pf);
-   const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);
+   const uid=await ensureAuth();assertUser(uid);const batch=writeBatch(db);let newId=editId;
    if(editId){const p=currentPost(editId);if(!p||p.authorId!==uid)fail("본인이 작성한 글만 수정할 수 있습니다.");for(const key of ["competition","carpool"])if(!Object.hasOwn(data,key)&&Object.hasOwn(p,key))data[key]=deleteField();batch.update(postRef(editId),{...data,updatedAt:serverTimestamp()})}
-   else {batch.set(doc(collection(db,"posts")),{...data,bumpedAt:null,authorId:uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),done:false,deleted:false})}
-   writeProfile(batch,uid,pf);await batch.commit();closeComposer();if(!editId){if(mode==="mine")setMode("mine","my");else{if(mode==="reviews")setMode("all");clearSearch();pinId=null;pageSize=PAGE_SIZE;scheduleRender()}}flash(editId?"모집글을 수정했습니다.":"모집글이 등록되었습니다.");window.scrollTo({top:0,behavior:"smooth"});
+   else {const ref=doc(collection(db,"posts"));newId=ref.id;batch.set(ref,{...data,bumpedAt:null,authorId:uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),done:false,deleted:false})}
+   writeProfile(batch,uid,pf);await batch.commit();await v35RefreshOne(newId);closeComposer();if(!editId){if(mode==="mine")setMode("mine","my");else{if(mode==="reviews")setMode("all");clearSearch();pinId=null;pageSize=PAGE_SIZE;scheduleRender()}}flash(editId?"모집글을 수정했습니다.":"모집글이 등록되었습니다.");window.scrollTo({top:0,behavior:"smooth"});
  });
 });
 function cleanDraft(form,name){const el=form.elements.namedItem(name);if(el){el.value="";delete el.dataset.dirty}}
@@ -4115,6 +4261,7 @@ async function v23Event(p,op,guest,rid="",data=null,reportId=null){
   }else fail("지원하지 않는 작업입니다.");
   if(paired){tx.update(pref,{exchange:stats,updatedAt:serverTimestamp()});tx.set(doc(db,"posts",p.id,"exchangeMeta","proof"),{op,guestId:guest,reviewId:rid,token,actorId:uid,updatedAt:serverTimestamp()})}
  });
+ await v35RefreshOne(p.id);
 }
 function postShareUrl(pid){const url=new URL(location.href);url.search="";url.hash="post-"+pid;return url.href}
 // V19 — Only explicitly selected public post fields. No private match, reply, UID, or contact data.
@@ -4235,7 +4382,7 @@ async function copyText(value,label="연락 수단"){try{if(navigator.clipboard&
 $("feed").addEventListener("click",ev=>{
  const button=ev.target.closest("button[data-action]");if(!button)return;
  const p=currentPost(button.dataset.id);if(!p)return;const type=button.dataset.action;
- if(type==="v33-fold"){const article=button.closest("article"),detail=article?.querySelector(".v33-post-detail");if(!detail)return;const open=detail.hidden;detail.hidden=!open;article.classList.toggle("v33-open",open);article.classList.toggle("v33-folded",!open);button.setAttribute("aria-expanded",String(open));if(open){v33PostClosed.delete(p.id);v33PostOpen.add(p.id);button.textContent="상세 접기 ↑"}else{v33PostOpen.delete(p.id);v33PostClosed.add(p.id);const number=state.comments.has(p.id)?(p.comments||[]).filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…";button.textContent="상세 · 댓글 "+number+"개 보기 ↓"}return}
+ if(type==="v33-fold"){const article=button.closest("article"),detail=article?.querySelector(".v33-post-detail");if(!detail)return;const open=detail.hidden;detail.hidden=!open;article.classList.toggle("v33-open",open);article.classList.toggle("v33-folded",!open);button.setAttribute("aria-expanded",String(open));if(open){v33PostClosed.delete(p.id);v33PostOpen.add(p.id);button.textContent="상세 접기 ↑"}else{v33PostOpen.delete(p.id);v33PostClosed.add(p.id);const number=state.comments.has(p.id)?(p.comments||[]).filter(c=>!blocked(c.userId)&&!isRedacted(c)).length:"…";button.textContent=number==="…"?"상세 · 댓글 보기 ↓":"상세 · 댓글 "+number+"개 보기 ↓"}scheduleRender();return}
  if(type==="like-comment"){action(button,()=>v28ToggleLike(p,button.dataset.comment));return}
  if(type==="share"){void sharePost(p);return}
  if(type==="view-original"){reviewOpen.add(p.id);showPost(p.id);return}
@@ -4254,7 +4401,7 @@ $("feed").addEventListener("click",ev=>{
   if(type==="complete-exchange"){
     const m=p.matches.find(m=>m.id===button.dataset.match&&participating(p,m));if(!m||!owns(p)||v23Complete(m))return;
     if(!confirm("실제로 운동·교류를 마쳤나요? 작성자의 확정으로 교류 완료 기록이 공개되며 취소할 수 없습니다."))return;
-    await v23Event(p,"confirm",m.guestId);reviewOpen.add(p.id);setMode("reviews");pinId=p.id;pendingPostTarget=p.id;scheduleRender();flash("교류 완료가 확정되었습니다. 교류 후기를 작성할 수 있습니다.");return;
+    await v23Event(p,"confirm",m.guestId);reviewOpen.add(p.id);setMode("reviews");pinId=p.id;pendingPostTarget=p.id;await v35RefreshOne(p.id);scheduleRender();flash("교류 완료가 확정되었습니다. 교류 후기를 작성할 수 있습니다.");return;
   }
   if(type==="publish-review"){
     const r=(reviewRows.get(p.id)||[]).find(r=>r.id===button.dataset.target&&r.reviewerId===uid&&!r.publishedV23&&!isRedacted(r));if(!r)return;
@@ -4286,12 +4433,12 @@ $("feed").addEventListener("click",ev=>{
   if(type==="toggle"){
     if(v23AllDone(p))fail("교류 완료된 글은 모집을 재개할 수 없습니다.");
     if(deadlineExpired(p)){openComposer(p);flash(specialKind(p.kind)?"모집을 재개하려면 대회일 또는 출발 일시와 마감일을 확인해 주세요. 수동 완료 상태라면 수정 후 모집 재개를 눌러 주세요.":"모집을 재개하려면 마감일을 연장하거나 비워 주세요. 수동 완료 상태라면 수정 후 모집 재개를 눌러 주세요.");return}
-    await updateDoc(postRef(p.id),{done:!p.done,updatedAt:serverTimestamp()});flash(p.done?"모집을 재개했습니다.":"모집 완료로 변경했습니다.");return
+    await updateDoc(postRef(p.id),{done:!p.done,updatedAt:serverTimestamp()});await v35RefreshOne(p.id);flash(p.done?"모집을 재개했습니다.":"모집 완료로 변경했습니다.");return
   }
   if(type==="bump"){
     if(!canBump(p))fail("끌어올리기는 모집 중인 글에 한해 등록 또는 마지막 끌어올림 후 24시간부터 가능합니다.");
     if(!confirm("이 모집글을 최신 목록 상단으로 끌어올릴까요?"))return;
-    await updateDoc(postRef(p.id),{bumpedAt:serverTimestamp(),updatedAt:serverTimestamp()});flash("모집글을 끌어올렸습니다.");return
+    await updateDoc(postRef(p.id),{bumpedAt:serverTimestamp(),updatedAt:serverTimestamp()});await v35RefreshOne(p.id);flash("모집글을 끌어올렸습니다.");return
   }
   if(type==="delete"){
     if(v23Stats(p).matched>0)fail("확정 매칭이 있는 글은 기록을 보존합니다. 미완료 매칭을 먼저 취소하세요.");
@@ -4300,7 +4447,7 @@ $("feed").addEventListener("click",ev=>{
     if(comments.size+matches.size>400)fail("게시글 데이터가 너무 많습니다. 관리자에게 삭제를 요청해 주세요.");
     assertUser(uid);const batch=writeBatch(db);
     for(const item of comments.docs)batch.delete(item.ref);for(const item of matches.docs)batch.delete(item.ref);
-    batch.update(postRef(p.id),{done:true,deleted:true,updatedAt:serverTimestamp()});await batch.commit();if(editingId===p.id)closeComposer();flash("모집글을 삭제했습니다.");return;
+    batch.update(postRef(p.id),{done:true,deleted:true,updatedAt:serverTimestamp()});await batch.commit();v35ClearPublic();state.posts.delete(p.id);scheduleRender();if(editingId===p.id)closeComposer();flash("모집글을 삭제했습니다.");return;
   }
  });
 });
@@ -4574,25 +4721,28 @@ const statRef=key=>doc(db,"visitStats",key);
 const visitMarkerRef=(uid,key)=>doc(db,"visitMarkers",uid,"visits",key);
 let statsDay="",stopDaily=null,visitAttemptedDay="",visitInFlight=false,visitStatsReadError=false,visitStatsWriteError=false;
 function statsStatus(){
-  $("visit-status").textContent=visitStatsReadError||visitStatsWriteError?"집계 연결 확인 중 · 한국 시간":"한국 시간 · 익명 ID 기준";
+  $("visit-status").textContent=visitStatsReadError||visitStatsWriteError?"집계 연결 확인 중 · 한국 시간":"한국 시간 · 최근 조회 기준";
 }
 function showVisitStat(id,snapshot){
   const count=snapshot.exists()?snapshot.data().count:0;
   $(id).textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString("ko-KR"):"—";renderAdminStats();
 }
-onSnapshot(statRef("total"),s=>{showVisitStat("visit-total",s)},e=>{
-  visitStatsReadError=true;statsStatus();$("visit-total").textContent="—";
-});
-function attachDailyStats(){
-  const day=koreaDayKey();
-  if(statsDay===day)return false;
-  if(stopDaily)stopDaily();
-  statsDay=day;$("visit-today").textContent="—";
-  stopDaily=onSnapshot(statRef(day),s=>{if(statsDay===day)showVisitStat("visit-today",s)},e=>{
-    if(statsDay===day){visitStatsReadError=true;statsStatus();$("visit-today").textContent="—"}
-  });
-  return true;
+let v35VisitReadAt=0,v35VisitSeq=0;
+async function v35ReadVisits(force=false){
+ const day=koreaDayKey(),key="squash.v35.stats."+day;
+ if(!force&&Date.now()-v35VisitReadAt<300000&&statsDay===day)return;
+ statsDay=day;const cached=v35Get(key);
+ if(!force&&cached&&Date.now()-cached.at>=0&&Date.now()-cached.at<300000){
+  $("visit-total").textContent=Number(cached.total).toLocaleString("ko-KR");$("visit-today").textContent=Number(cached.today).toLocaleString("ko-KR");v35VisitReadAt=cached.at;statsStatus();return;
+ }
+ const seq=++v35VisitSeq;try{
+  const [total,daily]=await Promise.all([getDocFromServer(statRef("total")),getDocFromServer(statRef(day))]);
+  if(seq!==v35VisitSeq||statsDay!==day||koreaDayKey()!==day)return;
+  showVisitStat("visit-total",total);showVisitStat("visit-today",daily);v35VisitReadAt=Date.now();visitStatsReadError=false;statsStatus();
+  v35Set(key,{at:v35VisitReadAt,total:total.exists()?total.data().count:0,today:daily.exists()?daily.data().count:0});
+ }catch(_){visitStatsReadError=true;statsStatus()}
 }
+function attachDailyStats(){const changed=statsDay!==koreaDayKey();if(changed){v35VisitReadAt=0;void v35ReadVisits()}return changed}
 async function registerVisit(uid,day){
   const keys=["total",day],markerRefs=keys.map(k=>visitMarkerRef(uid,k));
   await runTransaction(db,async tx=>{
@@ -4621,18 +4771,21 @@ async function collectVisit(allowAutoAuth=false){
     const uid=auth.currentUser?.uid||(allowAutoAuth?await ensureAuth():null);
     if(!uid)return;
     if(koreaDayKey()!==day)return; // Midnight changed while authentication was starting.
-    await registerVisit(uid,day);
+    const marker="squash.v35.visit."+uid;
+    if(v35Get(marker)!==day){await registerVisit(uid,day);v35Set(marker,day);await v35ReadVisits(true);}
     visitAttemptedDay=day;visitStatsWriteError=false;statsStatus();
   }catch(e){
     visitStatsWriteError=true;statsStatus();
     console.warn("Visit count temporarily unavailable",e?.code||e?.name);
   }finally{visitInFlight=false}
 }
-attachDailyStats();
-void collectVisit(true);
+// Explicit statistics refresh replaces fan-out live listeners.
+const v35VisitButton=document.createElement("button");v35VisitButton.type="button";v35VisitButton.className="text-btn v35-stat-refresh";v35VisitButton.textContent="↻ 방문자 새로고침";$("visit-status").after(v35VisitButton);v35VisitButton.addEventListener("click",()=>void v35ReadVisits(true));
+void collectVisit(true).finally(()=>v35ReadVisits());
 // While the page stays open, switch the public day counter and register a visit once a new KST day begins.
 setInterval(()=>{const changed=attachDailyStats();if(changed||visitAttemptedDay!==koreaDayKey())void collectVisit(false);if(!document.hidden)v30SyncMember()},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){attachDailyStats();void collectVisit(false);v30SyncMember()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){attachDailyStats();void collectVisit(false);v30SyncMember();scheduleRender()}else{v35PostDetailSync(new Set());stopSubscriptions(commentSubs);stopSubscriptions(matchSubs);stopSubscriptions(reviewSubs);state.comments.clear();state.matches.clear();reviewRows.clear()}});
+v35Switch();if(pendingPostTarget)void v35OpenTarget(pendingPostTarget);
 
 
 </script>
