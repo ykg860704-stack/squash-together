@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f2">
 <title>같이 스쿼시 · 교류 매칭</title>
-<meta name="app-version" content="18.0">
+<meta name="app-version" content="36.0">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1478,6 +1478,81 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media(max-width:380px){.v34-summary-field strong{font-size:14px}.v34-summary-field.v34-time strong{font-size:15px}.v34-summary-fields{gap:6px}.v34-summary{gap:7px;padding:8px}.v34-stat-card{padding:9px}.v34-stat-value strong{font-size:30px}}
 
  .v35-controls{display:flex;align-items:center;gap:8px;margin:0 0 10px}.v35-controls .local-note{margin:0;flex:1;min-width:0;line-height:1.45}.v35-controls button{flex:none;font-size:12px;padding:7px 9px;min-height:34px;white-space:nowrap}.v35-controls[hidden]{display:none!important}#v35-global-stats{font-size:11px;padding:3px 5px}.v35-stat-refresh{font-size:11px;padding:4px 6px}
+
+
+/* V36: responsive native date/time controls and a compact recurring schedule editor. */
+input:is([type="date"],[type="month"],[type="time"],[type="datetime-local"]){
+  box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;
+  inline-size:100%;max-inline-size:100%;min-inline-size:0;
+  -webkit-appearance:none;appearance:none;
+}
+input:is([type="date"],[type="month"],[type="time"],[type="datetime-local"])::-webkit-date-and-time-value{
+  min-width:0;margin:0;text-align:center;
+}
+input:is([type="date"],[type="month"],[type="time"],[type="datetime-local"])::-webkit-datetime-edit{
+  min-width:0;padding:0;
+}
+#v31-form{padding:20px;border-color:#bed2c5;border-radius:16px;min-width:0}
+#v31-form .panel-header{padding:0 0 13px;border-bottom:1px solid #e2eae4;margin-bottom:16px}
+#v31-form .panel-header h2{font-size:19px;color:#214f39;line-height:1.35}
+#v31-form .v31-form-grid{gap:14px 12px}
+#v31-form .v31-form-grid>label{font-size:13px;line-height:1.4;gap:6px;color:#314b3c}
+#v31-form .v31-form-grid>label>small{margin:0;font-weight:500}
+#v31-form .v31-form-grid>label>input:not([type=checkbox]),
+#v31-form .v31-form-grid>label>select,#v31-form .v31-form-grid>label>textarea{
+  min-height:44px;padding:10px 11px;border-color:#cedcd2;border-radius:10px;
+}
+#v31-form #v31-notice{min-height:74px;resize:vertical}
+#v31-form .v31-form-actions{margin-top:14px;padding-top:12px;border-top:1px solid #e2eae4}
+#v31-form .v31-form-actions .primary{min-height:44px;border-radius:10px}
+#v31-form-note{padding:10px 11px;border-radius:9px;background:#f4f7f4;margin:14px 0 0}
+.v36-schedule{min-width:0;max-width:100%;padding:13px 12px 12px;border:1px solid #d1e0d5;border-radius:13px;background:#f5f8f5}
+.v36-schedule-title{font-size:15px;font-weight:800;color:#244d38;line-height:1.35;margin:0}
+.v36-schedule .v31-muted{margin:5px 0 12px;font-size:12px}
+.v36-week-head,.v31-week-row{
+  --v36-day-col:55px;display:grid;grid-template-columns:var(--v36-day-col) minmax(0,1fr) 12px minmax(0,1fr);
+  gap:6px;align-items:center;min-width:0;max-width:100%;
+}
+.v36-week-head{padding:0 8px 4px;text-align:center;color:#657d6d;font-size:11px;font-weight:700}
+.v36-week-head span:first-child{text-align:left;padding-left:2px}
+#v31-week{display:grid;gap:6px;min-width:0;max-width:100%}
+.v31-week-row{margin:0;padding:7px 8px;background:#fff;border:1px solid #dce5dd;border-radius:9px}
+.v31-week-row:has(input[type=checkbox]:checked){background:#e5f0e7;border-color:#b4d0bb}
+#v31-form .v31-week-row .v36-day-choice{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;font-size:14px;font-weight:750;color:#52685a;min-height:44px;cursor:pointer;white-space:nowrap}
+#v31-form .v31-week-row .v36-day-choice input{width:19px;height:19px;min-width:19px;margin:0;flex:none;accent-color:#286548}
+.v31-week-row:has(input[type=checkbox]:checked) .v36-day-choice{color:#205b3d!important}
+.v36-time-cell{min-width:0;max-width:100%;width:100%;border:1px solid #c8d8cd;background:#fff;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.v31-week-row .v36-time-cell input[type=time]{display:block;min-height:42px;min-width:0;max-width:100%;width:100%;padding:7px 3px;margin:0;border:0;border-radius:7px;background:transparent;font-size:16px;font-weight:600;text-align:center;line-height:1.4;font-variant-numeric:tabular-nums}
+.v36-time-cell:focus-within{outline:2px solid #81b59a;outline-offset:1px}
+.v31-week-row .v36-time-cell input:focus-visible{outline:0}
+.v31-week-row .v36-time-cell:has(input:disabled){background:#f0f3f0;border-color:#dfe6df}
+.v31-week-row .v36-time-cell input:disabled{opacity:1;color:#819186;background:transparent;-webkit-text-fill-color:#819186}
+.v36-time-separator{font-size:13px;font-weight:700;color:#72907c;text-align:center}
+.v36-time-cell input::-webkit-calendar-picker-indicator{width:12px;height:12px;padding:0;margin:0}
+.v36-clock-caption{display:none}
+.v31-day-edit{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:#edf5ef;border:1px solid #d4e4d8;border-radius:10px;min-width:0}
+.v31-day-edit label{min-width:0;display:grid;gap:4px;font-size:12px;font-weight:700;color:#48644f}
+.v31-day-edit input[type=time]{font-size:16px;min-height:44px;padding:5px;width:100%;max-width:100%}
+.v31-day-edit button{grid-column:1/-1;justify-self:end;min-height:42px;padding:7px 14px}
+.v31-month-label{min-width:0;max-width:100%}
+@media(max-width:560px){
+  #v31-form{padding:14px 12px}
+  #v31-form .v31-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+  #v31-form .v31-form-grid>label:not(.v36-pair){grid-column:1/-1}
+  .v36-schedule{padding:11px 8px 9px}
+  .v36-week-head,.v31-week-row{--v36-day-col:45px;gap:4px;padding-left:6px;padding-right:6px}
+  #v31-form .v31-form-actions .primary{width:100%}
+}
+@media(max-width:375px){
+  #v31-form .v31-form-grid>label{grid-column:1/-1}
+  .v36-week-head{display:none}
+  .v31-week-row{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px 7px;padding:7px 9px 9px}
+  #v31-form .v31-week-row .v36-day-choice{grid-column:1/-1;min-height:30px}
+  .v36-clock-caption{display:block;padding:4px 3px 0;font-size:10px;font-weight:600;color:#61796a;text-align:center}
+  .v31-week-row .v36-time-cell input[type=time]{min-height:38px}
+  .v36-time-separator{align-self:end;padding-bottom:11px}
+}
+
 </style>
 </head>
 <body>
@@ -1520,13 +1595,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
    <label class="v31-wide">모임 이름<input id="v31-title" required maxlength="40" placeholder="예: 세화 스쿼시 오전반"></label>
    <label>모임 표시 이름<input id="v31-name" required maxlength="40" placeholder="초대 전용: 실명 권장"><small class="v31-muted">공개 모임에서는 닉네임 권장</small></label>
    <label>공개 범위<select id="v31-visibility"><option value="private">초대 전용 (추천)</option><option value="public">공개 모집형 · Google 회원</option></select></label>
-   <label>시작 월<input id="v31-start" type="month" required></label>
-   <label>종료 월<input id="v31-end" type="month" required></label>
+   <label class="v36-pair">시작 월<input id="v31-start" type="month" required></label>
+   <label class="v36-pair">종료 월<input id="v31-end" type="month" required></label>
    <label>운동 지역<input id="v31-area" required maxlength="60" placeholder="예: 경기 부천"></label>
    <label>운동 센터<input id="v31-center" required maxlength="80" placeholder="예: 세화스쿼시"></label>
-   <label>실력<select id="v31-level"><option>수준 무관</option><option>S4</option><option>S3</option><option>S2</option><option>S1</option><option>마스터</option></select></label>
-   <label>회차별 참석 정원<select id="v31-cap"></select></label>
-   <div class="v31-wide"><strong>반복 요일 · 요일별 운동 시간</strong><p class="v31-muted">원하는 요일을 여러 개 체크하세요. 한국 시간 기준, 당일 종료 시간까지 설정할 수 있습니다.</p><div id="v31-week"></div></div>
+   <label class="v36-pair">실력<select id="v31-level"><option>수준 무관</option><option>S4</option><option>S3</option><option>S2</option><option>S1</option><option>마스터</option></select></label>
+   <label class="v36-pair">회차별 참석 정원<select id="v31-cap"></select></label>
+   <section class="v31-wide v36-schedule" aria-labelledby="v36-schedule-title"><h3 id="v36-schedule-title" class="v36-schedule-title">반복 요일 · 운동 시간</h3><p class="v31-muted">운동하는 요일을 체크하고 시작·종료 시간을 선택하세요. (한국 시간, 당일 일정)</p><div class="v36-week-head" aria-hidden="true"><span>요일</span><span>시작 시간</span><span></span><span>종료 시간</span></div><div id="v31-week"></div></section>
    <label class="v31-wide">모임 안내 / 공지 (선택)<textarea id="v31-notice" maxlength="300" rows="2" placeholder="입장료, 준비물, 일정 변경 등"></textarea></label>
   </div>
   <p class="v31-muted" id="v31-form-note">초대 전용 모임의 표시 이름은 모임 회원과 초대받은 회원이 볼 수 있습니다. 친구끼리라면 실명을 사용해도 좋습니다. 공개 모임의 이름은 Google 연결 회원에게 보이므로 닉네임을 권장합니다. 날짜별 응답은 가입자만 확인합니다. 최대 36개월, 그룹 인원 및 대기 초대 합계 40명.</p>
@@ -1829,7 +1904,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V35<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V36<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
 </main>
 <script>
 /*
@@ -3577,7 +3652,7 @@ function v31RenderDays(){
   (canRespond?'<div class="v31-responses">'+[["yes",roster.wait.includes(uid)?"대기 "+(roster.wait.indexOf(uid)+1)+"번":"참석"],["no","불참"],["none","미정"]].map(([k,label])=>'<button type="button" class="secondary" data-v31-rsvp="'+k+'" data-v31-date="'+day+'" data-current="'+(k===my)+'" aria-pressed="'+(k===my)+'">'+label+'</button>').join("")+'</div>':exists&&!r?.cancelled?'<div class="v31-muted">'+(g.status==="closed"?"모임 종료":"응답 마감")+' · 내 응답 '+(my==="yes"?(roster.wait.includes(uid)?"대기":"참석"):my==="no"?"불참":"미정")+'</div>':"")+
   v34NoteMarkup(g,day,exists)+v34AttendanceMarkup(g,day,r)+
   (canEdit?'<div class="v31-day-ops">'+v31Button("day-edit",exists?(r?.cancelled?"운동 재개":"시간 변경"):"운동 추가",'data-v31-date="'+day+'"',"text-btn")+(exists&&!r?.cancelled?v31Button("day-cancel","휴회",'data-v31-date="'+day+'"',"text-btn danger"):"")+'</div>':"")+
-  (canEdit&&v31DayEditing===day?'<form class="v31-day-edit" data-v31-date="'+day+'"><input name="start" type="time" required aria-label="시작 시간" value="'+v31Clock(slot?.[0]??600)+'"><input name="end" type="time" required aria-label="종료 시간" value="'+v31Clock(slot?.[1]??720)+'"><button type="submit" class="primary">저장</button></form>':"")+'</article>');
+  (canEdit&&v31DayEditing===day?'<form class="v31-day-edit" data-v31-date="'+day+'"><label>시작 시간<input name="start" type="time" required aria-label="시작 시간" value="'+v31Clock(slot?.[0]??600)+'"></label><label>종료 시간<input name="end" type="time" required aria-label="종료 시간" value="'+v31Clock(slot?.[1]??720)+'"></label><button type="submit" class="primary">저장</button></form>':"")+'</article>');
  }
  $("v31-month-summary").textContent="남은 운동 "+upcoming+"회 · 이 달 내 참석 신청 "+me+"회 / 총 "+total+"회"+(v34NotesError?" · 안내 조회 실패":"");
   const toggle=$("v33-past-toggle");toggle.hidden=past===0;toggle.textContent=v33ShowPast?"지난 날짜 숨기기":"지난 날짜 "+past+"일 보기";toggle.setAttribute("aria-pressed",String(v33ShowPast));
@@ -3596,7 +3671,7 @@ function v31OpenForm(g=null){
  for(const k of ["name","visibility","start"])$("v31-"+k).disabled=!!g;
  $("v31-end").min=g?end:start;
  $("v31-form-note").textContent=g?"기존 날짜별 응답/시간 기록은 보존됩니다. 새 요일·시간은 기록이 없는 날짜에 적용되고 종료 월은 연장할 수 있습니다. 정원 변경은 응답 순서에 반영됩니다.":"초대 전용은 초대받은 회원만 볼 수 있습니다. 공개모임은 Google 회원에게 모임 및 그룹 닉네임·회원 식별자가 공개됩니다(날짜별 응답은 가입자만). 최대 36개월·그룹 회원 및 대기 초대 합계 40명.";
- $("v31-week").innerHTML=V31_ORDER.map(i=>{let s=g?g.week[i]:([1,2,4].includes(i)?[600,720]:null);return '<div class="v31-week-row"><label><input type="checkbox" data-v31-week="'+i+'" '+(s?"checked":"")+'>'+V31_LABELS[i]+'</label><input type="time" aria-label="'+V31_LABELS[i]+'요일 시작" id="v31-start-'+i+'" value="'+v31Clock(s?.[0]??600)+'" '+(!s?"disabled":"")+'><span>~</span><input type="time" aria-label="'+V31_LABELS[i]+'요일 종료" id="v31-end-'+i+'" value="'+v31Clock(s?.[1]??720)+'" '+(!s?"disabled":"")+'></div>'}).join("");
+ $("v31-week").innerHTML=V31_ORDER.map(i=>{let s=g?g.week[i]:([1,2,4].includes(i)?[600,720]:null);return '<div class="v31-week-row"><label class="v36-day-choice"><input type="checkbox" aria-label="'+V31_LABELS[i]+'요일 운동" data-v31-week="'+i+'" '+(s?"checked":"")+'>'+V31_LABELS[i]+'</label><div class="v36-time-cell"><span class="v36-clock-caption" aria-hidden="true">시작</span><input type="time" aria-label="'+V31_LABELS[i]+'요일 시작" id="v31-start-'+i+'" value="'+v31Clock(s?.[0]??600)+'" '+(!s?"disabled":"")+'></div><span class="v36-time-separator" aria-hidden="true">~</span><div class="v36-time-cell"><span class="v36-clock-caption" aria-hidden="true">종료</span><input type="time" aria-label="'+V31_LABELS[i]+'요일 종료" id="v31-end-'+i+'" value="'+v31Clock(s?.[1]??720)+'" '+(!s?"disabled":"")+'></div></div>'}).join("");
  $("v31-form").hidden=false;$("v31-form").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function v31FormData(){
