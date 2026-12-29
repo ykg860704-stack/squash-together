@@ -6193,4 +6193,147 @@ function sqCloseFind(){
  document.querySelectorAll(".sq-filtered").forEach(e=>e.classList.remove("sq-filtered"));
 }
 function sqSearchLabel(){
- const b=$("v42-sea
+ const b=$("v42-search"),detail=mode==="regular"&&$("v31-panel").dataset.v46Detail==="true";
+ b.hidden=mode==="agenda"||detail||(mode==="regular"&&!$("v31-form").hidden)||(mode==="leagues"&&!$("v27-composer").hidden);
+ const label={regular:"모임 검색",leagues:"리그 검색",mine:"내 활동 검색",reviews:"교류 후기 검색",centers:"센터 검색",social:"친구 검색",all:"모집글 검색"}[mode]||"검색";
+ b.setAttribute("aria-label",label);b.title=label;
+ if(["centers","social"].includes(mode)){b.removeAttribute("aria-expanded");b.removeAttribute("aria-controls")}
+ else{const id=mode==="all"?"v42-search-control":"sq-find";b.setAttribute("aria-controls",id);b.setAttribute("aria-expanded",String(!$(id).hidden))}
+}
+function sqMove(el){
+ if(!el)return;
+ el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+}
+function sqHomeFilter(){
+ const q=[$("search-input").value.trim(),$("search-status").value?$("search-status").selectedOptions[0]?.textContent:""].filter(Boolean).join(" · ");
+ $("sq-query").hidden=!q||!$("v42-search-control").hidden;
+ $("sq-query").textContent=q+"  ×";$("sq-query").setAttribute("aria-label",q+" 검색 조건 해제");
+}
+function sqSearch(){
+ if(mode==="centers"){$("center-search").focus();sqMove($("center-search"));return}
+ if(mode==="social"){v18OpenSocial("search");return}
+ if(mode==="all"){
+  const box=$("v42-search-control");box.hidden=!box.hidden;
+  if(!box.hidden){$("search-input").focus({preventScroll:true});sqMove($("search-panel"))}
+  sqHomeFilter();
+ }else if(!$("sq-find").hidden){sqCloseFind()}
+ else{
+  $("sq-find").hidden=false;
+  $("sq-keyword").placeholder=({regular:"모임명, 지역, 센터, 요일 검색",leagues:"리그명, 센터, 주최자 검색",reviews:"교류 후기 검색",mine:"내 활동 검색"})[mode]||"현재 목록 검색";
+  sqFilter();$("sq-keyword").focus({preventScroll:true});sqMove($("sq-find"));
+ }
+ sqSearchLabel();
+}
+function sqTodaySlot(){
+ const now=Math.floor(((Date.now()+V31_KST)%V31_DAY)/60000),today=v31DayNow();
+ return [...$("v31-days").querySelectorAll(".v31-day:not(.off):not(.canceled)")].find(e=>{
+  const day=Number(e.dataset.v31Day);
+  return day>today||(day===today&&Number(e.dataset.sqEnd)>now);
+ });
+}
+function sqShowDays(){
+ const days=$("v31-days"),toggle=$("sq-playing"),off=days.querySelectorAll(".v31-day.off");
+ toggle.hidden=!off.length;
+ const only=toggle.getAttribute("aria-pressed")==="true"&&!toggle.hidden;
+ for(const el of off)el.hidden=only&&!el.querySelector("details[open],form,.v34-day-note");
+ $("sq-no-days").hidden=!only||!!days.querySelector(".v31-day:not([hidden])");
+ const next=sqTodaySlot(),link=$("sq-nearest");
+ link.hidden=!next||$("v31-calendar").hidden||$("v31-detail").hidden;
+ if(next)link.setAttribute("aria-label","이 달의 가까운 일정으로 이동, "+v45DateLabel(Number(next.dataset.v31Day)));
+}
+function sqInit(){
+ $("sq-home").addEventListener("click",()=>$("tab-all").click());
+ $("sq-agenda").addEventListener("click",v45OpenAgenda);
+ $("sq-groups").addEventListener("click",()=>v42GoGroups(v31Uid()?"mine":"public"));
+ $("sq-query").addEventListener("click",()=>{$("search-input").value="";$("search-status").value="";$("search-status").dispatchEvent(new Event("change",{bubbles:true}));sqHomeFilter()});
+ $("sq-keyword").addEventListener("input",sqFilter);
+ $("sq-reset").addEventListener("click",()=>{sqCloseFind();sqSearchLabel();$("v42-search").focus({preventScroll:true})});
+ $("sq-keyword").addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing)$("sq-reset").click()});
+ $("search-input").addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing&&!$("v42-search-control").hidden)sqSearch()});
+ const lists=new MutationObserver(sqFilter);
+ for(const id of ["v31-list","v37-public-list","v27-list","feed"])lists.observe($(id),{childList:true});
+ const forms=new MutationObserver(()=>{if(!$("v31-form").hidden||!$("v27-composer").hidden)sqCloseFind();sqSearchLabel()});
+ for(const id of ["v31-form","v27-composer"])forms.observe($(id),{attributes:true,attributeFilter:["hidden"]});
+ $("sq-nearest").addEventListener("click",()=>{const row=sqTodaySlot();if(!row){sqShowDays();return}sqMove(row);row.setAttribute("tabindex","-1");row.focus({preventScroll:true})});
+ $("sq-playing").addEventListener("click",e=>{let b=e.currentTarget;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));sqShowDays()});
+ $("sq-to-list").addEventListener("click",()=>{$("sq-list").focus({preventScroll:true});sqMove($("sq-list"))});
+ $("sq-to-map").addEventListener("click",()=>{$("court-map").focus({preventScroll:true});sqMove($("center-map-box"))});
+ // A folded headline and its schedule both operate the same disclosure control.
+ $("feed").addEventListener("click",e=>{
+  const block=e.target.closest(".v33-folded .post-headline,.v33-folded .v34-summary");if(!block||e.target.closest("button,a,input,textarea")||window.getSelection()?.toString())return;
+  block.closest(".post")?.querySelector(".v33-fold-btn")?.click();
+ });
+}
+
+function v42Auth(u,pf){
+ const stateName=!state.authReady?"loading":!u?"guest":u.isAnonymous?"anon":"member";
+ const label=stateName==="loading"?"연결 확인 중":stateName==="guest"?"로그인":stateName==="anon"?"로그인하기":"로그인됨";
+ $("v42-account").dataset.auth=stateName;$("v42-auth-label").textContent=label;$("v42-account").title=(stateName==="member"?((pf.name||"회원")+" · "):"")+label;
+ $("v42-auth-name").hidden=stateName!=="member"||!pf.name; $("v42-auth-name").textContent=pf.name||"";
+ $("account-toggle").textContent=stateName==="member"?"내 정보 수정":"로그인 · 내 정보";
+ $("v42-profile-avatar").textContent=Array.from(pf.name||"나")[0];
+ $("v42-account").setAttribute("aria-label",((stateName==="member"&&pf.name)?pf.name+" · ":"")+label+" · 내 정보");
+}
+function v42SyncChips(){
+ const chip=[...document.querySelectorAll("[data-v42-kind]")].find(el=>el.dataset.v42Kind===$("search-kind").value);
+ if(chip&&chip.offsetWidth){
+  const scroller=chip.parentElement,a=chip.getBoundingClientRect(),b=scroller.getBoundingClientRect();
+  if(a.left<b.left)scroller.scrollLeft+=a.left-b.left;
+  else if(a.right>b.right)scroller.scrollLeft+=a.right-b.right;
+ }
+ document.querySelectorAll("[data-v42-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b===chip)));
+}
+function v42Layout(){
+ document.body.dataset.v42Mode=mode;
+ $("v42-profile").hidden=mode!=="mine";
+ $("v42-home-tabs").hidden=!["all","reviews"].includes(mode);
+ $("v42-group-nav").hidden=!["regular","leagues"].includes(mode);
+ $("v42-social-shell").hidden=mode!=="social";
+ $("v42-home-all").setAttribute("aria-pressed",String(mode==="all"));
+ $("v42-regular-back").setAttribute("aria-pressed",String(mode==="regular"));
+ // One active destination. Existing role and data event routing remains intact.
+ const active=mode==="reviews"||mode==="agenda"?"all":mode==="leagues"?"regular":mode;
+ document.querySelectorAll("[data-v42-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.v42Nav===active?"page":"false"));
+ 
+
+ sqSearchLabel();sqHomeFilter();
+ v42SyncChips();if(v45Ready)v45Render();
+}
+function v42GoGroups(view){
+ if(mode!=="regular"){v31View=view;v31Selected=null;setMode("regular");}else{v31View=view;v31Pick(null)}
+ if(!v31Uid()){v31View="public";v31Render();if(view!=="public")showAccount()}
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function v42Init(){
+ v42Layout();v42Auth(state.user,profile());
+ $("v42-account").addEventListener("click",()=>{setMode("mine");window.scrollTo({top:0,behavior:"instant"});if(!state.user||state.user.isAnonymous)showAccount()});
+ $("v42-home-all").addEventListener("click",()=>setMode("all"));
+ $("v42-regular-back").addEventListener("click",()=>v42GoGroups("public"));
+ $("v42-nav-social").addEventListener("click",()=>v18OpenSocial());
+ $("v42-my-groups").addEventListener("click",()=>v42GoGroups("mine"));
+ $("v42-my-leagues").addEventListener("click",()=>{setMode("leagues");v27Choose("mine");window.scrollTo({top:0,behavior:"instant"})});
+ $("v42-my-friends").addEventListener("click",()=>v18OpenSocial());
+ $("v42-my-id").addEventListener("click",()=>v18OpenSocial("search"));
+ $("v42-search").addEventListener("click",sqSearch);
+ document.querySelectorAll("[data-v42-kind]").forEach(b=>b.addEventListener("click",()=>{$("search-kind").value=b.dataset.v42Kind;$("search-kind").dispatchEvent(new Event("change",{bubbles:true}));v42SyncChips()}));
+ $("search-kind").addEventListener("change",v42SyncChips);
+ $("search-reset").addEventListener("click",v42SyncChips);
+ document.querySelectorAll("[data-v42-nav]").forEach(b=>b.addEventListener("click",ev=>{
+  const target=b.dataset.v42Nav, active=mode==="leagues"?"regular":mode==="reviews"?"all":mode;
+  if(target!==active){
+   if(!$("composer").hidden&&target!=="centers"){if(!confirm("작성 중인 모집글 등록 화면을 닫고 이동할까요?")){ev.stopImmediatePropagation();ev.preventDefault();return}closeComposer()}
+   hideAccount();v18CloseGuide();
+  }
+ },true));
+ document.querySelectorAll("[data-v42-nav]").forEach(b=>b.addEventListener("click",()=>{if(b.id!=="v42-nav-social"&&b.id!=="tab-centers")window.scrollTo({top:0,behavior:"instant"})}));
+ // Reuse existing counters, without new Firestore listeners.
+ const badge=$("v18-social-badge");
+ const observer=new MutationObserver(()=>{const nav=$("v42-nav-social");const old=nav.querySelector(".v42-nav-badge");if(old)old.remove();if(!badge.hidden&&Number(badge.textContent)>0){const n=document.createElement("span");n.className="v42-nav-badge";n.textContent=badge.textContent;nav.append(n)}});
+ observer.observe(badge,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+ // Header account label stays in sync when the profile updates.
+}
+
+v42Init();sqInit();v45Ready=true;v45Init();v35Switch();if(pendingPostTarget)void v35OpenTarget(pendingPostTarget);
+</script>
+</body>
+</html>
