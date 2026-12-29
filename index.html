@@ -2280,6 +2280,23 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
 @media(max-width:359px){#v51-quick{width:116px;right:max(6px,env(safe-area-inset-right,0px));padding:6px}.v51-toolbar{font-size:10px}}
 @media(max-height:600px){#v51-quick{bottom:calc(70px + env(safe-area-inset-bottom,0px))}#v51-quick .v51-buttons{flex-direction:row;justify-content:center}#v51-picker{bottom:6px;right:calc(100% + 6px);width:min(210px,calc(100vw - 152px));max-height:45vh}}
 
+/* V52: grip + drag feedback; the page scroll remains untouched outside the panel. */
+#v51-quick{--v52-left:env(safe-area-inset-left,0px);--v52-right:env(safe-area-inset-right,0px);--v52-top:env(safe-area-inset-top,0px);--v52-bottom:env(safe-area-inset-bottom,0px);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#v51-quick[data-v52-positioned=true]{right:auto;bottom:auto}
+#v51-quick>:not(#v51-picker){touch-action:none}
+#v51-quick .v51-toolbar{gap:2px;padding-left:0;white-space:nowrap;cursor:grab}
+#v51-quick .v51-toolbar>span:not(.v52-grip){flex:1;min-width:0;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+#v51-quick .v52-grip{width:18px;height:28px;flex:0 0 18px;border:0;padding:0;background:transparent;color:#81958a;display:grid;place-items:center;border-radius:5px;cursor:grab;touch-action:none}
+#v51-quick .v52-grip svg{width:14px;height:18px;display:block}
+#v51-quick .v52-grip:focus-visible{outline:2px solid #165d43;outline-offset:1px}
+#v51-quick .v51-iconbtn{flex:0 0 26px;width:26px}
+#v51-quick[data-v52-dragging=true]{border-color:#69a78b;box-shadow:0 9px 26px #143a3040,0 0 0 2px #bce4d2;cursor:grabbing;z-index:86}
+#v51-quick[data-v52-dragging=true] *{cursor:grabbing}
+#v51-picker{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#v51-picker[data-v52-fitted=true]{position:fixed;right:auto;bottom:auto;box-sizing:border-box;min-width:0}
+#v51-picker .v51-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 5px 4px 9px}
+#v51-picker .v52-picker-close{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;color:#60716c;background:#eef4f0;border-radius:8px;font-size:20px;line-height:1}
+
 </style>
 </head>
 <body data-v42-mode="all">
@@ -2671,7 +2688,7 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V51<br><small>© 같이 스쿼시</small></footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V52<br><small>© 같이 스쿼시</small></footer>
 </main><aside id="v51-quick" hidden aria-label="오늘 정기 모임 간편 참석"></aside><nav id="v42-bottom" class="v42-bottom" aria-label="주요 메뉴"><button type="button" id="tab-all" data-v42-nav="all" aria-label="홈" aria-current="page" aria-selected="true"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>홈</span></button><button type="button" id="tab-regular" data-v42-nav="regular" aria-label="모임" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg></span><span>모임</span></button><button type="button" id="tab-centers" data-v42-nav="centers" aria-label="센터" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>센터</span></button><button type="button" id="v42-nav-social" data-v42-nav="social" aria-label="소통" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-3a8 8 0 1 1 13.5-5Z"/><path d="M9 11h6"/></svg></span><span>소통</span></button><button type="button" id="tab-mine" data-v42-nav="mine" aria-label="내 정보" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>내 정보</span></button></nav>
 <script>
 /*
@@ -6402,7 +6419,7 @@ function v51Info(row){
 const v51Sort=(a,b)=>Number(!!v51Info(a).status)-Number(!!v51Info(b).status)||(v51Info(a).slot?.[0]??1440)-(v51Info(b).slot?.[0]??1440)||String(a.g.title||"").localeCompare(String(b.g.title||""),"ko")||a.g.id.localeCompare(b.g.id);
 function v51Account(){
  const uid=v31Uid(),day=v31DayNow();
- if(v51.uid!==uid||v51.day!==day){v51=v51Empty(uid,day);v51Markup="";$("v51-quick").replaceChildren();$("v51-picker")?.remove();$("v51-quick").hidden=true}
+ if(v51.uid!==uid||v51.day!==day){if(v52Ready)v52Finish(true);v51=v51Empty(uid,day);v51Markup="";$("v51-quick").replaceChildren();$("v51-picker")?.remove();$("v51-quick").hidden=true}
  return v51;
 }
 function v51CanShow(){return mode==="all"&&!document.hidden&&!!v31Uid()&&V51_PANELS.every(id=>$(id).hidden)&&!document.querySelector("dialog[open]")&&!document.activeElement?.matches("input,textarea,select,[contenteditable=true]")}
@@ -6421,7 +6438,7 @@ function v51Render(){
  retry.hidden=!show||(!x.error&&!x.partial&&!x.loading)||!!available.length;
  $("v51-retry-status").textContent=x.loading?"오늘 일정 확인 중…":x.partial?"일부 모임의 일정을 확인하지 못했어요.":"오늘 일정을 확인하지 못했어요.";
  $("v51-retry-btn").disabled=x.loading||x.saving;
- if(!show||!available.length){el.hidden=true;x.open=false;return}
+ if(!show||!available.length){if(v52Ready)v52Finish(true);el.hidden=true;x.open=false;return}
  const rows=[...x.rows].sort(v51Sort);
  let row=rows.find(r=>r.g.id===x.selected);
  if(!row||(v51Info(row).status==="오늘 운동 종료"&&!x.allowUnavailable)){row=available.sort(v51Sort)[0];x.selected=row.g.id;x.allowUnavailable=false;x.compact=false}
@@ -6429,7 +6446,7 @@ function v51Render(){
  if(!multi)x.open=false;
  const dis=x.loading||x.saving||x.dirty,groupName=esc(g.title||"정기 모임"),title='<span class="v51-group-name">'+groupName+'</span>',clock=info.slot?v31Clock(info.slot[0])+"–"+v31Clock(info.slot[1]):"";
  const can=!info.status;
- let html='<div class="v51-toolbar"><span>오늘 모임'+(available.length>1?' '+available.length+'개':'')+'</span><button type="button" class="v51-iconbtn" data-v51-refresh aria-label="오늘 모임 새로고침" title="새로고침" '+(dis?"disabled":"")+'>'+v51Svg("refresh")+'</button></div>';
+ let html='<div class="v51-toolbar"><button type="button" class="v52-grip" data-v52-grip aria-label="메뉴 이동: 길게 누르고 드래그하거나 방향키 사용, Home 키로 위치 초기화" title="길게 눌러 이동"><svg viewBox="0 0 14 18" aria-hidden="true" fill="currentColor"><circle cx="5" cy="4" r="1.4"/><circle cx="9" cy="4" r="1.4"/><circle cx="5" cy="9" r="1.4"/><circle cx="9" cy="9" r="1.4"/><circle cx="5" cy="14" r="1.4"/><circle cx="9" cy="14" r="1.4"/></svg></button><span>오늘 모임'+(available.length>1?' '+available.length+'개':'')+'</span><button type="button" class="v51-iconbtn" data-v51-refresh aria-label="오늘 모임 새로고침" title="새로고침" '+(dis?"disabled":"")+'>'+v51Svg("refresh")+'</button></div>';
  html+=multi?'<button type="button" class="v51-group-title" data-v51-toggle aria-expanded="'+x.open+'" aria-controls="v51-picker" title="'+groupName+'" '+(x.saving?"disabled":"")+'>'+title+'<span class="v51-chevron">'+v51Svg("down")+'</span></button>':'<div class="v51-group-title v51-single" title="'+groupName+'">'+title+'</div>';
  if(can){
   html+='<span class="v51-time">'+esc(clock)+'</span><span class="v51-count"><b>'+info.roster.yes.length+'</b>/'+g.cap+'명 참석</span>';
@@ -6438,9 +6455,9 @@ function v51Render(){
  }else{if(info.slot&&info.status==="오늘 운동 종료")html+='<span class="v51-time">'+esc(clock)+'</span><span class="v51-count"><b>'+info.roster.yes.length+'</b>/'+g.cap+'명 참석</span>';html+='<div class="v51-status"><strong>'+esc(info.status)+'</strong></div>';}
  const tail=x.saving?"저장 중…":x.loading?"새로고침 중…":x.error||x.partial?"일부 조회 실패":can&&waiting?"대기 "+(info.roster.wait.indexOf(x.uid)+1)+"번":(row.at||x.at)?new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(row.at||x.at)+" 기준":"";
  html+='<div class="v51-refresh-time" role="status">'+esc(tail)+'</div>';
- if(multi)html+='<div id="v51-picker" aria-label="내 모임 선택" '+(x.open?"":"hidden")+'><div class="v51-picker-heading">내 모임 선택</div>'+rows.map(r=>{const i=v51Info(r);return '<button type="button" class="v51-option" data-v51-select="'+esc(r.g.id)+'" aria-pressed="'+(r.g.id===g.id)+'"><b>'+esc(r.g.title||"정기 모임")+'</b><small>'+esc(i.status||(v31Clock(i.slot[0])+"–"+v31Clock(i.slot[1])+" · "+i.roster.yes.length+"/"+r.g.cap+"명 참석"))+'</small></button>'}).join("")+'</div>';
+ if(multi)html+='<div id="v51-picker" aria-label="내 모임 선택" '+(x.open?"":"hidden")+'><div class="v51-picker-heading"><span>내 모임 선택</span><button type="button" class="v52-picker-close" data-v52-close-picker aria-label="모임 선택 닫기">×</button></div>'+rows.map(r=>{const i=v51Info(r);return '<button type="button" class="v51-option" data-v51-select="'+esc(r.g.id)+'" aria-pressed="'+(r.g.id===g.id)+'"><b>'+esc(r.g.title||"정기 모임")+'</b><small>'+esc(i.status||(v31Clock(i.slot[0])+"–"+v31Clock(i.slot[1])+" · "+i.roster.yes.length+"/"+r.g.cap+"명 참석"))+'</small></button>'}).join("")+'</div>';
  if(html!==v51Markup){const focus=el.contains(document.activeElement)&&document.activeElement?.dataset?.v51Toggle!==undefined;el.innerHTML=html;v51Markup=html;if(focus)el.querySelector("[data-v51-toggle]")?.focus({preventScroll:true})}
- el.hidden=false;
+ el.hidden=false;if(v52Ready)v52RequestLayout();
 }
 async function v51Load(force=false){
  const x=v51Account();if(!x.uid||mode!=="all"||document.hidden||x.loading||x.saving||(!force&&x.at&&!x.dirty&&Date.now()-x.at<V51_TTL))return;
@@ -6507,10 +6524,159 @@ async function v51Save(type){
   throw e;
  }finally{if(x===v51){x.saving=false;v51Render()}}
 }
+// V52: local, long-press drag for the V51 quick attendance panel.
+// Coordinates are saved as fractions of the usable screen, not DB documents.
+const V52_POS_KEY="squash.quick.position.v1",V52_HOLD_MS=420,V52_SLOP=10;
+const v52Clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function v52ReadPos(){
+ try{const p=JSON.parse(localStorage.getItem(V52_POS_KEY)||"null");return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:v52Clamp(p.x,0,1),y:v52Clamp(p.y,0,1)}:null}catch(_){return null}
+}
+let v52Pos=v52ReadPos(),v52Gesture=null,v52Frame=0,v52SuppressUntil=0,v52Ready=false;
+function v52StorePos(){
+ try{if(v52Pos)localStorage.setItem(V52_POS_KEY,JSON.stringify(v52Pos));else localStorage.removeItem(V52_POS_KEY)}catch(_){}
+}
+function v52Area(el){
+ const vv=window.visualViewport,vx=vv?.offsetLeft||0,vy=vv?.offsetTop||0,
+       vw=vv?.width||document.documentElement.clientWidth||window.innerWidth,
+       vh=vv?.height||window.innerHeight;
+ const css=getComputedStyle(el),safe=k=>Math.max(0,parseFloat(css.getPropertyValue("--v52-"+k))||0);
+ const l=vx+Math.max(8,safe("left")+4),r=vx+vw-Math.max(8,safe("right")+4);
+ const baseTop=vy+Math.max(8,safe("top")+4),baseBottom=vy+vh-Math.max(8,safe("bottom")+4);
+ const head=document.querySelector("header.header")?.getBoundingClientRect(),nav=$("v42-bottom")?.getBoundingClientRect();
+ let t=head&&head.bottom>baseTop&&head.top<baseBottom?Math.max(baseTop,head.bottom+8):baseTop;
+ let b=nav&&nav.top<baseBottom&&nav.bottom>baseTop?Math.min(baseBottom,nav.top-8):baseBottom;
+ // The menu may be larger after changing groups or returning from landscape.
+ // On a very short viewport prioritize keeping its grip within the visible area.
+ const h=el.getBoundingClientRect().height;
+ if(b-t<h){t=baseTop;b=baseBottom}
+ return {l,r:Math.max(l,r),t,b:Math.max(t,b)};
+}
+function v52Bounds(el,a=v52Area(el)){
+ const rect=el.getBoundingClientRect();
+ return {l:a.l,t:a.t,r:Math.max(a.l,a.r-rect.width),b:Math.max(a.t,a.b-rect.height)};
+}
+function v52Paint(el,x,y){
+ el.dataset.v52Positioned="true";el.style.left=Math.round(x)+"px";el.style.top=Math.round(y)+"px";
+}
+function v52MoveTo(el,x,y){
+ const b=v52Bounds(el);x=v52Clamp(x,b.l,b.r);y=v52Clamp(y,b.t,b.b);
+ // If no free space exists in one dimension, retain its previous ratio.
+ v52Pos={x:b.r>b.l?(x-b.l)/(b.r-b.l):(v52Pos?.x??1),y:b.b>b.t?(y-b.t)/(b.b-b.t):(v52Pos?.y??1)};
+ v52Paint(el,x,y);
+}
+function v52PlacePicker(el){
+ const p=$("v51-picker");if(!p||p.hidden)return;
+ const a=v52Area(el),rect=el.getBoundingClientRect(),gap=8,width=a.r-a.l,height=a.b-a.t;
+ const above=Math.max(0,rect.top-gap-a.t),below=Math.max(0,a.b-rect.bottom-gap),
+       left=Math.max(0,rect.left-gap-a.l),right=Math.max(0,a.r-rect.right-gap);
+ let w=Math.min(260,width),maxH=Math.min(310,height),x,y,side;
+ // Above or below when there's room; otherwise prefer a side, including landscape.
+ if(Math.max(above,below)>=144){
+  side=above>=below?"above":"below";maxH=Math.min(maxH,Math.max(above,below));
+  x=v52Clamp(rect.right-w,a.l,a.r-w);
+ }else if(Math.max(left,right)>=120){
+  side=left>=right?"left":"right";w=Math.min(w,Math.max(left,right));
+  x=side==="left"?rect.left-gap-w:rect.right+gap;
+ }else{
+  // Tiny viewport fallback is scrollable and has its own close button.
+  side="overlay";x=v52Clamp(rect.right-w,a.l,a.r-w);
+ }
+ p.dataset.v52Fitted="true";p.style.width=Math.max(1,Math.floor(w))+"px";p.style.maxHeight=Math.max(1,Math.floor(maxH))+"px";
+ const ph=p.getBoundingClientRect().height;
+ y=side==="above"?rect.top-gap-ph:side==="below"?rect.bottom+gap:rect.top;
+ p.style.left=Math.round(v52Clamp(x,a.l,Math.max(a.l,a.r-w)))+"px";
+ p.style.top=Math.round(v52Clamp(y,a.t,Math.max(a.t,a.b-ph)))+"px";
+}
+function v52Layout(){
+ if(!v52Ready)return;
+ const el=$("v51-quick");if(el.hidden)return;
+ if(v52Pos){const b=v52Bounds(el);v52Paint(el,b.l+(b.r-b.l)*v52Pos.x,b.t+(b.b-b.t)*v52Pos.y)}
+ else{delete el.dataset.v52Positioned;el.style.removeProperty("left");el.style.removeProperty("top")}
+ v52PlacePicker(el);
+}
+function v52RequestLayout(){
+ if(!v52Ready||v52Frame)return;
+ v52Frame=requestAnimationFrame(()=>{v52Frame=0;v52Layout()});
+}
+function v52BlockClick(){v52SuppressUntil=Date.now()+1200}
+function v52Finish(cancel=false){
+ const g=v52Gesture;if(!g)return;
+ const el=$("v51-quick");v52Gesture=null;clearTimeout(g.timer);
+ if(cancel||g.active||g.moved)v52BlockClick();
+ if(g.active){
+  delete el.dataset.v52Dragging;
+  if(cancel||!g.dragged)v52Pos=g.original;else v52StorePos();
+  try{if(el.hasPointerCapture(g.id))el.releasePointerCapture(g.id)}catch(_){}
+  v52RequestLayout();
+ }
+}
+function v52Activate(g){
+ const el=$("v51-quick");
+ if(v52Gesture!==g||g.moved||el.hidden||!v51CanShow())return;
+ g.active=true;g.original=v52Pos?{...v52Pos}:null;
+ const rect=el.getBoundingClientRect();g.dx=g.x-rect.left;g.dy=g.y-rect.top;
+ // Close the picker while moving; the panel's own pointer capture survives rerenders.
+ try{el.setPointerCapture(g.id)}catch(_){}
+ v52BlockClick();el.dataset.v52Dragging="true";
+ if(v51.open){v51.open=false;v51Render()}
+ v52MoveTo(el,rect.left,rect.top);
+}
+function v52Init(el){
+ if(v52Ready)return;v52Ready=true;
+ // Capture before button handlers: a drag release must never submit RSVP or refresh.
+ document.addEventListener("pointerdown",e=>{
+  if(v52Gesture&&v52Gesture.id!==e.pointerId){v52Gesture.moved=true;v52Finish(true);return}
+  if(!v52Gesture)v52SuppressUntil=0;
+ },true);
+ el.addEventListener("pointerdown",e=>{
+  if(v52Gesture||e.isPrimary===false||e.button!==0||el.hidden||e.target.closest("#v51-picker"))return;
+  const g={id:e.pointerId,x:e.clientX,y:e.clientY,active:false,moved:false,dragged:false,timer:0};
+  v52Gesture=g;g.timer=setTimeout(()=>v52Activate(g),V52_HOLD_MS);
+ });
+ document.addEventListener("pointermove",e=>{
+  const g=v52Gesture;if(!g||g.id!==e.pointerId)return;
+  const dist=Math.hypot(e.clientX-g.x,e.clientY-g.y);
+  if(g.active){
+   if(e.cancelable)e.preventDefault();
+   if(dist>2)g.dragged=true;
+   v52MoveTo(el,e.clientX-g.dx,e.clientY-g.dy);
+  }else if(dist>V52_SLOP){
+   g.moved=true;clearTimeout(g.timer);v52BlockClick();
+  }
+ },{capture:true,passive:false});
+ document.addEventListener("pointerup",e=>{
+  const g=v52Gesture;if(!g||g.id!==e.pointerId)return;
+  if(g.active||g.moved){if(e.cancelable)e.preventDefault();v52BlockClick()}
+  v52Finish();
+ },true);
+ document.addEventListener("pointercancel",e=>{if(v52Gesture?.id===e.pointerId){v52Gesture.moved=true;v52Finish(true)}},true);
+ el.addEventListener("lostpointercapture",e=>{if(e.target===el&&v52Gesture?.id===e.pointerId&&v52Gesture.active)v52Finish(true)});
+ document.addEventListener("click",e=>{
+  if(Date.now()<v52SuppressUntil){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ el.addEventListener("contextmenu",e=>{if(!e.target.closest("#v51-picker"))e.preventDefault()});
+ // Arrow keys also move the grip. Home restores the original position.
+ el.addEventListener("keydown",e=>{
+  if(!e.target.closest("[data-v52-grip]"))return;
+  if(e.key==="Home"){e.preventDefault();v52Pos=null;v52StorePos();v52RequestLayout();return}
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;
+  e.preventDefault();const r=el.getBoundingClientRect(),step=e.shiftKey?48:16;
+  v52MoveTo(el,r.left+step*delta[0],r.top+step*delta[1]);v52StorePos();v52PlacePicker(el);
+ });
+ const update=()=>v52RequestLayout();
+ window.addEventListener("resize",update,{passive:true});
+ window.addEventListener("orientationchange",update,{passive:true});
+ window.visualViewport?.addEventListener("resize",update,{passive:true});
+ window.visualViewport?.addEventListener("scroll",update,{passive:true});
+ if(typeof ResizeObserver==="function")new ResizeObserver(update).observe(el);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)v52Finish(true);else update()});
+}
+
 function v51Init(){
- v51Ready=true;const el=$("v51-quick");
+ v51Ready=true;const el=$("v51-quick");v52Init(el);
  el.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.hasAttribute("data-v52-close-picker")){v51.open=false;v51Render();el.querySelector("[data-v51-toggle]")?.focus({preventScroll:true});return}
   if(b.hasAttribute("data-v51-refresh")){void v51Load(true);return}
   if(b.hasAttribute("data-v51-toggle")){v51.open=!v51.open;v51Render();return}
   if(b.hasAttribute("data-v51-select")){const row=v51.rows.find(r=>r.g.id===b.dataset.v51Select);if(!row)return;v51.selected=row.g.id;v51.allowUnavailable=!!v51Info(row).status;v51.open=false;v51.compact=false;v51Render();el.querySelector("[data-v51-toggle]")?.focus({preventScroll:true});return}
