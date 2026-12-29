@@ -1733,6 +1733,164 @@ input,textarea,select{max-width:100%;min-width:0}button{max-width:100%}
 .v45-prefer{margin-top:8px;width:100%;background:white;border:1px solid #cbe0d1;color:#25523b;border-radius:9px;min-height:42px;font-size:13px;font-weight:750}.v45-prefer[aria-pressed=true]{background:#195d41;border-color:#195d41;color:white}
 .v45-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 6px;background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0}.v45-cal-week{text-align:center;font-size:12px;color:#627268;font-weight:700}.v45-cal-day,.v45-cal-blank{min-width:0;min-height:43px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px 0;border:0;border-radius:8px;background:#f5f6f4;color:#58675f}.v45-cal-day:disabled{opacity:1;background:#f5f6f4;color:#637267}.v45-cal-day.today{outline:1px solid #1d6045;outline-offset:-1px}.v45-cal-day.has{background:#e1f1e6;color:#195b40;font-weight:800}.v45-cal-day small{font-size:9px}
 
+/* V46 — original SQUASH group layout. A white, flat information hierarchy:
+   list → group → schedule; all business logic / database rules remain V45. */
+#v31-panel{--g-ink:#202924;--g-muted:#65716b;--g-line:#e5e9e6;--g-tint:#eaf3ee;--g-green:#176044;color:var(--g-ink);line-height:1.5}
+#v31-panel .v31-muted{color:var(--g-muted);font-size:12px;font-weight:400}
+#v31-panel .v31-hero{padding:3px 0 10px;border:0;background:white;margin:0;box-shadow:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#v31-panel .v31-hero h1{font-size:23px;font-weight:800;margin:0;color:var(--g-ink)}
+#v31-panel #v31-new{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;padding:9px 12px;min-height:42px;white-space:nowrap}
+body[data-v42-mode=regular] #new-post{display:none!important}
+body[data-v42-mode=regular][data-v46-group-detail=true] #v42-group-nav{display:none}
+#v31-panel[data-v46-detail=true] .v31-hero,#v31-panel[data-v46-detail=true] .v31-tabs,#v31-panel[data-v46-detail=true] #v31-list,#v31-panel[data-v46-detail=true] #v31-list-note,#v31-panel[data-v46-detail=true] #v40-owner-migration{display:none!important}
+#v31-panel:has(#v31-form:not([hidden])) .v31-hero,#v31-panel:has(#v31-form:not([hidden])) #v31-content{display:none!important}
+#v31-panel #v31-form{margin-top:4px;border:0;padding:0;box-shadow:none;scroll-margin-top:78px}
+#v31-panel .v31-tabs{margin:5px 0 14px;border-color:var(--g-line);gap:7px}
+#v31-panel .v31-tabs button{min-height:44px;font-size:14px;color:var(--g-muted);font-weight:600}
+#v31-panel .v31-tabs button[aria-pressed=true]{color:var(--g-green);font-weight:800}
+#v31-panel .v31-tabs button[aria-pressed=true]:after{left:5px;right:5px;height:2px;border-radius:0;background:var(--g-green)}
+#v31-panel #v31-list-note,#v31-panel #v37-public-note{margin:8px 0 0}
+#v31-panel .v37-discovery-head h2{font-size:17px;letter-spacing:-.4px;margin:0}
+#v31-panel .v37-discovery-head button{border:0;background:#f1f4f2;padding:7px 11px;font-size:12px;min-height:36px}
+#v31-panel .v31-group-card,#v31-panel .v37-public-card,#v31-panel .v37-public-card.invite-only{width:100%;margin:0;padding:17px 0;border:0;border-bottom:1px solid var(--g-line);border-radius:0;box-shadow:none;background:#fff;color:var(--g-ink)}
+#v31-panel .v31-group-card{display:flex;align-items:flex-start;gap:13px;text-align:left;min-height:96px}
+#v31-panel .v31-group-card:active{background:#f7faf8}
+#v31-panel .v37-card-body{padding:0}
+#v31-panel .v42-group-row{gap:13px}
+#v31-panel .v42-emblem{height:58px;width:58px;border-radius:12px}
+#v31-panel .v42-group-main{min-width:0}
+#v31-panel .v42-group-main h3,#v31-panel .v31-group-card .v42-group-main>strong{font-size:18px;color:var(--g-ink);line-height:1.35;font-weight:800;margin:4px 0}
+.v46-list-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:500;color:#627168;line-height:1.35}
+.v46-kind{background:var(--g-tint);color:var(--g-green);font-weight:700;border-radius:5px;padding:3px 7px}
+.v46-kind.invitation{background:#f1edf5;color:#72538b}
+.v46-list-location{font-size:13px;color:#65716b;font-weight:500;overflow-wrap:anywhere}
+#v31-panel .v42-group-time{font-size:13px;font-weight:750;line-height:1.45;margin:5px 0;color:var(--g-green)!important}
+.v46-list-foot{display:flex;flex-wrap:wrap;gap:3px 10px;line-height:1.4;font-size:11px;color:#65716b;font-weight:500}
+.v46-chevron{margin:auto 0 auto 2px;color:#8c9990;font-size:25px;line-height:1;flex:none}
+#v31-panel .v39-owner{margin:6px 0 0;font-size:12px;gap:5px}
+#v31-panel .v39-owner strong{font-size:12px;font-weight:650}
+#v31-panel .v37-public-actions{margin:12px 0 0;gap:7px}
+#v31-panel .v37-public-actions>button:not(.text-btn){min-height:43px;border-radius:9px;flex:1;font-size:13px}
+#v31-panel .v37-request-box,#v31-panel .v37-invite-info,#v31-panel .v37-apply{border:0;background:#f4f6f5;border-radius:10px;padding:12px;box-shadow:none}
+#v31-panel .v37-public-actions .danger{min-height:43px}
+#v31-panel #v31-detail{border:0;padding:0;box-shadow:none;background:white;margin:0;overflow:visible;scroll-margin-top:75px}
+.v46-detail-nav{margin:0 0 10px}
+.v46-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:2px 6px 2px 0;font-size:14px;font-weight:700;color:var(--g-green);border:0;background:white}
+.v46-back span{font-size:29px;line-height:1;font-weight:400}
+.v46-group-head{display:flex;gap:13px;align-items:center}
+#v31-panel .v46-group-head .v42-emblem{width:66px;height:66px;border-radius:14px}
+.v46-group-heading{min-width:0;flex:1}
+#v31-panel .v46-group-heading h2{font-size:23px;color:var(--g-ink);font-weight:850;line-height:1.3;margin:5px 0;overflow-wrap:anywhere;letter-spacing:-.7px}
+.v46-group-facts{margin:17px 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.v46-group-facts>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v46-group-facts>div:first-child{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid var(--g-line)}
+.v46-group-facts span{color:var(--g-muted);font-size:12px;line-height:1.35;font-weight:500}
+.v46-group-facts b{font-weight:700;font-size:15px;overflow-wrap:anywhere;line-height:1.45;color:var(--g-ink)}
+.v46-group-facts>div:first-child b{font-size:16px;color:var(--g-green)}
+#v31-panel .v31-notice{background:#f5f6f5;border:0;margin:9px 0;padding:12px;border-radius:10px;line-height:1.55}
+.v46-group-tools{border-top:1px solid var(--g-line);border-bottom:1px solid var(--g-line);display:grid;grid-template-columns:minmax(0,1fr)minmax(0,1fr);gap:0 9px;padding:5px 0;margin:16px 0}
+#v31-panel .v46-members-btn{width:100%;display:flex;justify-content:flex-start;align-items:center;min-height:46px;border:0;border-radius:0;background:white;font-size:14px;font-weight:700;color:var(--g-ink);padding:8px 0;text-align:left;white-space:normal}
+.v46-members-btn:after{content:"›";color:#829087;font-size:21px;line-height:1;margin-left:auto;padding-right:2px}
+.v46-group-settings{display:block;min-width:0}
+.v46-group-settings>summary{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:46px;padding:8px 0;cursor:pointer;font-size:14px;font-weight:700;color:var(--g-ink);list-style:none;text-align:right}
+.v46-group-settings>summary::-webkit-details-marker,.v46-day-menu>summary::-webkit-details-marker{display:none}
+.v46-group-settings>summary:after,.v46-day-menu>summary:after{content:"⌄";font-size:15px;color:#849288;line-height:1}
+.v46-group-settings[open]>summary:after,.v46-day-menu[open]>summary:after{content:"⌃"}
+.v46-group-tools:has(.v46-group-settings[open]){grid-template-columns:1fr}
+.v46-group-tools:has(.v46-group-settings[open]) .v46-members-btn{border-bottom:1px solid var(--g-line)}
+.v46-group-settings[open]>summary{justify-content:flex-start}
+.v46-setting-body{padding:4px 0 12px}
+.v46-myname{font-size:14px;color:var(--g-muted);margin:5px 0 10px}.v46-myname b{font-weight:700;color:var(--g-ink);margin-left:5px}
+.v46-setting-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#v31-panel .v46-setting-actions button{white-space:normal;min-height:43px;font-size:13px;font-weight:650;padding:9px;background:#f5f7f5;border:0;border-radius:8px;text-align:left}
+#v31-panel .v45-manager{background:#f6f8f6;border:0;margin-top:10px;padding:10px 12px}
+#v31-panel .v45-manager summary{font-size:13px;min-height:30px;line-height:30px}
+#v31-panel #v37-requests,#v31-panel #v31-roster{border:0;border-bottom:1px solid var(--g-line);margin:0 0 15px;padding:10px 0 18px}
+#v31-panel #v31-roster h3{font-size:17px;font-weight:800;color:var(--g-ink);margin:8px 0}
+#v31-panel #v31-roster .v31-person{border:0;background:#f2f5f3;border-radius:8px;font-weight:600;font-size:14px;padding:7px 10px;min-height:34px}
+#v31-panel .v41-invite-box{padding:12px;border:0;background:#f5f7f5;border-radius:9px;margin:10px 0}
+.v46-calendar-title{display:flex;justify-content:space-between;align-items:center;margin:17px 0 8px}
+#v31-panel .v46-calendar-title h3{font-size:20px;font-weight:800;color:var(--g-ink);margin:0}
+#v31-panel .v31-month-tools{border:1px solid var(--g-line);border-radius:10px;margin:0 0 7px;grid-template-columns:42px minmax(0,1fr)42px;gap:3px;padding:1px}
+#v31-panel .v31-month-tools button{border:0;background:white;border-radius:8px;min-height:44px;padding:4px;color:var(--g-ink)}
+#v31-panel #v31-month{background:white;border:0;font-size:16px;font-weight:700;padding:6px 3px;min-height:44px;text-align:center;width:100%;min-width:0;max-width:100%}
+#v31-panel .v33-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:5px 0 0}
+#v31-panel .v33-calendar-toolbar .v31-muted{font-size:12px;flex:1;min-width:115px;margin:3px 0;line-height:1.5}
+#v31-panel #v33-past-toggle{background:#f4f6f4;border:0;border-radius:7px;font-size:12px;min-height:40px;padding:7px 9px;white-space:normal;font-weight:650;flex:none}
+#v31-panel #v31-days{display:block}
+#v31-panel .v31-day{background:#fff;border:0;border-bottom:1px solid var(--g-line);border-radius:0;margin:0;padding:17px 0;min-width:0;scroll-margin-top:78px}
+#v31-panel .v31-day.off{background:#fff;padding:10px 0}
+#v31-panel .v31-day.canceled{background:#fff}
+#v31-panel .v31-day-head{display:flex;gap:11px;align-items:center}
+.v46-date-tile{height:65px;width:49px;flex:none;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f0f2f1;color:#536159;line-height:1.12;gap:3px}
+#v31-panel .v46-date-tile small{font-size:11px;font-weight:600;color:inherit}
+#v31-panel .v46-date-tile strong{font-size:24px;font-weight:800;color:inherit;line-height:1.04}
+.v46-date-tile span{font-size:10px}
+.v46-today .v46-date-tile{background:#185f46;color:white}
+.v46-event-main{flex:1;min-width:0}
+.v46-event-top{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.v46-day-label{color:var(--g-muted);font-size:12px;font-weight:550}
+.v46-today .v46-day-label{color:var(--g-green);font-weight:750}
+.v46-time-changed{font-size:10px;font-weight:650;color:#81551a;background:#f9efdd;padding:2px 5px;border-radius:4px}
+#v31-panel .v31-day-head .v31-date{display:block}
+#v31-panel .v31-day-head .v31-date strong{font-size:18px;white-space:normal;color:var(--g-ink);font-weight:800;letter-spacing:-.6px}
+#v31-panel .v31-day.off .v46-date-tile{height:44px;width:49px;background:#f6f7f6;gap:2px}
+#v31-panel .v31-day.off .v46-date-tile small{display:none}
+#v31-panel .v31-day.off .v46-date-tile strong{font-size:17px}
+#v31-panel .v31-day.off .v31-date{display:none}
+#v31-panel .v31-day.canceled .v31-date strong{color:#a84536}
+#v31-panel .v31-day-head .v31-count{flex:none;font-size:18px;color:var(--g-green);font-weight:800;line-height:1.1;white-space:nowrap}
+#v31-panel .v31-count b{font-size:23px;letter-spacing:-.8px}
+#v31-panel .v31-count small{font-size:13px;padding-left:1px;color:var(--g-muted);font-weight:500}
+#v31-panel .v31-attendees{border:0;background:none;box-shadow:none;padding:0;margin:12px 0 0;min-width:0}
+#v31-panel .v33-attendee-section{padding:0;margin-top:7px;border:0}
+#v31-panel .v33-attendee-label{color:var(--g-muted);font-size:12px;font-weight:500;margin:0 0 6px}
+#v31-panel .v33-attendee-label strong{color:var(--g-ink);font-size:13px;font-weight:750}
+#v31-panel .v33-attendee-name{width:var(--v45-circle,58px);height:var(--v45-circle,58px);min-width:var(--v45-circle,58px);max-width:var(--v45-circle,58px);border-radius:50%;font-size:var(--v45-circle-font,15px)!important;box-sizing:border-box}
+#v31-panel .v33-attendee-name .v45-name-text{overflow-wrap:anywhere;word-break:break-all}
+#v31-panel .v33-undecided{font-size:12px;color:var(--g-muted);margin:8px 0 0}
+#v31-panel .v31-responses{gap:6px;margin-top:12px}
+#v31-panel .v31-responses button{min-height:43px;font-size:14px;font-weight:650;background:#f5f6f5;border:1px solid #e8ebe9;color:var(--g-ink);border-radius:8px}
+#v31-panel .v31-responses button[data-current=true][data-v31-rsvp=yes]{background:var(--g-green);border-color:var(--g-green);color:white}
+#v31-panel .v31-responses button[data-current=true][data-v31-rsvp=no]{background:#f9e9e8;border-color:#e4c8c5;color:#a63e36}
+#v31-panel .v31-responses button[data-current=true][data-v31-rsvp=none]{background:#e6ebe7;border-color:#ccd5ce;color:#48564d}
+.v46-day-menu{margin-top:6px;min-width:0}
+.v46-day-menu>summary{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-height:42px;list-style:none;font-size:12px;font-weight:650;color:#65716b;cursor:pointer}
+.v46-day-menu[open]>summary{color:var(--g-green)}
+.v46-day-tools{border:0;background:#f6f8f6;border-radius:9px;padding:9px 10px;margin:0 0 4px}
+#v31-panel .v46-day-tools .v34-note-actions,#v31-panel .v46-day-tools .v31-day-ops,#v31-panel .v46-day-tools .v34-att-ops{margin:0;gap:8px;justify-content:flex-start}
+#v31-panel .v46-day-tools .text-btn{font-size:13px;font-weight:650;min-height:42px;padding:5px 7px;text-align:left}
+#v31-panel .v34-day-note{padding:10px 12px;border:0;border-radius:9px;margin:11px 0 0;background:#fbf6e9}
+#v31-panel .v45-fee{border:0;border-radius:8px;background:#faf7ef;padding:8px}
+#v31-panel .v31-day-edit{gap:6px;grid-template-columns:minmax(0,1fr)minmax(0,1fr)}
+#v31-panel .v31-day-edit button{grid-column:1/-1;min-height:42px}
+#v31-panel .v31-day-edit input{width:100%;min-width:0;max-width:100%}
+@media(max-width:380px){
+ #v31-panel .v46-group-heading h2{font-size:20px}
+ #v31-panel .v46-group-head .v42-emblem{width:56px;height:56px}
+ #v31-panel .v31-day-head{gap:8px}
+ #v31-panel .v31-day-head .v31-date strong{font-size:16px}
+ #v31-panel .v31-count b{font-size:21px}
+ #v31-panel .v31-count small{font-size:12px}
+ #v31-panel .v46-date-tile{width:46px;height:61px}
+ #v31-panel .v31-tabs button{font-size:13px}
+ #v31-panel .v42-emblem{width:50px;height:50px}
+ #v31-panel .v31-group-card,#v31-panel .v42-group-row{gap:10px}
+}
+
+/* Remove repeated section title and compress the regular-only navigation. */
+body[data-v42-mode=regular] #v42-group-nav .v42-title{display:none}
+#v31-panel #v31-new{background:var(--g-green);color:white;border-color:var(--g-green)}
+#v31-panel .v31-hero{padding:3px 0 6px}
+#v31-panel .v31-hero h1{font-size:21px}
+#v31-panel .v46-group-facts{margin:12px 0 10px;gap:9px 10px}
+#v31-panel .v46-group-facts>div:first-child{padding-bottom:9px}
+#v31-panel .v46-group-tools{margin:10px 0 12px;padding:1px 0}
+#v31-panel .v46-calendar-title{margin:11px 0 8px}
+#v31-panel .v46-detail-nav{margin:0 0 3px}
+#v31-panel .v31-group-card .v39-owner span{font-size:11px;font-weight:500;background:none;padding:0;color:var(--g-muted)}
+#v31-panel .v31-group-card .v39-owner strong{font-size:12px;font-weight:650;color:var(--g-ink)}
+
 </style>
 </head>
 <body data-v42-mode="all">
@@ -1864,7 +2022,7 @@ input,textarea,select{max-width:100%;min-width:0}button{max-width:100%}
   <section class="v23-stats" aria-label="교류 통계"><div class="v23-stat"><strong id="v23-open">—</strong><span>모집 중 글</span></div><div class="v23-stat"><strong id="v23-matched">—</strong><span>매칭 확정 쌍</span></div><div class="v23-stat"><strong id="v23-completed">—</strong><span>교류 완료 쌍</span></div><div class="v23-stat-note">불러온 글 기준 · 전체 통계는 버튼으로 조회 <button type="button" id="v35-global-stats" class="text-btn">전체 통계</button></div></section>
 </details></section><section id="v45-home-card" class="v45-home-card" hidden><div class="v45-home-head"><h2 id="v45-home-name">나의 운동 일정</h2><button class="primary" type="button" id="v45-open-agenda">내 일정 ›</button></div><div id="v45-home-preview"></div><p id="v45-home-time" class="v45-muted"></p><button type="button" id="v45-prefer" class="v45-prefer" aria-pressed="false">내 센터·실력과 가까운 모집글 우선</button></section><section id="v45-agenda" hidden><div class="v45-agenda-head"><button type="button" class="secondary" id="v45-agenda-back" aria-label="홈으로">‹</button><h1>나의 운동 일정</h1></div><div id="v45-agenda-auth" hidden><p>Google 연결 후 개인 일정을 확인할 수 있어요.</p><button class="primary" type="button" id="v45-agenda-signin">Google 계정 연결</button></div><div id="v45-agenda-content"><div class="v45-agenda-controls"><label>조회 월<input type="month" id="v45-month" aria-label="조회 월"></label><button type="button" class="primary" id="v45-load">일정 확인</button></div><p class="v45-muted">한 번에 모임 3개씩 조회합니다. 같은 월은 5분간 확인 결과를 재사용합니다. 참석 신청·대기와 날짜 확정 리그 일정이 표시됩니다. 교류 매칭의 날짜 협의는 기존 모집글에서 계속 진행해 주세요.</p><p id="v45-agenda-status" role="status" class="v45-muted"></p><div id="v45-calendar" class="v45-calendar" aria-label="월간 운동 캘린더"></div><div id="v45-agenda-list"></div><div class="v45-pagination"><button id="v45-prev-groups" class="secondary" type="button" hidden>이전 모임</button><span id="v45-group-range" class="v45-muted"></span><button id="v45-next-groups" class="secondary" type="button" hidden>다음 모임</button></div></div></section><nav class="v42-home-tabs" id="v42-home-tabs" aria-label="교류 게시판"><h1 class="v42-title">교류 모집</h1><div class="v42-tabs"><button id="v42-home-all" type="button" aria-pressed="true">모집 중</button><button type="button" id="tab-reviews" role="tab" aria-selected="false" class="board-tab v33-sub-tab" aria-controls="feed">교류 후기</button></div></nav><nav id="v42-group-nav" class="v42-group-nav" aria-label="모임 메뉴" hidden><h1 class="v42-title">모임</h1><div class="v42-tabs"><button id="v42-regular-back" type="button" aria-pressed="true">정기 모임</button><button type="button" id="tab-leagues" role="tab" aria-selected="false" class="board-tab v33-sub-tab" aria-controls="v27-panel">미니 리그</button></div></nav><section id="v42-social-shell" hidden><h1 class="v42-title">소통</h1><div class="v42-social-actions"><button type="button" class="secondary" id="v18-online-toggle"><span class="v18-dot"></span> 접속자</button><button type="button" class="secondary" id="v18-social-toggle">친구 · 쪽지 <span class="v18-count" id="v18-social-badge" hidden>0</span></button></div></section>
 <section id="v31-panel" hidden aria-label="정기 모임">
- <div class="v31-hero"><div><h1>정기 모임</h1><p>운동 모임을 찾고 날짜별 참석자를 확인하세요.</p></div><button type="button" class="primary" id="v31-new">＋ 모임 만들기</button></div>
+ <div class="v31-hero"><div><h1>정기 모임</h1></div><button type="button" class="primary" id="v31-new">＋ 모임 만들기</button></div>
  <div id="v31-auth" class="panel" hidden><p>누구나 모임을 볼 수 있어요. 모임 생성·가입 요청·참석에는 Google 연결이 필요합니다.</p><button class="secondary" id="v31-signin" type="button">내 계정 연결</button></div>
  <form id="v31-form" class="panel v31-form" hidden>
   <div class="panel-header"><h2 id="v31-form-title">정기 모임 만들기</h2><button id="v31-form-close" class="text-btn" type="button">닫기 ×</button></div>
@@ -1888,15 +2046,15 @@ input,textarea,select{max-width:100%;min-width:0}button{max-width:100%}
   <div class="v31-tabs"><button type="button" class="secondary" data-v31-view="public" aria-pressed="false">모임 찾기</button><button type="button" class="secondary" data-v31-view="mine" aria-pressed="true">내 모임</button><button type="button" class="secondary v33-inbox" data-v31-view="invites" aria-pressed="false">받은 초대 <span id="v31-invite-count">0</span></button></div>
   <div id="v40-owner-migration" class="v40-migration" hidden><strong id="v40-owner-title"></strong><p id="v40-owner-names"></p><p>모임장 표시 이름만 다른 방문자에게 공개합니다. 일반 회원 명단·참석 기록·공지·모임비는 공개되지 않습니다.</p><div class="v31-actions"><button type="button" class="primary" id="v40-owner-publish">이름 일괄 등록</button><button type="button" class="secondary" id="v40-owner-retry" hidden>다시 확인</button></div><p id="v40-owner-state" aria-live="polite"></p></div>
   <p id="v31-list-note" class="v31-muted" aria-live="polite"></p><div id="v31-list"></div>
-  <section id="v37-discovery" hidden aria-label="정기 모임 찾기"><div class="v37-discovery-head"><h2>정기 모임 찾기</h2><button type="button" id="v37-public-refresh" class="secondary">새로고침</button></div><p id="v37-public-note" class="v31-muted" aria-live="polite"></p><div id="v37-public-list"></div><button type="button" id="v37-public-more" class="secondary" hidden>모임 더 보기</button></section>
+  <section id="v37-discovery" hidden aria-label="정기 모임 찾기"><div class="v37-discovery-head"><h2>운동 모임</h2><button type="button" id="v37-public-refresh" class="secondary">새로고침</button></div><p id="v37-public-note" class="v31-muted" aria-live="polite"></p><div id="v37-public-list"></div><button type="button" id="v37-public-more" class="secondary" hidden>모임 더 보기</button></section>
   <section id="v31-detail" class="panel v31-detail" hidden>
-   <div id="v31-detail-top"></div><section id="v37-requests" hidden aria-label="가입 요청 관리"></section>
+   <div class="v46-detail-nav"><button type="button" id="v46-back" class="v46-back"><span aria-hidden="true">‹</span> 모임 목록</button></div><div id="v31-detail-top"></div><section id="v37-requests" hidden aria-label="가입 요청 관리"></section>
    <section id="v31-roster" hidden><div id="v31-roster-list"></div>
     <form id="v31-invite-form" class="v41-invite-box" hidden><h3>회원 초대하기</h3><p id="v41-invite-capacity" class="v31-muted"></p><p class="v31-muted">친구가 아니어도 공개 닉네임 또는 SQ- 친구 ID로 검색하여 초대할 수 있습니다.</p><select id="v41-invite-mode" aria-label="초대 회원 검색 방식" hidden><option value="nameOrCode">공개 닉네임 · 친구 ID</option><option value="uid">회원 UID (관리자)</option></select><label class="sr-only" for="v31-invite-name">초대할 회원 검색</label><div class="v31-search"><input id="v31-invite-name" maxlength="40" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="공개 닉네임 또는 SQ- 친구 ID"><button type="submit" class="secondary">검색</button></div><p class="v31-muted" id="v41-search-status" aria-live="polite"></p><div id="v31-search-results"></div></form>
     <div id="v31-friends"></div>
    </section>
    <section id="v31-calendar" hidden>
-    <div class="v31-month-tools"><button id="v31-prev" type="button" class="secondary" aria-label="이전 달">‹</button><label class="v31-month-label"><span class="sr-only">운동 달 선택</span><input id="v31-month" type="month"></label><button id="v31-next" type="button" class="secondary" aria-label="다음 달">›</button></div>
+    <div class="v46-calendar-title"><h3>운동 일정</h3></div><div class="v31-month-tools"><button id="v31-prev" type="button" class="secondary" aria-label="이전 달">‹</button><label class="v31-month-label"><span class="sr-only">운동 달 선택</span><input id="v31-month" type="month"></label><button id="v31-next" type="button" class="secondary" aria-label="다음 달">›</button></div>
     <div class="v33-calendar-toolbar"><p id="v31-month-summary" class="v31-muted"></p><button id="v33-past-toggle" type="button" class="secondary" aria-pressed="false" hidden>지난 날짜 보기</button></div><div id="v31-days" aria-live="polite"></div>
    </section>
   </section>
@@ -2101,7 +2259,7 @@ input,textarea,select{max-width:100%;min-width:0}button{max-width:100%}
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V45<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V46<br><small>© 같이 스쿼시 · 센터·지도 자료는 각 출처 및 라이선스 적용</small></footer>
 </main><button type="button" id="new-post" disabled class="primary" aria-expanded="false" aria-controls="composer">＋ 모집글 등록</button><nav id="v42-bottom" class="v42-bottom" aria-label="주요 메뉴"><button type="button" id="tab-all" data-v42-nav="all" aria-label="홈" aria-current="page" aria-selected="true"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>홈</span></button><button type="button" id="tab-regular" data-v42-nav="regular" aria-label="모임" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg></span><span>모임</span></button><button type="button" id="tab-centers" data-v42-nav="centers" aria-label="센터" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>센터</span></button><button type="button" id="v42-nav-social" data-v42-nav="social" aria-label="소통" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-3a8 8 0 1 1 13.5-5Z"/><path d="M9 11h6"/></svg></span><span>소통</span></button><button type="button" id="tab-mine" data-v42-nav="mine" aria-label="내 정보" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>내 정보</span></button></nav>
 <script>
 /*
@@ -3879,7 +4037,7 @@ function v37RenderPublic(){
  if(!v37PublicView())return;
  const x=v37Directory,uid=v31Uid(),today=v31DayNow();
  if(!x.busy&&(!x.at||x.day!==today)){void v37Fetch(true);return}
- $("v37-public-note").textContent=x.busy&&!x.rows.length?"모임을 불러오는 중…":x.error?"모임을 불러오지 못했습니다. 새로고침을 눌러 주세요.":x.rows.length?x.rows.filter(g=>g.endDay>today).length+"개 모임 · 가입 방식 확인":"공개된 정기 모임이 없습니다.";
+ $("v37-public-note").textContent=x.busy&&!x.rows.length?"모임을 불러오는 중…":x.error?"모임을 불러오지 못했습니다. 새로고침을 눌러 주세요.":x.rows.length?x.rows.filter(g=>g.endDay>today).length+"개 모임":"공개된 정기 모임이 없습니다.";
  $("v37-public-refresh").disabled=x.busy;
  $("v37-public-more").hidden=!x.more;$("v37-public-more").disabled=x.busy;
  const previous=$("v37-apply-name"),draft=previous?.dataset.gid===v37Selected?previous.value:null;
@@ -3897,7 +4055,7 @@ function v37RenderPublic(){
    else if(inviteOnly)controls='<div class="v37-invite-info">초대 전용 모임입니다. 모임장의 초대를 받아야 가입할 수 있어요.</div>';
    else controls='<form class="v37-apply" data-gid="'+id+'"><label>모임 표시 이름<input id="v37-apply-name" data-gid="'+id+'" maxlength="40" required value="'+esc(draft??profile().name??"")+'" placeholder="닉네임 또는 이름"></label><p>이름은 모임장에게 전달되며 승인 후 모임 회원에게 보입니다.</p><button type="submit" class="primary">가입 요청 보내기</button></form>';
   }else controls='<button type="button" class="'+(inviteOnly?"secondary":"primary")+'" data-v37-select="'+id+'">'+(inviteOnly?"초대 전용 · 가입 안내":"가입 요청")+'</button>';
-  return '<article class="v37-public-card'+(inviteOnly?' invite-only':'')+'"><div class="v37-card-top"><span class="v37-access">'+(inviteOnly?"초대 전용":"공개 모집")+'</span><span class="v37-level">'+esc(g.level)+'</span></div><div class="v37-card-body"><div class="v42-group-row">'+v42Emblem(g)+'<div class="v42-group-main"><h3>'+esc(g.title)+'</h3>'+v39OwnerLabel(g.ownerName)+'<p class="v41-route-note">'+(inviteOnly?"모임장 초대 수락":"가입 신청 · 모임장 초대")+'</p><div class="v37-card-location"><small>지역 · 센터</small><strong>'+esc(g.area)+' · '+esc(g.center)+'</strong></div><div class="v37-card-time"><small>반복 요일 · 시간</small><strong>'+esc(v31DaysLabel(g))+'</strong></div><div class="v37-card-meta"><span>'+esc(v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</span><span>회차 정원 <b>'+g.cap+'명</b></span></div></div></div><div class="v37-public-actions">'+controls+(open&&!member&&!invited?'<button type="button" class="text-btn" data-v37-collapse="'+id+'">접기 ↑</button>':'')+(adminAllowed?'<button type="button" class="text-btn danger" data-v39-public-delete="'+id+'">운영자 삭제</button>':'')+'</div></div></article>';
+  return '<article class="v37-public-card'+(inviteOnly?' invite-only':'')+'"><div class="v37-card-body"><div class="v42-group-row">'+v42Emblem(g)+'<div class="v42-group-main"><div class="v46-list-meta"><span class="v46-kind'+(inviteOnly?' invitation':'')+'">'+(inviteOnly?"초대 전용":"공개 모집")+'</span><span>'+esc(g.level)+'</span></div><h3>'+esc(g.title)+'</h3><div class="v46-list-location">'+esc(g.area)+' · '+esc(g.center)+'</div><div class="v42-group-time">'+esc(v31DaysLabel(g))+'</div><div class="v46-list-foot"><span>'+esc(v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</span><span>회차 정원 '+g.cap+'명</span></div>'+v39OwnerLabel(g.ownerName)+'</div></div><div class="v37-public-actions">'+controls+(open&&!member&&!invited?'<button type="button" class="text-btn" data-v37-collapse="'+id+'">접기 ↑</button>':'')+(adminAllowed?'<button type="button" class="text-btn danger" data-v39-public-delete="'+id+'">운영자 삭제</button>':'')+'</div></div></article>';
  }).join("");
  const renderKey=html.replace(/(<input id="v37-apply-name"[^>]*? value=")[^"]*(")/g,"$1$2");
  if(renderKey!==v37ListHtml){$("v37-public-list").innerHTML=html;v37ListHtml=renderKey}
@@ -4024,7 +4182,7 @@ function v37Init(){
  $("v37-public-list").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.v39PublicDelete&&adminAllowed){const g=v37Directory.rows.find(g=>g.id===b.dataset.v39PublicDelete);if(g)action(b,()=>v39AdminDeleteGroup(g.id,g.title));return}
-  if(b.dataset.v37Own){v31View=b.dataset.v37Invited==="true"?"invites":"mine";v31Pick(b.dataset.v37Own);return}
+  if(b.dataset.v37Own){v31View=b.dataset.v37Invited==="true"?"invites":"mine";v31Pick(b.dataset.v37Own);window.scrollTo({top:0,behavior:"instant"});return}
   if(b.dataset.v37Select){v37Selected=b.dataset.v37Select;v37Request=null;v37RenderPublic();return}
   if(b.dataset.v37Collapse){v37Selected=null;v37Request=null;v37RenderPublic();return}
   if(b.dataset.v37Login){action(b,async()=>{showAccount();try{await v32ConnectGoogle()}finally{if(v31Uid()&&mode==="regular"){v31View="public";v31Render()}}});return}
@@ -4110,7 +4268,7 @@ function v34ObserveNotes(g,uid,epoch,key,a,b){
   v34Notes=new Map(rowsFrom(snap).map(n=>[n.day,n]));v34NotesReady=true;v34NotesError=false;v31RenderDays();
  },()=>{if(epoch!==v31DateEpoch)return;v34Notes.clear();v34NotesReady=false;v34NotesError=true;v31RenderDays()});
 }
-function v34NoteMarkup(g,day,exists){
+function v34NoteMarkup(g,day,exists,part="all"){
  if(day<g.startDay||day>=g.endDay)return "";
  const n=v34Notes.get(day),owner=v31Owner(g),edit=owner&&g.status==="active",active=v34NoteEdit===day;
  if(!n&&!exists&&!active)return "";
@@ -4120,6 +4278,8 @@ function v34NoteMarkup(g,day,exists){
   const vals=(label,value)=>value===null||value===""?'':'<div><small>'+label+'</small><strong>'+esc(value)+'</strong></div>';
   html='<div class="v34-day-note"><strong>📌 날짜별 안내'+(n.fee!==null?" · 모임비":"")+'</strong>'+(n.notice?'<p>'+esc(n.notice)+'</p>':"")+(n.fee!==null?'<div class="v34-fee">'+Number(n.fee).toLocaleString("ko-KR")+'원 / 1인</div>':"")+(n.account?'<div class="v34-bank-info">'+vals("은행",n.bank)+vals("계좌번호",n.account)+vals("예금주",n.holder)+v31Button("v34-copy-account","계좌번호 복사",'data-v31-date="'+day+'"','secondary')+'</div>':"")+'</div>';
  }
+ if(part==="display")return html;
+ if(part==="manage")html="";
  if(owner&&(edit||n))html+='<div class="v34-note-actions">'+(edit?v31Button("v34-note-edit",active?"안내 닫기":n?"안내 수정":"공지·모임비 등록",'data-v31-date="'+day+'"','text-btn'):"")+(n?v31Button("v34-note-delete","안내 삭제",'data-v31-date="'+day+'"','text-btn danger'):"")+'</div>';
  if(active&&edit){
   const value=v34NoteDraft||n||{notice:"",fee:null,bank:"",account:"",holder:""};
@@ -4155,6 +4315,7 @@ function v31Stop(clear=true){
  v37ClearPrivate();v37WasPublic=false;
  v31Epoch++;v31Stops.forEach(s=>s());v31Stops=[];v31Sources.clear();v31Pending.clear();v31Errors.clear();v31Session=null;v31StopDates();v31SearchEpoch++;v31SearchRows=[];v31RosterOpen=false;
  if(clear){v31Selected=null;v31Month="";v31View="mine";v33ShowPast=false;v31CloseForm()}
+ $("v31-panel").dataset.v46Detail="false";document.body.dataset.v46GroupDetail="false";
  $("v31-list").replaceChildren();$("v31-detail-top").replaceChildren();$("v31-roster-list").replaceChildren();$("v31-search-results").replaceChildren();$("v31-friends").replaceChildren();$("v31-days").replaceChildren();$("v31-detail").hidden=true;
 }
 function v31Sync(){
@@ -4197,29 +4358,33 @@ function v31Render(){
  document.querySelectorAll("[data-v31-view]").forEach(b=>{b.hidden=!account&&b.dataset.v31View!=="public";b.setAttribute("aria-pressed",String(b.dataset.v31View===v31View))});
  const discovering=v31View==="public";
  $("v37-discovery").hidden=!discovering;$("v31-list-note").hidden=discovering;$("v31-list").hidden=discovering;
- if(discovering){if(!v37WasPublic&&v37Directory.at&&Date.now()-v37Directory.at>V37_TTL)v37Invalidate();v37WasPublic=true;$("v31-detail").hidden=true;v31StopDates();v37RenderPublic();return}v37WasPublic=false;
+ if(discovering){v46DetailState(false);if(!v37WasPublic&&v37Directory.at&&Date.now()-v37Directory.at>V37_TTL)v37Invalidate();v37WasPublic=true;$("v31-detail").hidden=true;v31StopDates();v37RenderPublic();return}v37WasPublic=false;
  const rows=v31Rows().filter(g=>!blocked(g.ownerId)||v31Member(g)),uid=v31Uid();
  $("v31-invite-count").textContent=rows.filter(g=>g.status==="active"&&g.invites.includes(uid)).length;
  document.querySelectorAll("[data-v31-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v31View===v31View)));
  const list=rows.filter(g=>v31View==="mine"?v31Member(g):v31View==="invites"?g.status==="active"&&g.invites.includes(uid):false).sort((a,b)=>Number(b.status==="active")-Number(a.status==="active")||finiteMillis(b.updatedAt)-finiteMillis(a.updatedAt));
- $("v31-list-note").textContent=v31Errors.size?"일부 목록 연결 오류 · Firestore V37 규칙과 인터넷을 확인하세요.":v31Pending.size?"모임 확인 중…":(list.length?list.length+"개 모임 · 각 목록 최대 40개":"해당 모임이 없습니다.");
-  if(v31View==="mine"&&list.length&&!list.some(g=>g.id===v31Selected)){v31Selected=list[0].id;v31Month="";v33ShowPast=false;}
-  $("v31-list").innerHTML=list.map(g=>'<button class="v31-group-card" type="button" data-v31-pick="'+esc(g.id)+'" aria-pressed="'+(g.id===v31Selected)+'">'+v42Emblem(g)+'<div class="v42-group-main"><strong>'+esc(g.title)+'</strong>'+v39OwnerLabel(v31Name(g,g.ownerId))+'<small>'+esc(g.center+" · "+v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</small><small>'+esc(g.status==="closed"?"종료된 모임":g.visibility==="private"?"초대 전용":"공개 모집")+' · '+g.members.length+'명 · '+esc(g.level)+'</small><small class="v42-group-time">'+esc(v31DaysLabel(g))+'</small></div></button>').join("");
+ $("v31-list-note").textContent=v31Errors.size?"일부 모임을 불러오지 못했습니다. 연결 상태를 확인해 주세요.":v31Pending.size?"모임 확인 중…":(list.length?list.length+"개 모임":"해당 모임이 없습니다.");
+  $("v31-list").innerHTML=list.map(g=>'<button class="v31-group-card" type="button" data-v31-pick="'+esc(g.id)+'" aria-pressed="'+(g.id===v31Selected)+'">'+v42Emblem(g)+'<div class="v42-group-main"><div class="v46-list-meta"><span class="v46-kind">'+(g.status==="closed"?"종료":v31Owner(g)?"내가 운영하는 모임":v31View==="invites"?"받은 초대":"가입한 모임")+'</span><span>'+esc(g.level)+'</span></div><strong>'+esc(g.title)+'</strong><div class="v46-list-location">'+esc(g.area)+' · '+esc(g.center)+'</div><div class="v42-group-time">'+esc(v31DaysLabel(g))+'</div><div class="v46-list-foot"><span>'+g.members.length+'명 · 회차 정원 '+g.cap+'명</span><span>'+esc(g.status==="closed"?"종료":g.visibility==="private"?"초대 전용":"공개 모집")+'</span><span>'+esc(v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</span></div>'+v39OwnerLabel(v31Name(g,g.ownerId))+'</div><span class="v46-chevron" aria-hidden="true">›</span></button>').join("");
  const g=v31Group();
- if(!g||(!v31Member(g)&&!g.invites.includes(uid))){$("v31-detail").hidden=true;v31StopDates();return}
- $("v31-detail").hidden=false;
+ if(!g||!list.some(row=>row.id===g.id)||(!v31Member(g)&&!g.invites.includes(uid))){v46DetailState(false);$("v31-detail").hidden=true;v31StopDates();return}
+ v46DetailState(true);$("v31-detail").hidden=false;
  const member=v31Member(g),owner=v31Owner(g),invited=g.invites.includes(uid),active=g.status==="active",nickname=profile().name||v18Own?.name||"";
- const top=$("v31-detail-top"),managerOpen=!!top.querySelector(".v45-manager[open]"),oldName=top.querySelector("#v31-join-name")?.value;
- top.innerHTML='<div class="v31-headline"><span class="v31-chip'+(!active?' closed':'')+'">'+(active?(g.visibility==="private"?"초대 전용":"공개 모집"):"모임 종료")+'</span><span class="v31-chip">'+g.members.length+'명 · 회차 정원 '+g.cap+'명</span><span class="v31-chip">'+esc(g.level)+'</span></div><h2>'+esc(g.title)+'</h2><p class="v31-muted">'+esc(g.area+" · "+g.center+" · "+v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</p>'+(active?'<p class="v41-route-note">'+(g.visibility==="public"?"가입 요청 후 모임장 승인 또는 모임장 초대 수락":"모임장 초대 수락으로 가입")+'</p>':"")+'<p>'+esc(v31DaysLabel(g))+'</p>'+v39OwnerLabel(v31Name(g,g.ownerId))+(member?'<p class="v33-own-name">내 표시 이름 <strong>'+esc(v31Name(g,uid))+'</strong></p>':"")+(g.notice?'<div class="v31-notice"><b>모임 공지</b><div>'+esc(g.notice)+'</div></div>':"")+
- (!member&&invited&&active&&g.endDay>v31DayNow()?'<div class="v31-join"><input id="v31-join-name" maxlength="40" aria-label="모임 표시 이름" placeholder="모임 표시 이름" value="'+esc(oldName??nickname)+'">'+v31Button("join","초대 수락","", "primary")+(invited?v31Button("decline","초대 거절"):"")+'</div><p class="v31-muted">'+(g.visibility==="private"?"친구끼리라면 실명을 사용하세요. 회원과 초대받은 회원에게 이름이 보입니다.":"모임 가입 시 표시 이름은 모임 회원에게 보입니다.")+'</p>':"")+
- (member?'<div class="v31-actions">'+v31Button("roster",v31RosterOpen?"회원·초대 닫기":owner?"회원 관리 · 초대하기":"회원 보기")+(active?v31Button("rename","내 표시 이름 변경"):"")+(owner&&active?v31Button("edit","모임 설정 수정")+v31Button("v37-manage","가입 요청 관리")+v31Button("v37-publish","공개 목록 등록·갱신")+v31Button("close-group","모임 종료"):(!owner?v31Button("leave","모임 나가기"):""))+'</div>':"");
- if(member){top.insertAdjacentHTML("beforeend",v45ManagerMarkup(g));if(managerOpen&&top.querySelector(".v45-manager"))top.querySelector(".v45-manager").open=true}
+ const top=$("v31-detail-top"),same=top.dataset.gid===g.id,settingsOpen=same&&!!top.querySelector(".v46-group-settings[open]"),managerOpen=same&&!!top.querySelector(".v45-manager[open]"),oldName=same?top.querySelector("#v31-join-name")?.value:null;
+ top.dataset.gid=g.id;
+ const access=active?(g.visibility==="private"?"초대 전용":"공개 모집"):"모임 종료";
+ const manage=member?'<details class="v46-group-settings"'+(settingsOpen?' open':'')+'><summary>'+ (owner?"모임 관리":"모임 정보 · 내 설정")+'</summary><div class="v46-setting-body"><p class="v31-muted">운영 기간 '+esc(v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</p><p class="v46-myname">내 표시 이름 <b>'+esc(v31Name(g,uid))+'</b></p><div class="v46-setting-actions">'+(active?v31Button("rename","내 표시 이름 변경"):"")+(owner&&active?v31Button("edit","모임 설정 수정")+v31Button("v37-manage","가입 요청 관리")+v31Button("v37-publish","공개 목록 등록·갱신")+v31Button("close-group","모임 종료","","secondary danger"):(!owner?v31Button("leave","모임 나가기","","secondary danger"):""))+'</div>'+v45ManagerMarkup(g)+'</div></details>':"";
+ top.innerHTML='<div class="v46-group-head">'+v42Emblem(g)+'<div class="v46-group-heading"><div class="v46-list-meta"><span class="v46-kind">'+esc(access)+'</span><span>'+esc(g.level)+'</span></div><h2>'+esc(g.title)+'</h2><div class="v46-list-location">'+esc(g.area)+' · '+esc(g.center)+'</div></div></div><div class="v46-group-facts"><div><span>반복 일정</span><b>'+esc(v31DaysLabel(g))+'</b></div><div><span>모임장</span><b>'+esc(v31Name(g,g.ownerId))+'</b></div><div><span>회원 · 회차 정원</span><b>'+g.members.length+'명 · '+g.cap+'명</b></div></div>'+
+ (g.notice?'<div class="v31-notice"><b>모임 공지</b><div>'+esc(g.notice)+'</div></div>':"")+
+ (!member&&invited&&active&&g.endDay>v31DayNow()?'<div class="v46-invite"><h3>모임에 초대받았어요</h3><p class="v31-muted">운영 기간 '+esc(v31YM(g.startDay)+" ~ "+v31YM(g.endDay-1))+'</p><div class="v31-join"><input id="v31-join-name" maxlength="40" aria-label="모임 표시 이름" placeholder="모임 표시 이름" value="'+esc(oldName??nickname)+'">'+v31Button("join","초대 수락","", "primary")+v31Button("decline","초대 거절")+'</div><p class="v31-muted">'+(g.visibility==="private"?"친구끼리라면 실명을 사용하세요. 회원과 초대받은 회원에게 이름이 보입니다.":"모임 가입 시 표시 이름은 모임 회원에게 보입니다.")+'</p></div>':"")+
+ (member?'<div class="v46-group-tools">'+v31Button("roster",v31RosterOpen?"회원 목록 닫기":"회원 "+g.members.length+'명'+(owner?" · 초대":"") ,'aria-expanded="'+v31RosterOpen+'"',"v46-members-btn secondary")+manage+'</div>':"");
+ if(managerOpen&&top.querySelector(".v45-manager"))top.querySelector(".v45-manager").open=true;
  v37RenderManage(g);
  $("v31-roster").hidden=!member||!v31RosterOpen;
  $("v31-calendar").hidden=!member;
  if(member&&v31RosterOpen)v31RenderRoster(g);
  if(member){v31ClampMonth(g);v31SyncDates();v31RenderDays()}else{$("v31-days").replaceChildren();v31StopDates()}
 }
+function v46DetailState(open){$("v31-panel").dataset.v46Detail=String(open);document.body.dataset.v46GroupDetail=String(open);}
 function v31RenderRoster(g){
  const owner=v31Owner(g),active=g.status==="active",uid=v31Uid();
  $("v31-roster-list").innerHTML='<h3>그룹 회원 '+g.members.length+'명</h3><div class="v31-roster-line">'+g.members.map(u=>'<span class="v31-person">'+esc(v31Name(g,u))+(u===g.ownerId?" · 모임장":u===uid?" · 나":"")+(owner&&u!==uid&&active?v31Button("remove-member","제외",'data-v31-user="'+esc(u)+'"',"text-btn"):"")+'</span>').join("")+'</div>'+
@@ -4244,6 +4409,7 @@ function v31RenderDays(){
  $("v31-prev").disabled=v31Month<=min;$("v31-next").disabled=v31Month>=max;
  if(!v31DatesReady){$("v33-past-toggle").hidden=true;$("v31-month-summary").textContent=v31DatesError||"이 달의 참석 현황 불러오는 중…";$("v31-days").replaceChildren();return}
  v34CaptureNoteDraft($("v31-days").querySelector(".v34-note-form"));
+ const openDays=new Set(Array.from($("v31-days").querySelectorAll(".v46-day-menu[open]")).map(el=>Number(el.dataset.day)));
  const start=v31MonthDay(v31Month),end=v31MonthDay(v31Shift(v31Month,1)),today=v31DayNow(),rows=[];let total=0,me=0,past=0,upcoming=0;
  for(let day=start;day<end;day++){
   const r=v31DayRows.get(day),slot=v31Effective(g,day,r),exists=!!slot,valid=exists&&!r?.cancelled;
@@ -4255,14 +4421,16 @@ function v31RenderDays(){
   const date=v31D(day),dayLabel=(date.getUTCMonth()+1)+"/"+date.getUTCDate()+" ("+V31_LABELS[v31DayOf(day)]+")",tag=exists?(r?.cancelled?"휴회":v31Clock(slot[0])+"~"+v31Clock(slot[1])):"운동 일정 없음";
   const maxName=Math.max(1,...g.members.map(u=>Array.from(v31Name(g,u)).length));const diameter=maxName<=4?58:maxName<=8?72:maxName<=16?88:maxName<=28?106:132;const font=maxName<=4?15:maxName<=8?14:maxName<=28?13:12;const nameList=(users,t)=>users.map(u=>'<span class="v33-attendee-name '+t+(u===uid?" v42-self":"")+'">'+'<span class="v45-name-text">'+esc(v31Name(g,u))+'</span>'+(u===uid?'<small>나</small>':"")+'</span>').join("");
    const section=(title,users,t)=>'<div class="v33-attendee-section"><div class="v33-attendee-label">'+title+' <strong>'+users.length+'명</strong></div><div class="v33-attendee-names" style="--v45-circle:'+diameter+'px;--v45-circle-font:'+font+'px">'+(nameList(users,t)||'<span class="v31-muted">아직 없음</span>')+'</div></div>';
-  rows.push('<article class="v31-day'+(!exists?' off':r?.cancelled?' canceled':'')+'" data-v31-day="'+day+'"><div class="v31-day-head"><div class="v31-date"><strong>'+dayLabel+'</strong><small>'+esc(tag)+(r&&exists&&!r.cancelled&&!v31Same(slot,g.week[v31DayOf(day)])?' · 개별 시간':'')+'</small></div>'+(exists&&!r?.cancelled?'<span class="v31-count">'+roster.yes.length+'/'+g.cap+'명</span>':"")+'</div>'+
+  const dateTools=v34NoteMarkup(g,day,exists,"manage")+v45FeeMarkup(g,day)+v34AttendanceMarkup(g,day,r)+
+  (canEdit?'<div class="v31-day-ops">'+v31Button("day-edit",exists?(r?.cancelled?"운동 재개":"시간 변경"):"운동 추가",'data-v31-date="'+day+'"',"text-btn")+(exists&&!r?.cancelled?v31Button("day-cancel","휴회",'data-v31-date="'+day+'"',"text-btn danger"):"")+'</div>':"")+
+  (canEdit&&v31DayEditing===day?'<form class="v31-day-edit" data-v31-date="'+day+'"><label>시작 시간<input name="start" type="time" required aria-label="시작 시간" value="'+v31Clock(slot?.[0]??600)+'"></label><label>종료 시간<input name="end" type="time" required aria-label="종료 시간" value="'+v31Clock(slot?.[1]??720)+'"></label><button type="submit" class="primary">저장</button></form>':"");
+  rows.push('<article class="v31-day'+(!exists?' off':r?.cancelled?' canceled':'')+(day===today?' v46-today':'')+'" data-v31-day="'+day+'"><div class="v31-day-head"><div class="v46-date-tile" aria-label="'+esc(dayLabel)+'"><small>'+ (date.getUTCMonth()+1)+'월</small><strong>'+date.getUTCDate()+'</strong><span>'+V31_LABELS[v31DayOf(day)]+'요일</span></div><div class="v46-event-main"><div class="v46-event-top"><span class="v46-day-label">'+(!exists?(day===today?"오늘 · 운동 없음":"운동 없음"):r?.cancelled?(day===today?"오늘 · 휴회":"휴회"):day===today?"오늘":day<today?"지난 일정":"운동 예정")+'</span>'+(r&&exists&&!r.cancelled&&!v31Same(slot,g.week[v31DayOf(day)])?'<span class="v46-time-changed">시간 변경</span>':"")+'</div><div class="v31-date"><strong>'+esc(tag)+'</strong></div></div>'+(exists&&!r?.cancelled?'<span class="v31-count"><b>'+roster.yes.length+'</b><small>/'+g.cap+'명</small></span>':"")+'</div>'+
    (exists?'<div class="v31-attendees">'+(r?.cancelled?'<b>휴회 · 기존 응답 유지</b>':section("참석 예정",roster.yes,"yes")+(roster.wait.length?section("대기",roster.wait,"wait"):"")+(roster.no.length?section("불참",roster.no,"no"):"")+(g.members.length-roster.yes.length-roster.wait.length-roster.no.length>0?'<div class="v33-undecided">미정 '+(g.members.length-roster.yes.length-roster.wait.length-roster.no.length)+'명</div>':""))+'</div>':"")+
   (canRespond?'<div class="v31-responses">'+[["yes",roster.wait.includes(uid)?"대기 "+(roster.wait.indexOf(uid)+1)+"번":"참석"],["no","불참"],["none","미정"]].map(([k,label])=>'<button type="button" class="secondary" data-v31-rsvp="'+k+'" data-v31-date="'+day+'" data-current="'+(k===my)+'" aria-pressed="'+(k===my)+'">'+label+'</button>').join("")+'</div>':exists&&!r?.cancelled?'<div class="v31-muted">'+(g.status==="closed"?"모임 종료":"응답 마감")+' · 내 응답 '+(my==="yes"?(roster.wait.includes(uid)?"대기":"참석"):my==="no"?"불참":"미정")+'</div>':"")+
-  v34NoteMarkup(g,day,exists)+v45FeeMarkup(g,day)+v34AttendanceMarkup(g,day,r)+
-  (canEdit?'<div class="v31-day-ops">'+v31Button("day-edit",exists?(r?.cancelled?"운동 재개":"시간 변경"):"운동 추가",'data-v31-date="'+day+'"',"text-btn")+(exists&&!r?.cancelled?v31Button("day-cancel","휴회",'data-v31-date="'+day+'"',"text-btn danger"):"")+'</div>':"")+
-  (canEdit&&v31DayEditing===day?'<form class="v31-day-edit" data-v31-date="'+day+'"><label>시작 시간<input name="start" type="time" required aria-label="시작 시간" value="'+v31Clock(slot?.[0]??600)+'"></label><label>종료 시간<input name="end" type="time" required aria-label="종료 시간" value="'+v31Clock(slot?.[1]??720)+'"></label><button type="submit" class="primary">저장</button></form>':"")+'</article>');
+  v34NoteMarkup(g,day,exists,"display")+
+  (dateTools?'<details class="v46-day-menu" data-day="'+day+'"'+(openDays.has(day)||v31DayEditing===day||v34NoteEdit===day||v45Fee?.day===day||v34Sheet?.day===day?' open':'')+'><summary>'+(!exists&&canEdit?"운동 추가 · 일정 관리":"일정 관리")+'</summary><div class="v46-day-tools">'+dateTools+'</div></details>':"")+'</article>');
  }
- $("v31-month-summary").textContent="남은 운동 "+upcoming+"회 · 이 달 내 참석 신청 "+me+"회 / 총 "+total+"회"+(v34NotesError?" · 안내 조회 실패":"");
+ $("v31-month-summary").textContent="남은 운동 "+upcoming+"회 · 내 참석 신청 "+me+"회 / 총 "+total+"회"+(v34NotesError?" · 안내 조회 실패":"");
   const toggle=$("v33-past-toggle");toggle.hidden=past===0;toggle.textContent=v33ShowPast?"지난 날짜 숨기기":"지난 날짜 "+past+"일 보기";toggle.setAttribute("aria-pressed",String(v33ShowPast));
  // Preserve edits in the one open exception form during snapshots.
  const prev=$("v31-days").querySelector(".v31-day-edit"),draft=prev&&{day:prev.dataset.v31Date,start:prev.elements.start.value,end:prev.elements.end.value};
@@ -4281,7 +4449,7 @@ function v31OpenForm(g=null){
  $("v31-end").min=g?end:start;
  $("v31-form-note").textContent=g?"기존 응답과 출석 기록은 보존됩니다. 새 요일·시간은 기록이 없는 날짜에 적용됩니다. 가입 방식 변경 시 기존 회원과 초대는 유지되며 기본 일정과 모임장 표시 이름은 공개 목록에 반영됩니다.":"기본 모임 정보와 모임장 표시 이름은 모든 방문자에게 공개됩니다. 초대 전용은 초대를 받아야 가입할 수 있고 공개 모집은 가입 요청 후 모임장 승인 또는 모임장 초대 수락으로 가입됩니다. 두 경로 모두 Google 연결이 필요합니다. 최대 36개월·그룹 회원 및 대기 초대 합계 40명.";
  $("v31-week").innerHTML=V31_ORDER.map(i=>{let s=g?g.week[i]:([1,2,4].includes(i)?[600,720]:null);return '<div class="v31-week-row"><label class="v36-day-choice"><input type="checkbox" aria-label="'+V31_LABELS[i]+'요일 운동" data-v31-week="'+i+'" '+(s?"checked":"")+'>'+V31_LABELS[i]+'</label><div class="v36-time-cell"><span class="v36-clock-caption" aria-hidden="true">시작</span><input type="time" aria-label="'+V31_LABELS[i]+'요일 시작" id="v31-start-'+i+'" value="'+v31Clock(s?.[0]??600)+'" '+(!s?"disabled":"")+'></div><span class="v36-time-separator" aria-hidden="true">~</span><div class="v36-time-cell"><span class="v36-clock-caption" aria-hidden="true">종료</span><input type="time" aria-label="'+V31_LABELS[i]+'요일 종료" id="v31-end-'+i+'" value="'+v31Clock(s?.[1]??720)+'" '+(!s?"disabled":"")+'></div></div>'}).join("");
- $("v31-form").hidden=false;$("v31-form").scrollIntoView({behavior:"smooth",block:"start"});
+ $("v31-form").hidden=false;window.scrollTo({top:0,behavior:"instant"});
 }
 function v31FormData(){
  const data={title:clean($("v31-title").value,40),area:clean($("v31-area").value,60),center:clean($("v31-center").value,80),level:$("v31-level").value,cap:Number($("v31-cap").value),notice:clean($("v31-notice").value,300),week:Object.fromEntries(Array.from({length:7},(_,i)=>[String(i),null])),startDay:v31MonthDay($("v31-start").value),endDay:v31MonthDay(v31Shift($("v31-end").value,1))};
@@ -4408,7 +4576,7 @@ function v31Init(){
  $("v34-attendance-groups").addEventListener("click",()=>v42GoGroups("mine"));
  $("v34-attendance-refresh").addEventListener("click",()=>{v34ResetCount();v34RenderCount()});
  $("v31-cap").replaceChildren(...Array.from({length:39},(_,i)=>new Option(String(i+2)+"명",String(i+2))));
- $("tab-regular").addEventListener("click",()=>{if(mode!=="regular"){v31View="public";v31Selected=null;setMode("regular")}window.scrollTo({top:0,behavior:"instant"})});$("v31-new").addEventListener("click",()=>v31OpenForm());$("v31-signin").addEventListener("click",()=>showAccount());$("v31-form-close").addEventListener("click",v31CloseForm);
+ $("tab-regular").addEventListener("click",()=>{if(mode!=="regular"){v31View="public";v31Selected=null;setMode("regular")}else if(v31Selected){v31Pick(null)}window.scrollTo({top:0,behavior:"instant"})});$("v31-new").addEventListener("click",()=>v31OpenForm());$("v46-back").addEventListener("click",()=>{v31Pick(null);window.scrollTo({top:0,behavior:"instant"})});$("v31-signin").addEventListener("click",()=>showAccount());$("v31-form-close").addEventListener("click",v31CloseForm);
  $("v31-week").addEventListener("change",e=>{const el=e.target;if(!el.matches("[data-v31-week]"))return;for(const k of ["start","end"])$("v31-"+k+"-"+el.dataset.v31Week).disabled=!el.checked});
  $("v31-start").addEventListener("change",()=>{if(!v31Editing){$("v31-end").min=$("v31-start").value;if($("v31-end").value<$("v31-start").value)$("v31-end").value=$("v31-start").value}});
  $("v31-form").addEventListener("submit",e=>{e.preventDefault();action($("v31-submit"),v31SaveForm)});
@@ -4416,7 +4584,7 @@ function v31Init(){
  $("v31-invite-form").addEventListener("submit",e=>{e.preventDefault();action(e.target.querySelector("button"),v31Search)});
  $("v31-content").addEventListener("click",e=>{
   const view=e.target.closest("[data-v31-view]");if(view){v31View=view.dataset.v31View;if(v31View!=="public"&&!v31Uid())v31View="public";v31Pick(null);return}
-  const p=e.target.closest("[data-v31-pick]");if(p){v31Pick(p.dataset.v31Pick);requestAnimationFrame(()=>{if(!$("v31-detail").hidden)$("v31-detail").scrollIntoView({behavior:"smooth",block:"start"})});return}
+  const p=e.target.closest("[data-v31-pick]");if(p){v31Pick(p.dataset.v31Pick);requestAnimationFrame(()=>{if(!$("v31-detail").hidden)window.scrollTo({top:0,behavior:"instant"})});return}
   const r=e.target.closest("[data-v31-rsvp]");if(r){action(r,()=>v31SetResponse(Number(r.dataset.v31Date),r.dataset.v31Rsvp));return}
   const b=e.target.closest("[data-v31-op]");if(!b)return;const op=b.dataset.v31Op,g=v31Group();
   if(op==="v34-attendance"||op==="v34-att-reload"){action(b,()=>v34LoadAttendance(Number(b.dataset.v31Date),op==="v34-att-reload"));return}
