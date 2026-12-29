@@ -2299,6 +2299,23 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
 
 #v51-quick .v53-fold{display:block;width:100%;min-height:32px;padding:3px 0;color:#60716c;background:transparent;font-size:11px;font-weight:650;border-radius:8px}
 #v51-quick .v53-fold:focus-visible{outline:2px solid #165d43}
+/* V54 market: one compact photo, quiet list, existing green system. */
+.v42-bottom{grid-template-columns:repeat(6,minmax(0,1fr))}
+.v42-bottom .v42-nav-icon{max-width:100%}
+@media(max-width:360px){.v42-bottom{padding-left:4px;padding-right:4px}.v42-bottom button{font-size:11px}.v42-bottom .v42-nav-icon{width:37px}}
+#m54-dialog[hidden],#v54-market [hidden],#m54-dialog [hidden]{display:none!important}
+#v54-market{padding:4px 0 14px;color:var(--ink)}
+.m54-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 14px}.m54-head h1{font-size:24px;font-weight:800;letter-spacing:-.05em;margin:0}.m54-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.m54-head button{white-space:nowrap;flex-shrink:0}
+.m54-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}.m54-tabs button{flex:1;min-width:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:13px;font-weight:650;padding:10px 2px;min-height:44px;white-space:nowrap;border-bottom:2px solid transparent}.m54-tabs button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green);font-weight:850}
+.m54-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,29%);gap:8px}.m54-search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px;min-width:0;background:white}.m54-search .sq-icon{width:18px;height:18px;flex:0 0 18px;color:var(--muted)}#m54-search{border:0;background:none;padding:8px 0;min-width:0;width:100%;min-height:44px;font-size:16px}#m54-category{min-width:0;width:100%;font-size:14px;padding:6px}
+.m54-tools{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:9px 0 1px}.m54-tools small{font-size:12px;color:var(--muted)}.m54-tools button{flex-shrink:0;font-size:12px;color:var(--green)}
+.m54-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;align-items:start}.m54-row.no-photo{grid-template-columns:minmax(0,1fr) auto}.m54-thumb{width:88px;height:88px;border:0;border-radius:9px;background:#f0f3f1;color:var(--muted);padding:0;display:grid;place-items:center;overflow:hidden;font-size:11px}.m54-thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#f5f6f4}.m54-row-main{min-width:0}.m54-row-title{text-align:left;display:block;font-size:16px;font-weight:750;color:var(--ink);padding:0;border:0;background:none;min-height:30px;line-height:1.35;overflow-wrap:anywhere;width:100%}.m54-row-main small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:3px 0}.m54-price{font-size:18px;font-weight:850;margin-top:4px;display:block;font-variant-numeric:tabular-nums}.m54-tag{font-size:11px;font-weight:700;display:inline-block;border-radius:5px;padding:3px 6px;background:#e8f2ed;color:var(--green);margin-right:5px}.m54-tag.reserved{background:#fff2dc;color:#805015}.m54-tag.sold,.m54-tag.expired{background:#eff0ef;color:#606865}.m54-heart{padding:2px 0;border:0;min-width:36px;min-height:40px;background:none;color:#728278;font-size:23px;line-height:1}.m54-heart[aria-pressed=true]{color:#be4054}
+.m54-empty{padding:45px 12px;text-align:center;font-size:14px;color:var(--muted);background:#fafbf9;border-radius:12px;margin:12px 0}.m54-help{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted);background:white}.m54-help summary{color:var(--ink);font-weight:700}.m54-help p{line-height:1.6;margin:10px 0 0}#m54-more{width:100%;margin:14px 0 0}#m54-owner-tools,.m54-admin-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#m54-owner-tools button{flex:1;min-width:128px;font-size:13px}
+.m54-dialog{border:1px solid var(--line);border-radius:18px;padding:16px;width:min(94vw,520px);max-width:calc(100vw - 18px);max-height:86vh;max-height:86dvh;box-sizing:border-box;color:var(--ink);overflow:auto;box-shadow:0 20px 80px #142a2333}.m54-dialog::backdrop{background:#12251c88}.m54-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}.m54-dialog-head h2{font-size:19px;margin:0}.m54-dialog form{display:grid;gap:13px}.m54-dialog label{display:grid;gap:6px;font-size:13px;font-weight:700;min-width:0}.m54-dialog input,.m54-dialog select,.m54-dialog textarea{width:100%;min-width:0;box-sizing:border-box;font-size:16px}.m54-dialog input[type=file]{font-size:13px;overflow:hidden;max-width:100%}.m54-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m54-upload{padding:12px;background:#f4f7f5;border-radius:9px}.m54-upload small{font-weight:400;color:var(--muted)}#m54-preview{display:flex;align-items:center;gap:10px}#m54-preview-img{width:90px;height:90px;border-radius:8px;object-fit:contain;background:#eef2ef}#m54-form-status{font-size:12px;color:var(--muted);margin:0}#m54-submit{width:100%;min-height:47px}
+.m54-detail-image{display:grid;place-items:center;width:100%;height:min(45vh,310px);border-radius:12px;overflow:hidden;background:#f1f4f2;color:var(--muted);border:0;margin-bottom:15px}.m54-detail-image img{width:100%;height:100%;object-fit:contain}.m54-detail-title{font-size:21px;font-weight:850;margin:6px 0}.m54-detail-meta{font-size:13px;color:var(--muted);line-height:1.5}.m54-detail-price{font-size:24px;font-weight:850;margin:8px 0 14px}.m54-detail-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:15px;margin:15px 0}.m54-detail-actions{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.m54-detail-actions button{flex:1;min-width:92px;min-height:43px;font-size:13px}.m54-report{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.m54-report button{margin:6px 5px 0 0;font-size:12px}
+
+#m54-profile{width:100%;margin:8px 0 12px;text-align:left;min-height:44px;color:var(--green);font-size:14px;font-weight:700}
+
 </style>
 </head>
 <body data-v42-mode="all">
@@ -2647,6 +2664,18 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
 </section>
 <datalist id="center-options"></datalist>
 
+<section id="v54-market" hidden aria-label="스쿼시 중고 마켓">
+  <div class="m54-head"><div><h1>스쿼시 마켓</h1><p>스쿼시 용품을 동호인과 거래해요.</p></div><button id="m54-create" type="button" class="primary">＋ 판매글</button></div>
+  <nav class="m54-tabs" aria-label="마켓 메뉴"><button data-m54-view="live" aria-pressed="true" type="button">판매 중</button><button data-m54-view="sold" aria-pressed="false" type="button">거래 완료</button><button data-m54-view="mine" aria-pressed="false" type="button">내 판매</button><button data-m54-view="saved" aria-pressed="false" type="button">관심</button></nav>
+  <div class="m54-filters"><label class="m54-search"><svg class="sq-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg><input id="m54-search" type="search" maxlength="80" placeholder="상품명 · 지역 검색" aria-label="상품 검색"></label><select id="m54-category" aria-label="용품 종류"><option value="">전체 용품</option><option>라켓</option><option>운동화</option><option>가방</option><option>의류</option><option>기타</option></select></div>
+  <div class="m54-tools"><small id="m54-status" role="status"></small><button id="m54-refresh" class="text-btn" type="button">↻ 새로고침</button></div>
+  <div id="m54-list"></div>
+  <button id="m54-more" type="button" class="secondary" hidden>상품 더 보기</button>
+  <div id="m54-owner-tools" hidden><button id="m54-my-history" class="secondary" type="button">내 판매 완료 기록</button><button id="m54-notes" class="secondary" type="button">거래 문의 · 친구 쪽지</button></div>
+  <details class="m54-help"><summary>거래 이용 안내</summary><p>직접 거래 전 물품과 상태를 확인하세요. 사이트에서는 결제·배송을 대행하지 않습니다. 공개 글이나 사진에 전화번호, 계좌번호, 주소 등 개인정보를 올리지 마세요. 추가 사진이나 연락처는 상대방과 협의해 주세요. 쪽지는 상대의 친구 수락 후 이용할 수 있습니다.</p><p>판매 기간 30일 · 판매 중/예약 중 합계 5개 · 대표 사진 1장(40KiB 이내). 완료 표시는 판매자가 직접 하며 거래를 플랫폼에서 검증하지 않습니다.</p></details>
+  <details id="m54-admin" hidden class="m54-help"><summary>운영자 마켓 관리</summary><div class="m54-admin-buttons"><button id="m54-reports" class="secondary" type="button">신고 조회</button><button id="m54-clean" class="secondary" type="button">7일 지난 완료 사진 정리</button></div><p id="m54-admin-status" role="status">직접 실행할 때만 조회·삭제합니다.</p><div id="m54-report-list"></div></details>
+</section>
+
   <section id="search-panel" class="search-panel" aria-label="모집글 검색"><div class="v42-filter-row" role="group" aria-label="모집 유형"><button type="button" class="v42-chip" data-v42-kind="" aria-pressed="true">전체</button><button type="button" class="v42-chip" data-v42-kind="같이 운동해요" aria-pressed="false">같이 운동</button><button type="button" class="v42-chip" data-v42-kind="교류전" aria-pressed="false">교류전</button><button type="button" class="v42-chip" data-v42-kind="센터 초대" aria-pressed="false">센터 초대</button><button type="button" class="v42-chip" data-v42-kind="게스트 모집" aria-pressed="false">게스트</button><button type="button" class="v42-chip" data-v42-kind="대회 카풀" aria-pressed="false">카풀</button><button type="button" class="v42-chip" data-v42-kind="대회 참가자 모집" aria-pressed="false">대회</button></div>
     <button id="sq-query" type="button" hidden aria-label="적용된 검색 조건 해제"></button>
     <div class="v42-search-control" id="v42-search-control" hidden><div class="search-line"><input id="search-input" type="search" maxlength="100" aria-label="모집글 검색" placeholder="지역, 시간, 센터, 대회명 검색"><button id="search-reset" class="secondary" type="button">초기화</button></div>
@@ -2666,6 +2695,7 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
     <button type="button" class="text-btn" id="v34-passport-toggle" aria-expanded="false" aria-controls="v34-passport-detail">방문 기록 보기 ↓</button>
    </section>
   </div>
+  <button type="button" class="secondary" id="m54-profile">내 중고 마켓 · 판매 완료 기록 →</button>
   <div id="v34-passport-detail" hidden>
   <section class="passport" aria-label="내 코트 방문 기록">
     <div class="passport-top">
@@ -2690,8 +2720,8 @@ body:is([data-v42-mode=all],[data-v42-mode=reviews]) #feed-title{position:absolu
   <section class="feed" id="feed" aria-label="전체 모집글"><div class="empty">모집글을 불러오는 중입니다.</div></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more-posts" class="secondary" type="button">모집글 더 보기</button></div>
   <noscript><p>모집글 등록 및 댓글 기능은 JavaScript가 필요합니다.</p></noscript>
-  <footer class="footer">같이 스쿼시 · 교류 매칭 · V53<br><small>© 같이 스쿼시</small></footer>
-</main><aside id="v51-quick" hidden aria-label="오늘 정기 모임 간편 참석"></aside><nav id="v42-bottom" class="v42-bottom" aria-label="주요 메뉴"><button type="button" id="tab-all" data-v42-nav="all" aria-label="홈" aria-current="page" aria-selected="true"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>홈</span></button><button type="button" id="tab-regular" data-v42-nav="regular" aria-label="모임" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg></span><span>모임</span></button><button type="button" id="tab-centers" data-v42-nav="centers" aria-label="센터" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>센터</span></button><button type="button" id="v42-nav-social" data-v42-nav="social" aria-label="소통" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-3a8 8 0 1 1 13.5-5Z"/><path d="M9 11h6"/></svg></span><span>소통</span></button><button type="button" id="tab-mine" data-v42-nav="mine" aria-label="내 정보" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>내 정보</span></button></nav>
+  <footer class="footer">같이 스쿼시 · 교류 매칭 · V54<br><small>© 같이 스쿼시</small></footer>
+</main><aside id="v51-quick" hidden aria-label="오늘 정기 모임 간편 참석"></aside><nav id="v42-bottom" class="v42-bottom" aria-label="주요 메뉴"><button type="button" id="tab-all" data-v42-nav="all" aria-label="홈" aria-current="page" aria-selected="true"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>홈</span></button><button type="button" id="tab-regular" data-v42-nav="regular" aria-label="모임" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg></span><span>모임</span></button><button type="button" id="tab-centers" data-v42-nav="centers" aria-label="센터" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>센터</span></button><button type="button" id="tab-market" data-v42-nav="market" aria-label="마켓" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>마켓</span></button><button type="button" id="v42-nav-social" data-v42-nav="social" aria-label="소통" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-3a8 8 0 1 1 13.5-5Z"/><path d="M9 11h6"/></svg></span><span>소통</span></button><button type="button" id="tab-mine" data-v42-nav="mine" aria-label="내 정보" aria-current="false" aria-selected="false"><span class="v42-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>내 정보</span></button></nav>
 <script>
 /*
 BSD 2-Clause License
@@ -2770,6 +2800,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  <p class="v19-share-help">공유 앱에 따라 미리보기는 다르게 표시됩니다. 이미지로 보낼 때는 클릭 가능한 글 링크도 함께 보내 주세요.</p>
  <p id="v19-share-status" role="status"></p>
 </dialog>
+
+<dialog id="m54-dialog" class="m54-dialog" aria-labelledby="m54-dialog-title"><div class="m54-dialog-head"><h2 id="m54-dialog-title">상품</h2><button type="button" class="text-btn" id="m54-close" aria-label="닫기">닫기 ×</button></div><div id="m54-detail" hidden></div>
+<form id="m54-form" hidden>
+  <label>상품명<input id="m54-title" required maxlength="80" placeholder="예: 테크니화이버 라켓 125g"></label>
+  <div class="m54-form-grid"><label>용품 종류<select id="m54-kind"><option>라켓</option><option>운동화</option><option>가방</option><option>의류</option><option>기타</option></select></label><label>가격 (원)<input id="m54-price" type="number" inputmode="numeric" min="0" max="10000000" step="1" required placeholder="0 = 나눔"></label></div>
+  <label>거래 지역<input id="m54-area" required maxlength="60" placeholder="예: 경기 부천"></label>
+  <label>상품 상태 · 설명<textarea id="m54-note" maxlength="600" rows="4" placeholder="사용 기간, 상태, 거래 방식 등"></textarea></label>
+  <label class="m54-upload">대표 사진 (선택 · 1장)<input id="m54-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif"><small>휴대폰에서 자동 축소·압축합니다. 원본은 저장하지 않습니다.</small></label>
+  <div id="m54-preview" hidden><img id="m54-preview-img" alt="대표 사진 미리보기"><button id="m54-remove-photo" type="button" class="secondary">사진 제거</button></div>
+  <p id="m54-form-status" role="status"></p><button id="m54-submit" type="submit" class="primary">판매글 등록</button>
+</form></dialog>
 
 <script type="module">
 
@@ -3712,14 +3753,15 @@ function setMode(value,filter="all"){
  if(value!=="centers")closeMapExpanded();
  if(mode!==value)sqCloseFind();
  mode=value;activityFilter=filter;v42Layout();$("v31-panel").hidden=mode!=="regular";$("tab-regular").setAttribute("aria-selected",String(mode==="regular"));$("v27-panel").hidden=mode!=="leagues";$("tab-leagues").setAttribute("aria-selected",String(mode==="leagues"));$("activity-summary").hidden=mode!=="mine";$("v18-activity").hidden=mode!=="mine";$("search-panel").hidden=mode!=="all";
- $("centers-panel").hidden=mode!=="centers";$("feed-heading").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda";$("storage-note").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda";$("feed").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda";
- if(mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda")$("more-wrap").hidden=true;
- if((mode==="leagues"||mode==="regular")&&!$("composer").hidden)closeComposer();
+ $("centers-panel").hidden=mode!=="centers";$("feed-heading").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda"||mode==="market";$("storage-note").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda"||mode==="market";$("feed").hidden=mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda"||mode==="market";
+ if(mode==="centers"||mode==="leagues"||mode==="regular"||mode==="social"||mode==="agenda"||mode==="market")$("more-wrap").hidden=true;
+ if((mode==="leagues"||mode==="regular"||mode==="market")&&!$("composer").hidden)closeComposer();
  $("tab-centers").setAttribute("aria-selected",String(mode==="centers"));
  syncPassport();if(mode==="mine")v18RenderActivity();
  $("tab-all").setAttribute("aria-selected",String(mode==="all"));$("tab-mine").setAttribute("aria-selected",String(mode==="mine"));$("tab-reviews").setAttribute("aria-selected",String(mode==="reviews"));
  $("feed-title").textContent=mode==="mine"?"내 활동":mode==="reviews"?"교류 후기":"전체 모집글";
- v35Switch();v18SyncSocial();v35SyncInbox();scheduleRender();
+ $("v54-market").hidden=mode!=="market";$("tab-market").setAttribute("aria-selected",String(mode==="market"));
+ v35Switch();v18SyncSocial();v35SyncInbox();scheduleRender();if(v54Ready)v54Context();
 }
 $("tab-all").addEventListener("click",()=>{pinId=null;setMode("all")});
 $("tab-mine").addEventListener("click",()=>setMode("mine"));
@@ -3899,7 +3941,7 @@ function v18SyncSocial(){
      v18Baseline=keyMap;
    }
    if(v18Chat){let l=v18CurrentLink(v18Chat.id);if(!l||l.status!=="accepted"||blocked(v18Other(l))||l.threadId!==v18Chat.thread)v18CloseChat();else if(!document.hidden&&v18ChatLive.length)v18MarkChatRead(l)}
-   v18RenderBadge();v18RenderSocial();if(mode==="regular"&&v31RosterOpen&&v31Group())v31RenderRoster(v31Group());
+   v18RenderBadge();v18RenderSocial();if(v54Ready)m54MaybeChat();if(mode==="regular"&&v31RosterOpen&&v31Group())v31RenderRoster(v31Group());
  },e=>{if(v18Safe(epoch,uid)){v18LinksReady=false;v18SocialError="친구 목록을 불러오지 못했습니다. V18 규칙 게시 후 새로고침해 주세요.";v18RenderBadge();v18RenderSocial()}});
 }
 function v18RenderBadge(){
@@ -3944,6 +3986,7 @@ function v18ProfileCard(p){
  return v18Person(p.name,sub,controls,link&&v18Unread(link));
 }
 function v40AdminRoleChanged(){
+ if(v54Ready)v54Context();
  if(!adminAllowed&&v18SearchRows.some(r=>r.adminUid)){v18SearchEpoch++;v18SearchRows=[];$("v38-id-search").value="";$("v18-search-state").textContent="친구 ID 또는 공개 닉네임을 입력하세요.";}
  if(!adminAllowed&&v31SearchRows.some(r=>r.source==="uid")){v31SearchEpoch++;v31SearchRows=[];$("v41-invite-mode").value="nameOrCode";$("v31-invite-name").value="";$("v41-search-status").textContent="";}
  if(mode==="regular"&&v31RosterOpen&&v31Group())v31RenderRoster(v31Group());
@@ -3969,6 +4012,7 @@ function v18RenderSocial(){
   let controls="",sub="";
   if(l.status==="pending"){sub=v18Incoming(l)?"받은 친구 신청":"보낸 친구 신청";controls=v18Incoming(l)?v18Btn("수락","accept",l.id,"primary")+v18Btn("거절","close-link",l.id):v18Btn("신청 취소","close-link",l.id)}
   else{sub=l.lastMessageAt?"최근 쪽지 "+ago(l.lastMessageAt):"친구";controls=v18Btn("쪽지","chat",l.id)+v18Btn("삭제","close-link",l.id,"text-btn danger")+v18Btn("차단","block",l.id,"text-btn")}
+  if(l.marketTitle&&l.status==="pending")sub+=" · 거래 문의: "+l.marketTitle;
   return v18Person(v18OtherName(l),sub,controls,v18Unread(l));
  }).join(""):'<div class="empty">'+esc(empty)+'</div>';
  $("v18-search-results").innerHTML=v18SearchRows.map(v18ProfileCard).join("");
@@ -5319,7 +5363,7 @@ function pfData(name,homeCenter,club,skill=profile().skill){const result={name:c
 function writeProfile(batch,uid,pf){const {skill,...base}=pf;batch.set(userRef(uid),{...base,updatedAt:serverTimestamp()},{merge:true})}
 function renderAccount(){
  const u=state.user,pf=profile();
- v42Auth(u,pf);if(v51Ready)v51Context();if(v45Ready){if(v45Agenda.uid!==v31Uid())v45Reset();else v45Render()}
+ v42Auth(u,pf);if(v54Ready)v54Context();if(v51Ready)v51Context();if(v45Ready){if(v45Agenda.uid!==v31Uid())v45Reset();else v45Render()}
  $("account-status").textContent=u?(pf.name||"내 이용자")+(u.isAnonymous?" · 익명":" · 계정 연결됨"):"방문자";
  $("account-description").textContent=u?(u.isAnonymous?"이 브라우저에서 작성 권한을 유지합니다.":"연결한 Google 계정으로 다른 기기에서도 이용할 수 있어요."):"로그인 화면 없이 글·댓글을 볼 수 있어요.";
  $("google-link").hidden=!!u&&!u.isAnonymous;
@@ -5509,7 +5553,7 @@ function v23HistoryCard(p){
 }
 function render(keep=true){
  renderV23Stats();v27Sync();v31Sync();
- if(mode==="social"||mode==="agenda"){shownIds=new Set();syncV10Subs();renderAlerts();renderAdminStats();return}
+ if(mode==="social"||mode==="agenda"||mode==="market"){shownIds=new Set();syncV10Subs();renderAlerts();renderAdminStats();return}
  if(mode==="regular"){shownIds=new Set();syncV10Subs();v31Render();renderAlerts();renderAdminStats();return}
  if(mode==="leagues"){shownIds=new Set();syncV10Subs();v27Render();renderAlerts();renderAdminStats();return}
  if(mode==="mine")v18RenderActivity();
@@ -6264,7 +6308,7 @@ function sqCloseFind(){
 }
 function sqSearchLabel(){
  const b=$("v42-search"),detail=mode==="regular"&&$("v31-panel").dataset.v46Detail==="true";
- b.hidden=mode==="agenda"||detail||(mode==="regular"&&!$("v31-form").hidden)||(mode==="leagues"&&!$("v27-composer").hidden);
+ b.hidden=mode==="agenda"||mode==="market"||detail||(mode==="regular"&&!$("v31-form").hidden)||(mode==="leagues"&&!$("v27-composer").hidden);
  const label={regular:"모임 검색",leagues:"리그 검색",mine:"내 활동 검색",reviews:"교류 후기 검색",centers:"센터 검색",social:"친구 검색",all:"모집글 검색"}[mode]||"검색";
  b.setAttribute("aria-label",label);b.title=label;
  if(["centers","social"].includes(mode)){b.removeAttribute("aria-expanded");b.removeAttribute("aria-controls")}
@@ -6280,6 +6324,7 @@ function sqHomeFilter(){
  $("sq-query").textContent=q+"  ×";$("sq-query").setAttribute("aria-label",q+" 검색 조건 해제");
 }
 function sqSearch(){
+ if(mode==="market"){$("m54-search").focus();return}
  if(mode==="centers"){$("center-search").focus();sqMove($("center-search"));return}
  if(mode==="social"){v18OpenSocial("search");return}
  if(mode==="all"){
@@ -6700,7 +6745,375 @@ function v51Init(){
  v51Context();
 }
 
-v42Init();sqInit();v45Ready=true;v45Init();v51Init();v35Switch();if(pendingPostTarget)void v35OpenTarget(pendingPostTarget);
+// V54 — market reads only on explicit entry, paging, visible photo or user action.
+// No listeners, polling, cloud functions, storage buckets, or background image uploads.
+var v54Ready=false;
+const M54_PAGE=10,M54_DAY=86400000,M54_TTL=120000,M54_PHOTO_TTL=3*M54_DAY,M54_TARGET=30720,M54_MAX=40960,M54_CATS=["라켓","운동화","가방","의류","기타"],M54_SLOTS=["0","1","2","3","4"];
+const m54Uid=()=>googlePassportUid(),m54Live=id=>doc(db,"marketLive",id),m54Photo=id=>doc(db,"marketPhotos",id),m54History=id=>doc(db,"marketHistory",id),m54Slot=(uid,s)=>doc(db,"marketSellers",uid,"slots",s);
+const m54Id=id=>typeof id==="string"&&/^[A-Za-z0-9]{20}$/.test(id);
+const m54ValidImage=v=>typeof v==="string"&&v.length<=M54_MAX&&/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
+const m54Num=v=>Number.isFinite(finiteMillis(v))?finiteMillis(v):0;
+const m54Price=v=>v===0?"나눔":Number(v).toLocaleString("ko-KR")+"원";
+const m54Expire=d=>m54Num(d.expiresAt)<=Date.now();
+const m54CanExtend=d=>m54Num(d.expiresAt)<=Date.now()+7*M54_DAY;
+const m54Date=v=>new Date(m54Num(v)).toLocaleDateString("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
+const m54Norm=v=>String(v??"").normalize("NFC").toLowerCase().replace(/\s+/g,"");
+const m54CacheKey=()=> "squash.v54.wish."+(m54Uid()||"guest");
+function m54Stored(key,defaultValue){try{return JSON.parse(localStorage.getItem(key)||"null")??defaultValue}catch(_){return defaultValue}}
+function m54Store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}}
+function m54WishRead(){const v=m54Stored(m54CacheKey(),[]);return Array.isArray(v)?v.filter(m54Id).slice(0,60):[]}
+let m54Wish=[],m54State=null,m54Epoch=0,m54View="live",m54Owner=null,m54WasMarket=false,m54IO=null,m54Form=null,m54FormVer=0,m54Writing=false,m54Processing=false,m54ChatTarget=null,m54AdminEpoch=0,m54AdminBusy=false;
+const m54Sessions=new Map(),m54Images=new Map(),m54PhotoJobs=new Map(),m54PhotoFails=new Map();
+let m54ImageDisk=null;
+function m54ImageCache(){
+ if(!m54ImageDisk){let v=m54Stored("squash.v54.images",[]);m54ImageDisk=new Map(Array.isArray(v)?v.filter(x=>Array.isArray(x)&&x.length===2&&x[1]?.at>Date.now()-M54_PHOTO_TTL&&m54ValidImage(x[1]?.data)).slice(-32):[])}
+ return m54ImageDisk;
+}
+function m54CacheImage(key,data){
+ const c=m54ImageCache();c.delete(key);c.set(key,{data,at:Date.now()});
+ while(c.size>32)c.delete(c.keys().next().value);m54Store("squash.v54.images",[...c]);
+}
+function m54ForgetPhoto(id){
+ for(const k of [...m54Images.keys()])if(k.startsWith(id+":"))m54Images.delete(k);
+ const c=m54ImageCache();for(const k of [...c.keys()])if(k.startsWith(id+":"))c.delete(k);m54Store("squash.v54.images",[...c]);
+}
+async function m54PhotoData(id,key,force=false){
+ if(!m54Id(id)||!m54Id(key))return "";
+ const k=id+":"+key,c=m54ImageCache(),old=c.get(k);
+ if(!force&&old?.at>Date.now()-M54_PHOTO_TTL&&m54ValidImage(old.data))return old.data;
+ if(!force&&m54Images.has(k)&&old?.at>Date.now()-M54_PHOTO_TTL)return m54Images.get(k);
+ if(m54PhotoJobs.has(k))return m54PhotoJobs.get(k);
+ if(!force&&m54PhotoFails.get(k)>Date.now()-30000)throw Error("photo-retry");
+ const task=(async()=>{
+   const s=await getDocFromServer(m54Photo(id)),d=s.exists()?s.data():null;
+   if(!d||d.key!==key||!m54ValidImage(d.image))throw Error("photo-unavailable");
+   m54CacheImage(k,d.image);m54Images.set(k,d.image);while(m54Images.size>32)m54Images.delete(m54Images.keys().next().value);return d.image;
+ })().catch(e=>{m54PhotoFails.set(k,Date.now());throw e}).finally(()=>m54PhotoJobs.delete(k));
+ m54PhotoJobs.set(k,task);return task;
+}
+function m54ImageMarkup(d,detail=false){
+ if(!m54Id(d.photoKey))return "";
+ return '<button type="button" class="'+(detail?"m54-detail-image":"m54-thumb")+'" data-m54-photo="'+esc(d.id)+'" data-m54-key="'+esc(d.photoKey)+'" '+(detail?'data-m54-image-retry="1"':'data-m54-detail="'+esc(d.id)+'"')+' aria-label="'+(detail?"대표 사진 다시 조회":"상품 상세 보기")+'"><span>사진 보기</span></button>';
+}
+async function m54PaintPhoto(el,force=false){
+ if(mode!=="market"||document.hidden||!el.isConnected||el.dataset.m54Loading==="1")return;
+ const id=el.dataset.m54Photo,key=el.dataset.m54Key;if(!id||!key||(!force&&el.querySelector("img")))return;
+ el.dataset.m54Loading="1";try{const data=await m54PhotoData(id,key,force);
+   if(!el.isConnected||mode!=="market"||document.hidden||el.dataset.m54Key!==key||!data)return;
+   const img=document.createElement("img");img.alt="상품 대표 사진";img.decoding="async";img.src=data;el.replaceChildren(img);
+ }catch(_){if(el.isConnected&&mode==="market")el.textContent="사진 다시 보기"}
+ finally{delete el.dataset.m54Loading}
+}
+function m54ObservePhotos(){
+ m54IO?.disconnect();if(!("IntersectionObserver" in window)||document.hidden||mode!=="market")return;
+ m54IO=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){m54IO?.unobserve(e.target);void m54PaintPhoto(e.target)}},{rootMargin:"0px",threshold:0.05});
+ for(const el of $("m54-list").querySelectorAll("[data-m54-photo]"))m54IO.observe(el);
+}
+function m54NewState(view){return {view,uid:m54Uid(),rows:[],cursor:null,done:false,at:0,busy:false,error:"",seq:0,count:null}}
+const m54SessionKey=view=>[view,["mine","mySold","saved"].includes(view)?(m54Uid()||"guest"):"public"].join(":");
+function m54Safe(x){return v54Ready&&mode==="market"&&x===m54State&&x.epoch===m54Epoch&&x.uid===m54Uid()}
+function m54Select(view,force=false){
+ if(!["live","sold","mine","mySold","saved"].includes(view))view="live";
+ if(["mine","mySold"].includes(view)&&!m54Uid()){v54Login();return}
+ if(!force&&m54State?.view===view&&m54Safe(m54State)&&m54State.busy)return;
+ m54View=view;const k=m54SessionKey(view),old=m54Sessions.get(k);
+ if(force||!old||!old.at||Date.now()-old.at>M54_TTL||old.uid!==m54Uid())m54Sessions.set(k,m54NewState(view));
+ m54State=m54Sessions.get(k);m54State.epoch=++m54Epoch;m54State.busy=false;m54State.seq++;
+ $("m54-search").value="";$("m54-category").value="";m54Render();if(!m54State.at)void m54Load(true);
+}
+async function m54Load(reset=false){
+ const x=m54State;if(!x||!m54Safe(x)||document.hidden||x.busy||(!reset&&x.done))return;
+ const seq=++x.seq;x.busy=true;x.error="";if(reset){x.cursor=null;x.rows=[];x.done=false;x.count=null}m54Render();
+ const safe=()=>m54Safe(x)&&seq===x.seq;
+ try{
+  if(x.view==="saved"){
+    const ids=m54Wish.slice(reset?0:(x.cursor||0),(reset?0:(x.cursor||0))+M54_PAGE);
+    const results=await Promise.allSettled(ids.map(id=>getDocFromServer(m54Live(id))));
+    if(!safe())return;
+    if(results.some(r=>r.status==="rejected"))x.error="일부 관심 상품을 확인하지 못했습니다.";
+    const items=results.filter(r=>r.status==="fulfilled"&&r.value.exists()).map(r=>({...r.value.data(),id:r.value.id})).filter(d=>!m54Expire(d));
+    x.rows.push(...items);x.cursor=(reset?0:(x.cursor||0))+ids.length;x.done=x.cursor>=m54Wish.length;
+  }else{
+    const c=collection(db,["sold","mySold"].includes(x.view)?"marketHistory":"marketLive");
+    const cs=x.view==="live"?[where("expiresAt",">",Timestamp.fromMillis(Date.now())),orderBy("expiresAt","desc")]:x.view==="sold"?[orderBy("soldAt","desc")]:[where("ownerId","==",x.uid)];
+    if(x.cursor)cs.push(startAfter(x.cursor));cs.push(limit(M54_PAGE));
+    const snap=await getDocsFromServer(query(c,...cs));if(!safe())return;
+    x.rows.push(...rowsFrom(snap));x.cursor=snap.docs.at(-1)||x.cursor;x.done=x.view==="mine"||snap.docs.length<M54_PAGE;
+    if(x.view==="mySold"&&reset){
+      // This aggregation is explicit (not a profile/home startup read).
+      try{const ct=await getCountFromServer(query(c,where("ownerId","==",x.uid)));if(safe())x.count=ct.data().count}catch(_){}
+    }
+  }
+  if(safe())x.at=Date.now();
+ }catch(e){if(safe())x.error=errorText(e)}
+ finally{if(safe()){x.busy=false;m54Render()}}
+}
+function m54Matches(d){const q=m54Norm($("m54-search").value),c=$("m54-category").value;return (!q||m54Norm([d.title,d.area,d.sellerName,d.category].join(" ")).includes(q))&&(!c||d.category===c)}
+function m54Row(d,sold=false){
+ const id=esc(d.id),photo=!sold&&m54Id(d.photoKey),expired=!sold&&m54Expire(d),status=sold?"거래 완료":expired?"기간 만료":d.status==="reserved"?"예약 중":"판매 중",cls=sold?"sold":expired?"expired":d.status==="reserved"?"reserved":"";
+ return '<article class="m54-row'+(photo?"":" no-photo")+'">'+(photo?m54ImageMarkup(d):"")+'<div class="m54-row-main"><span class="m54-tag '+cls+'">'+status+'</span><button type="button" class="m54-row-title" data-m54-detail="'+id+'">'+esc(d.title)+'</button><small>'+esc(d.area+" · "+d.category+" · "+(sold?m54Date(d.soldAt):ago(d.createdAt)))+'</small><strong class="m54-price">'+m54Price(d.price)+'</strong><small>'+esc(d.sellerName)+(d.ownerId===m54Uid()?" · 내 글":"")+'</small></div>'+(sold?"":'<button type="button" class="m54-heart" data-m54-wish="'+id+'" aria-pressed="'+m54Wish.includes(d.id)+'" aria-label="관심 상품">'+(m54Wish.includes(d.id)?"♥":"♡")+'</button>')+'</article>';
+}
+function m54Render(){
+ if(!v54Ready||mode!=="market"||!m54State)return;
+ const x=m54State,sold=["sold","mySold"].includes(x.view),view=x.view==="mySold"?"mine":x.view;
+ $("m54-admin").hidden=!adminAllowed;$("m54-owner-tools").hidden=!m54Uid();
+ $("m54-create").textContent=m54Uid()?"＋ 판매글":"로그인 · 판매";
+ for(const b of $("v54-market").querySelectorAll("[data-m54-view]"))b.setAttribute("aria-pressed",String(b.dataset.m54View===view));
+ $("m54-my-history").textContent=x.view==="mySold"?"내 판매 중 보기":"내 판매 완료 기록";
+ const rows=x.rows.filter(d=>!blocked(d.ownerId)&&((x.view==="mine"||sold)||!m54Expire(d))&&m54Matches(d)).sort((a,b)=>(sold?m54Num(b.soldAt)-m54Num(a.soldAt):m54Num(b.expiresAt)-m54Num(a.expiresAt)));
+ let msg=x.view==="mySold"&&x.count!==null?"내 판매 완료 "+x.count+"건":rows.length+"건 표시";
+ if(x.busy)msg="상품 불러오는 중…";else if(x.error)msg=x.error;else if($("m54-search").value||$("m54-category").value)msg+=" · 불러온 상품에서 검색";
+ $("m54-status").textContent=msg;$("m54-refresh").disabled=x.busy;$("m54-more").hidden=x.done||!x.at||!!x.error;$("m54-more").disabled=x.busy;
+ $("m54-list").innerHTML=rows.map(d=>m54Row(d,sold)).join("")||'<div class="m54-empty">'+esc(x.busy?"상품을 확인하고 있어요.":x.error?"불러오지 못했습니다. 새로고침해 주세요.":x.view==="mine"?"판매 중인 내 상품이 없어요.":x.view==="saved"?"관심 상품이 없거나 판매가 종료되었어요.":sold?"거래 완료 기록이 없어요.":"표시할 상품이 없어요.")+'</div>';
+ m54ObservePhotos();
+}
+function v54Context(){
+ if(!v54Ready)return;
+ const uid=m54Uid(),on=mode==="market";
+ if(uid!==m54Owner){
+   m54Owner=uid;m54Wish=m54WishRead();m54Epoch++;m54AdminEpoch++;m54Sessions.clear();m54State=null;m54View="live";m54FormVer++;m54Form=null;m54Processing=false;m54ChatTarget=null;
+   if($("m54-dialog").open)$("m54-dialog").close();
+   $("m54-report-list").replaceChildren();$("m54-admin-status").textContent="직접 실행할 때만 조회·삭제합니다.";
+ }
+ if(!on){if(mode!=="social")m54ChatTarget=null;if(m54WasMarket){m54Epoch++;m54AdminEpoch++;m54IO?.disconnect();if(m54State){m54State.busy=false;m54State.seq++}if($("m54-dialog").open)$("m54-dialog").close()}m54WasMarket=false;return}
+ if(!m54WasMarket||!m54State||m54State.uid!==uid){m54WasMarket=true;m54Select(m54View);return}
+ $("m54-admin").hidden=!adminAllowed;
+}
+function v54Login(){if(!m54Uid()){if($("m54-dialog").open)$("m54-dialog").close();flash("판매와 거래 문의는 Google 계정 연결 후 이용할 수 있어요.");showAccount();return false}return true}
+function m54Need(){if(!m54Uid())fail("Google 계정을 연결해 주세요.");return m54Uid()}
+function m54Invalidate(){m54Sessions.clear()}
+function m54RefreshCurrent(){const view=m54View;m54Invalidate();if(mode==="market"&&m54State?.uid===m54Uid())m54Select(view,true)}
+function m54ToggleWish(id){
+ if(!m54Id(id))return;
+ m54Wish=m54Wish.includes(id)?m54Wish.filter(v=>v!==id):[id,...m54Wish].slice(0,60);
+ const saved=m54Store(m54CacheKey(),m54Wish);m54Sessions.delete(m54SessionKey("saved"));
+ if(m54View==="saved")m54Select("saved",true);else m54Render();
+ if(!saved)flash("이 기기의 저장 공간이 부족해 관심 기록은 현재 접속 중에만 유지됩니다.",true)
+}
+function m54Find(id){return m54State?.rows.find(d=>d.id===id)}
+function m54Dialog(title,form=false){
+ $("m54-dialog-title").textContent=title;$("m54-form").hidden=!form;$("m54-detail").hidden=form;
+ if(!$("m54-dialog").open)$("m54-dialog").showModal();
+}
+function m54Button(label,op,id,cls="secondary"){return '<button type="button" class="'+cls+'" data-m54-op="'+op+'" data-m54-id="'+esc(id)+'">'+esc(label)+'</button>'}
+async function m54OpenDetail(id){
+ if(!m54Id(id)||mode!=="market")return;
+ const x=m54State,epoch=m54Epoch,seq=++m54FormVer,sold=["sold","mySold"].includes(x?.view);
+ let d=m54Find(id);if(!d)return;
+ m54Form=null;m54Dialog(sold?"거래 완료 기록":"상품 상세");$("m54-detail").textContent="상품 확인 중…";
+ try{
+   // One fresh lightweight document before a detail action; no photo in list documents.
+   const s=await getDocFromServer(sold?m54History(id):m54Live(id));
+   if(mode!=="market"||m54Epoch!==epoch||seq!==m54FormVer||!$("m54-dialog").open)return;
+   if(!s.exists()){ $("m54-detail").textContent="판매가 종료되었거나 삭제된 상품입니다.";return }
+   d={...s.data(),id};if(blocked(d.ownerId)){ $("m54-detail").textContent="표시하지 않는 판매자입니다.";return }
+   m54Detail(d,sold)
+ }catch(e){if(seq===m54FormVer&&$("m54-dialog").open)$("m54-detail").textContent=errorText(e)}
+}
+function m54Detail(d,sold){
+ const own=d.ownerId===m54Uid(),expired=!sold&&m54Expire(d),id=d.id;
+ const actions=sold?(adminAllowed?m54Button("기록 삭제","erase-history",id,"text-btn danger"):""):own?[
+  m54Button("수정","edit",id),!expired?m54Button(d.status==="reserved"?"판매 중":"예약 중","reserve",id):"",
+  m54CanExtend(d)?m54Button("30일 연장","extend",id):"",m54Button("거래 완료","sold",id,"primary"),m54Button("삭제","erase",id,"text-btn danger")
+ ].join(""):(!expired?m54Button("거래 문의","contact",id,"primary"):"")+(m54Uid()?m54Button("신고","report",id,"text-btn"):"")+(adminAllowed?m54Button("운영자 삭제","erase",id,"text-btn danger"):"");
+ $("m54-detail").innerHTML=(!sold?m54ImageMarkup(d,true):"")+'<h3 class="m54-detail-title">'+esc(d.title)+'</h3><div class="m54-detail-meta">'+esc(d.sellerName+" · "+d.area+" · "+d.category)+'</div><div class="m54-detail-price">'+m54Price(d.price)+'</div><div class="m54-detail-meta">'+esc(sold?"판매자 완료 표시 · "+m54Date(d.soldAt):expired?"기간 만료":(d.status==="reserved"?"예약 중":"판매 중")+" · "+m54Date(d.expiresAt)+"까지")+'</div>'+(!sold?'<div class="m54-detail-note">'+esc(d.note||"등록된 상세 설명 없음")+'</div>':"")+(actions?'<div class="m54-detail-actions">'+actions+'</div>':"")+(!sold&&!own&&!expired?'<p class="m54-detail-meta">친구 수락 후 기존 쪽지에서 문의할 수 있어요.</p>':"");
+ $("m54-detail").dataset.item=id;const el=$("m54-detail").querySelector("[data-m54-photo]");if(el)void m54PaintPhoto(el);
+}
+async function m54Compress(file){
+ if(!file||file.size>20*1024*1024)fail("20MB 이하의 사진을 선택해 주세요.");
+ const url=URL.createObjectURL(file),img=new Image();
+ try{
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("사진을 열지 못했어요. JPEG/PNG 사진으로 다시 선택해 주세요."));img.src=url});
+  if(!img.naturalWidth||!img.naturalHeight)fail("사진을 확인할 수 없어요.");
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");if(!ctx)fail("사진을 압축할 수 없는 브라우저입니다.");
+  let best="";
+  for(const size of [600,520,440,360,300]){
+   const scale=Math.min(1,size/Math.max(img.naturalWidth,img.naturalHeight));
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   for(const quality of [.78,.65,.52,.40,.30]){
+    let data=canvas.toDataURL("image/webp",quality);if(!data.startsWith("data:image/webp;"))data=canvas.toDataURL("image/jpeg",quality);
+    if(m54ValidImage(data)){if(!best)best=data;if(data.length<=M54_TARGET)return data}
+   }
+  }
+  if(best)return best;fail("사진 용량을 줄이지 못했어요. 다른 사진을 선택해 주세요.")
+ }finally{URL.revokeObjectURL(url)}
+}
+function m54Preview(data){$("m54-preview").hidden=!data;if(data)$("m54-preview-img").src=data;else $("m54-preview-img").removeAttribute("src")}
+async function m54OpenForm(id=null){
+ if(!v54Login()||m54Writing)return;if(!profile().name){if($("m54-dialog").open)$("m54-dialog").close();flash("내 정보에서 닉네임을 먼저 저장해 주세요.",true);showAccount();return}
+ const uid=m54Uid(),seq=++m54FormVer;let d=null;m54Processing=false;
+ if(id){
+  const s=await getDocFromServer(m54Live(id));if(seq!==m54FormVer||uid!==m54Uid()||mode!=="market")return;
+  if(!s.exists()||s.data().ownerId!==uid)fail("내 판매글을 확인할 수 없습니다.");d={...s.data(),id}
+ }
+ m54Form={uid,edit:d,choice:null};$("m54-form").reset();
+ $("m54-title").value=d?.title||"";$("m54-kind").value=d?.category||M54_CATS[0];$("m54-price").value=d?.price??"";$("m54-area").value=d?.area||"";$("m54-note").value=d?.note||"";
+ m54Preview("");$("m54-preview").hidden=!d?.photoKey;$("m54-preview-img").hidden=!!d?.photoKey;
+ $("m54-form-status").textContent=d?.photoKey?"기존 사진 유지 · 새 사진 선택 또는 제거 가능":"사진 없이 등록해도 됩니다.";
+ $("m54-submit").textContent=d?"변경 저장":"판매글 등록";$("m54-submit").disabled=false;m54Dialog(d?"판매글 수정":"판매글 등록",true);
+ if(d?.photoKey){
+   try{const data=await m54PhotoData(d.id,d.photoKey);if(seq===m54FormVer&&m54Form?.choice===null&&$("m54-dialog").open){$("m54-preview-img").hidden=false;m54Preview(data)}}catch(_){}
+ }
+}
+function m54Name(){const n=String(profile().name||"").trim();if(!n||n.length>40)fail("내 정보에서 닉네임을 먼저 저장해 주세요.");return n}
+function m54Inputs(){const title=$("m54-title").value.trim(),area=$("m54-area").value.trim(),category=$("m54-kind").value,note=$("m54-note").value.trim(),raw=$("m54-price").value,price=Number(raw);
+ if(!title||title.length>80||!area||area.length>60||!M54_CATS.includes(category)||note.length>600||!raw||!Number.isSafeInteger(price)||price<0||price>10000000)fail("상품명, 지역, 가격을 확인해 주세요.");
+ const sellerName=m54Name();checkPublic(title,area,note,sellerName);return {title,area,category,note,price,sellerName}
+}
+async function m54Save(){
+ const f=m54Form;if(!f||f.uid!==m54Need()||m54Processing||m54Writing)return;
+ const data=m54Inputs(),uid=f.uid,choice=f.choice;
+ if(choice!==null&&choice!==""&&!m54ValidImage(choice))fail("사진을 다시 선택해 주세요.");
+ m54Writing=true;$("m54-submit").disabled=true;
+ try{
+  if(!f.edit){
+   const slots=await getDocsFromServer(query(collection(db,"marketSellers",uid,"slots"),limit(5)));assertUser(uid);
+   const used=new Set(slots.docs.map(s=>s.id)),slot=M54_SLOTS.find(s=>!used.has(s));if(slot===undefined)fail("판매 중 또는 예약 중인 상품은 최대 5개입니다. 종료하거나 삭제한 뒤 등록해 주세요.");
+   const ref=doc(collection(db,"marketLive")),id=ref.id,photoKey=choice?doc(collection(db,"marketPhotos")).id:"",expiresAt=Timestamp.fromMillis(Date.now()+30*M54_DAY),batch=writeBatch(db);
+   batch.set(ref,{...data,ownerId:uid,slot,status:"selling",photoKey,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),expiresAt});
+   batch.set(m54Slot(uid,slot),{itemId:id});
+   if(photoKey)batch.set(m54Photo(id),{ownerId:uid,key:photoKey,image:choice});
+   assertUser(uid);await batch.commit();if(photoKey)m54CacheImage(id+":"+photoKey,choice);
+  }else{
+   const id=f.edit.id,ref=m54Live(id),nextKey=choice?doc(collection(db,"marketPhotos")).id:"";
+   await runTransaction(db,async tx=>{
+     assertUser(uid);const s=await tx.get(ref);if(!s.exists()||s.data().ownerId!==uid)fail("판매글이 변경되었습니다.");
+     const d=s.data();if(m54Num(d.updatedAt)!==m54Num(f.edit.updatedAt))fail("다른 곳에서 수정된 글입니다. 다시 열어 주세요.");
+     const photoKey=choice===null?d.photoKey:nextKey;
+     if(choice!==null){if(choice)tx.set(m54Photo(id),{ownerId:uid,key:photoKey,image:choice});else if(d.photoKey)tx.delete(m54Photo(id))}
+     tx.update(ref,{...data,photoKey,updatedAt:serverTimestamp()});
+   });
+   if(choice!==null){m54ForgetPhoto(id);if(choice)m54CacheImage(id+":"+nextKey,choice)}
+  }
+  if(uid===m54Uid()){m54Form=null;$("m54-dialog").close();flash(f.edit?"판매글을 수정했습니다.":"판매글을 등록했습니다.");m54Invalidate();if(mode==="market")m54Select("mine",true)}
+ }finally{m54Writing=false;$("m54-submit").disabled=m54Processing}
+}
+async function m54Change(id,op){
+ const uid=m54Need();
+ if(op==="sold"&&!confirm("거래 완료로 기록할까요? 판매 목록에서 내려가며, 대표 사진은 7일 이후 운영자가 정리할 수 있습니다. 완료는 되돌릴 수 없습니다."))return;
+ if(op==="erase"&&!confirm("판매글과 사진을 삭제할까요? 거래 완료 기록은 생성하지 않습니다."))return;
+ if(op==="erase-history"&&!confirm("완료 기록과 남은 사진을 삭제할까요?"))return;
+ if(op==="extend"&&!confirm("오늘부터 30일 동안 판매 기간을 연장할까요?"))return;
+ if(op==="erase-history"){
+  if(!adminAllowed)fail("운영자 권한이 필요합니다.");
+  await runTransaction(db,async tx=>{assertUser(uid);const ref=m54History(id),s=await tx.get(ref);if(!s.exists())return;if(s.data().photoKey)tx.delete(m54Photo(id));tx.delete(ref)});
+ }else await runTransaction(db,async tx=>{
+  assertUser(uid);const ref=m54Live(id),s=await tx.get(ref);if(!s.exists())fail("이미 종료되었거나 삭제된 상품입니다.");
+  const d=s.data(),own=d.ownerId===uid;if(!own&&!(op==="erase"&&adminAllowed))fail("판매자만 수정할 수 있습니다.");
+  if(op==="reserve"){if(m54Expire(d))fail("판매 기간을 연장해 주세요.");tx.update(ref,{status:d.status==="reserved"?"selling":"reserved",updatedAt:serverTimestamp()});return}
+  if(op==="extend"){if(!m54CanExtend(d))fail("기간 종료 7일 전부터 연장할 수 있습니다.");tx.update(ref,{expiresAt:Timestamp.fromMillis(Date.now()+30*M54_DAY),status:"selling",updatedAt:serverTimestamp()});return}
+  if(op==="sold"){
+   if(!own)fail("판매자만 완료할 수 있습니다.");
+   const {ownerId,sellerName,title,area,category,price,photoKey}=d;tx.set(m54History(id),{ownerId,sellerName,title,area,category,price,photoKey,soldAt:serverTimestamp(),photoCleanupAt:photoKey?serverTimestamp():null});
+  }else if(op==="erase"){if(d.photoKey)tx.delete(m54Photo(id))}else fail("요청을 확인해 주세요.");
+  tx.delete(m54Slot(d.ownerId,d.slot));tx.delete(ref);
+ });
+ if(uid===m54Uid()){
+   if(["sold","erase","erase-history"].includes(op))m54ForgetPhoto(id);
+   if($("m54-dialog").open)$("m54-dialog").close();flash(op==="sold"?"거래 완료로 저장했어요.":op==="extend"?"판매 기간을 연장했어요.":op==="reserve"?"판매 상태를 변경했어요.":"삭제했어요.");m54RefreshCurrent()
+ }
+}
+async function m54Contact(id){
+ if(!v54Login())return;
+ const uid=m54Need(),epoch=m54Epoch;const still=()=>mode==="market"&&epoch===m54Epoch&&uid===m54Uid();if(!v18SocialOn())fail("현재 친구·쪽지 기능이 중지되어 있습니다.");
+ const s=await getDocFromServer(m54Live(id));assertUser(uid);if(!still())return;
+ if(!s.exists())fail("판매가 종료된 상품입니다.");
+ const d=s.data(),other=d.ownerId;if(uid===other||blocked(other)||m54Expire(d))fail("지금 문의할 수 없는 상품입니다.");
+ const pair=v18Pair(uid,other),ref=v18LinkRef(pair),old=await getDocFromServer(ref);assertUser(uid);if(!still())return;
+ if(old.exists()&&old.data().status==="accepted"){
+   m54ChatTarget={uid,pair};$("m54-dialog").close();v18OpenSocial("notes");m54MaybeChat();return;
+ }
+ if(old.exists()&&old.data().status==="pending"){$("m54-dialog").close();v18OpenSocial("requests");flash("이미 친구 신청이 있습니다. 상대가 수락하면 쪽지로 문의할 수 있어요.");return}
+ if(!confirm(d.sellerName+"님에게 '"+d.title+"' 거래 문의용 친구 신청을 보낼까요? 상대가 수락하면 쪽지로 연결됩니다."))return;
+ const mine=await getDocFromServer(userRef(uid));assertUser(uid);if(!still())return;
+ const ownName=mine.exists()?mine.data().name:"";if(!ownName||!publicSafe([ownName]))fail("내 정보에서 닉네임을 먼저 저장해 주세요.");
+ const members=[uid,other].sort(),names=members.map(m=>m===uid?ownName:d.sellerName);
+ await setDoc(ref,{members,activeMembers:members,names,requester:uid,status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),threadId:v18NewId(collection(db,"friendLinks",pair,"threads")),lastMessageAt:null,lastMessageId:"",lastSender:"",readA:null,readB:null,marketItem:id,marketTitle:d.title});
+ if(still()){$("m54-dialog").close();v18OpenSocial("requests");flash("거래 문의용 친구 신청을 보냈습니다.")}
+}
+function m54MaybeChat(){
+ const t=m54ChatTarget;if(!t)return;
+ if(t.uid!==m54Uid()||mode!=="social"){m54ChatTarget=null;return}
+ if(!v18LinksReady)return;m54ChatTarget=null;const l=v18CurrentLink(t.pair);if(l?.status==="accepted"&&!blocked(v18Other(l)))v18OpenChat(t.pair);
+}
+async function m54Report(id){
+ if(!v54Login())return;const uid=m54Need(),reasons=["부적절한 상품","허위·사기 의심","개인정보 노출","기타"],n=prompt("신고 사유 번호를 선택하세요.\n1. 부적절한 상품\n2. 허위·사기 의심\n3. 개인정보 노출\n4. 기타","2");
+ if(n===null)return;const reason=reasons[Number(n)-1];if(!reason)fail("1~4 사이의 번호를 입력해 주세요.");
+ assertUser(uid);await setDoc(doc(db,"marketReports",id+"_"+uid),{itemId:id,reporter:uid,reason,createdAt:serverTimestamp()});flash("신고를 접수했어요.");
+}
+async function m54Reports(){
+ if(!adminAllowed||m54AdminBusy)return;const uid=m54Need(),epoch=++m54AdminEpoch; m54AdminBusy=true;
+ try{
+ const s=await getDocsFromServer(query(collection(db,"marketReports"),orderBy("createdAt","desc"),limit(10)));
+ if(uid!==m54Uid()||epoch!==m54AdminEpoch||mode!=="market"||!adminAllowed)return;
+ $("m54-report-list").innerHTML=rowsFrom(s).map(d=>'<div class="m54-report"><strong>'+esc(d.reason)+'</strong><small> · '+esc(m54Date(d.createdAt))+'</small><div>'+esc(d.itemId)+'</div>'+m54Button("판매글 확인","report-view",d.itemId)+m54Button("처리 완료","report-done",d.id)+'</div>').join("")||"접수된 신고가 없습니다.";
+ $("m54-admin-status").textContent="최근 신고 "+s.docs.length+"건";
+ }finally{m54AdminBusy=false}
+}
+async function m54AdminDetail(id){
+ if(!adminAllowed||!m54Id(id))return;const uid=m54Uid(),s=await getDocFromServer(m54Live(id));if(uid!==m54Uid()||mode!=="market"||!adminAllowed)return;
+ if(!s.exists()){flash("이미 삭제되었거나 판매가 종료된 글입니다.");return}
+ m54Dialog("신고 상품");m54Detail({...s.data(),id},false)
+}
+async function m54Clean(){
+ if(!adminAllowed||m54AdminBusy)return;const uid=m54Need(),epoch=++m54AdminEpoch;
+ if(!confirm("거래 완료 후 7일이 지난 보관 사진을 최대 10개 정리할까요? 완료 기록은 유지됩니다."))return;
+ m54AdminBusy=true;$("m54-admin-status").textContent="정리 대상 확인 중…";
+ let n=0;try{
+ const q=query(collection(db,"marketHistory"),where("photoCleanupAt",">",Timestamp.fromMillis(0)),where("photoCleanupAt","<=",Timestamp.fromMillis(Date.now()-7*M54_DAY)),limit(10));
+ const snap=await getDocsFromServer(q);
+ for(const r of snap.docs){
+   if(uid!==m54Uid()||epoch!==m54AdminEpoch||mode!=="market"||!adminAllowed)break;
+   const removed=await runTransaction(db,async tx=>{assertUser(uid);const ref=m54History(r.id),s=await tx.get(ref);
+     if(!s.exists()||!s.data().photoKey||m54Num(s.data().soldAt)>Date.now()-7*M54_DAY)return;
+     tx.delete(m54Photo(r.id));tx.update(ref,{photoKey:"",photoCleanupAt:null});return true;
+   });if(removed){m54ForgetPhoto(r.id);n++}
+ }
+ if(uid===m54Uid()&&epoch===m54AdminEpoch){$("m54-admin-status").textContent=n+"개 완료 사진 정리 · 기록 보존"+(snap.docs.length===10?" · 더 정리하려면 다시 실행":"");m54Sessions.delete(m54SessionKey("sold"))}
+ }finally{m54AdminBusy=false}
+}
+function v54Init(){
+ v54Ready=true;m54Owner=m54Uid();m54Wish=m54WishRead();
+ $("tab-market").addEventListener("click",()=>{if(mode!=="market")setMode("market");else m54Select("live")});
+ $("m54-profile").addEventListener("click",()=>{if(!v54Login())return;if(mode==="market")m54Select("mySold");else{m54View="mySold";setMode("market")}});
+ $("m54-notes").addEventListener("click",()=>v18OpenSocial("notes"));
+ $("m54-my-history").addEventListener("click",()=>m54Select(m54View==="mySold"?"mine":"mySold"));
+ $("m54-create").addEventListener("click",b=>void action(b.currentTarget,()=>m54OpenForm()));
+ $("m54-refresh").addEventListener("click",()=>m54Select(m54View,true));
+ $("m54-more").addEventListener("click",()=>void m54Load());
+ for(const id of ["m54-search","m54-category"])$(id).addEventListener(id==="m54-search"?"input":"change",m54Render);
+ $("v54-market").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m54View)m54Select(b.dataset.m54View);
+  else if(b.dataset.m54Wish)m54ToggleWish(b.dataset.m54Wish);
+  else if(b.dataset.m54Detail)void action(b,()=>m54OpenDetail(b.dataset.m54Detail));
+  else if(b.dataset.m54Op==="report-view")void action(b,()=>m54AdminDetail(b.dataset.m54Id));
+  else if(b.dataset.m54Op==="report-done")void action(b,async()=>{if(!adminAllowed)return;await deleteDoc(doc(db,"marketReports",b.dataset.m54Id));await m54Reports()});
+ });
+ $("m54-close").addEventListener("click",()=>{if(!m54Writing)$("m54-dialog").close()});
+ $("m54-dialog").addEventListener("cancel",e=>{if(m54Writing)e.preventDefault()});
+ $("m54-dialog").addEventListener("close",()=>{if($("m54-dialog").open)return;m54FormVer++;m54Form=null;m54Processing=false;$("m54-form").reset();m54Preview("");$("m54-detail").replaceChildren()});
+ $("m54-form").addEventListener("submit",e=>{e.preventDefault();void action($("m54-submit"),m54Save)});
+ $("m54-file").addEventListener("change",async e=>{
+  const file=e.target.files?.[0],f=m54Form;if(!file||!f)return;const seq=++m54FormVer;
+  m54Processing=true;$("m54-submit").disabled=true;$("m54-form-status").textContent="사진 용량을 줄이고 있어요…";
+  try{const data=await m54Compress(file);if(seq!==m54FormVer||f!==m54Form)return;f.choice=data;$("m54-preview-img").hidden=false;m54Preview(data);$("m54-form-status").textContent="대표 사진 약 "+Math.ceil(data.length/1024)+"KiB · 원본 미저장"}
+  catch(err){if(seq===m54FormVer){$("m54-form-status").textContent=err.message||"사진을 변환하지 못했습니다.";e.target.value=""}}
+  finally{if(seq===m54FormVer){m54Processing=false;$("m54-submit").disabled=false}}
+ });
+ $("m54-remove-photo").addEventListener("click",()=>{if(!m54Form)return;m54FormVer++;m54Form.choice="";m54Processing=false;$("m54-file").value="";m54Preview("");$("m54-submit").disabled=false;$("m54-form-status").textContent="사진 없이 저장합니다."});
+ $("m54-detail").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m54ImageRetry&&!b.querySelector("img")){void m54PaintPhoto(b,true);return}
+  const op=b.dataset.m54Op,id=b.dataset.m54Id;if(!op||!m54Id(id))return;
+  void action(b,()=>op==="edit"?m54OpenForm(id):op==="contact"?m54Contact(id):op==="report"?m54Report(id):m54Change(id,op));
+ });
+ $("m54-reports").addEventListener("click",b=>void action(b.currentTarget,m54Reports));$("m54-clean").addEventListener("click",b=>void action(b.currentTarget,m54Clean));
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)m54IO?.disconnect();else if(mode==="market"){m54ObservePhotos();if(m54State&&!m54State.at&&!m54State.busy)void m54Load(true)}});
+ v54Context();
+}
+
+v42Init();sqInit();v45Ready=true;v45Init();v51Init();v54Init();v35Switch();if(pendingPostTarget)void v35OpenTarget(pendingPostTarget);
 </script>
 </body>
 </html>
